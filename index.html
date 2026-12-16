@@ -736,7 +736,8 @@
   .adRow{display:flex;gap:8px}.adRow input{height:38px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;background:var(--card);color:var(--text)}.adRow #adAl{width:96px;flex:none}.adRow #adNm{flex:1}
   .adHelp{font-size:12.5px;color:var(--muted);margin:8px 0 0}.adBtns{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
   .mTag{display:inline-block;margin-inline-start:6px;font-size:11.5px;font-weight:700;color:var(--accentText,var(--accent));background:var(--accentSoft);border-radius:6px;padding:1px 6px;vertical-align:1px}
-  .dtP.man .dtL2{color:var(--muted)}.mDel{margin-inline-start:auto;align-self:flex-start;border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;padding:2px 6px}.mDel:hover{color:var(--err)}
+  .dtP.man .dtL2{color:var(--muted)}.dtP{position:relative}.dtAct{position:absolute;top:6px;inset-inline-end:6px;display:flex;align-items:center;gap:2px}.dtAct .mDel,.dtAct .dtGrip{margin:0;padding:3px 5px;line-height:1}.dtP .apWho>b{padding-inline-end:52px}
+.mDel{margin-inline-start:auto;align-self:flex-start;border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;padding:2px 6px}.mDel:hover{color:var(--err)}
   .manWarn{margin:0 0 14px;border-radius:10px;background:var(--warnSoft);border:1px solid var(--warnLine);padding:10px 12px;font-size:14px;line-height:1.55}.manWarn b{color:var(--gapText);display:block}.manWarn span{color:var(--text2)}.manWarn .mwL{display:block}.manWarn .mwL em{font-style:normal;font-weight:700;color:var(--text)}.manWarn .mwL em::after{content:":"}
   .ncHelp{font-size:14px;line-height:1.55;color:var(--text2);margin:2px 0 0}.ncErr{color:var(--err);font-size:12.5px;font-weight:700;margin:6px 0 0}.ncErr:empty{display:none}
   .ntGate{max-width:420px;margin:10px auto;text-align:center}.ntGate .ic{font-size:40px;margin-bottom:6px}.ntGate .help{font-size:16px!important}.ntGate .ncIn{width:100%;text-align:center}
@@ -5965,14 +5966,14 @@ function dtEditRender(){
 </div>${ex}</div>`; };
   const card=p=>{ if(RO) return jRow(p); if(p.man) return `<div class="dtP man${DT.flash===p.key?" flash":""}" data-pk="${esc(p.key)}"><span class="plNo">${p.no}</span>
       <div class="apWho"><b>${esc(p.name||"-")} <span class="dtAl">[${esc(p.alliance||"-")}]</span><span class="mTag">✍️ ${esc(t("dt.manTag"))}</span></b><span class="dtL2">${p.info?esc([p.power?"⚔️ "+powFmt(p.power):"",p.id?"ID "+p.id:"",p.t12?`T12×${p.t12}`:"",p.time!=="unsure"?t("de.time_"+p.time):""].filter(Boolean).join(" · ")||"-"):esc(t("dt.manNo"))+(p.id?" · ID "+p.id:"")}</span></div>
-      ${RO?"":`<button type="button" class="mDel" data-xk="${esc(p.key)}" title="${esc(t("ap.ex"))}" aria-label="${esc(t("ap.ex"))}">✕</button><span class="dtGrip" aria-hidden="true">⠿</span>`}</div>`;
+      ${RO?"":`<span class="dtAct"><button type="button" class="mDel" data-xk="${esc(p.key)}" title="${esc(t("ap.ex"))}" aria-label="${esc(t("ap.ex"))}">✕</button><span class="dtGrip" aria-hidden="true">⠿</span></span>`}</div>`;
     const pend=RO?null:DT.mv[p.key], vk=p.voice===2?"yes":p.voice===1?"listen":"no";
     const chips=[esc(t("de.time_"+(p.time||"unsure")))].concat(["🎧 "+esc(t("de.voice_"+vk))],(p.roles||[]).map(r=>esc(t("de.role_"+r))),p.gems?["💎 "+esc(t("de.gems_"+p.gems))]:[],p.heal?["❤️‍🩹 "+esc(t("de.heal_"+p.heal))]:[]);
     return `<div class="dtP${pend?" mv":""}${DT.flash===p.key?" flash":""}" data-pk="${esc(p.key)}"><span class="plNo">${p.no}</span>
       <div class="apWho"><b>${!RO&&(pend||p.moved)?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")} <span class="dtAl">[${esc(p.alliance||"-")}]</span>${p.lead?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}${pend?`<span class="dtMvT">${esc(t("dt.movedF").replace("{t}",dtName(p.dest)))}</span>`:""}</b>
       <span class="dtL2">⚔️ <b>${p.power?powFmt(p.power):"-"}</b> · ID ${esc(p.id||"-")}</span>
       <span class="dtTr">${LS_TK.map(([k,ek])=>`<span><i><img src="${LS_IC[k]}" alt="">${lsTierText(p.f,k,ek)}</i><small>${esc(fcOf(p.f[k]))||"-"}</small></span>`).join("")}</span>
-      <span class="dtCh">${chips.map(c=>`<span>${c}</span>`).join("")}${p.cm?`<span class="dtCm" data-cm="${esc(p.cm)}" data-nm="${esc(p.name||"")}" title="${esc(p.cm)}">💬 ${esc(t("dt.cmT"))}</span>`:""}</span></div>${RO?"":`<button type="button" class="mDel" data-xk="${esc(p.key)}" title="${esc(t("ap.ex"))}" aria-label="${esc(t("ap.ex"))}">✕</button><span class="dtGrip" aria-hidden="true">⠿</span>`}</div>`; };
+      <span class="dtCh">${chips.map(c=>`<span>${c}</span>`).join("")}${p.cm?`<span class="dtCm" data-cm="${esc(p.cm)}" data-nm="${esc(p.name||"")}" title="${esc(p.cm)}">💬 ${esc(t("dt.cmT"))}</span>`:""}</span></div>${RO?"":`<span class="dtAct"><button type="button" class="mDel" data-xk="${esc(p.key)}" title="${esc(t("ap.ex"))}" aria-label="${esc(t("ap.ex"))}">✕</button><span class="dtGrip" aria-hidden="true">⠿</span></span>`}</div>`; };
   // 연맹별 보기: 팀별 보기와 똑같고, 명단만 고른 연맹 소속으로 제한
   const G={}; L.forEach(p=>{ const k=p.alliance||"-"; (G[k]=G[k]||[]).push(p); });
   const keys=Object.keys(G).sort((a,b)=>G[b].length-G[a].length||a.localeCompare(b));
@@ -9872,4 +9873,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612161800 -->
+<!-- build 202612161835 -->
