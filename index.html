@@ -5995,10 +5995,10 @@ function dtEditRender(){
   let body;
   if(wide){
     const tmW=RO&&!of("wait").length?tm.filter(x=>x!=="wait"):tm; // 참가 팀 확정: 대기가 비면 칸을 숨겨 팀 칸을 넓게
-    body=`<div class="dtCols" style="grid-template-columns:repeat(${tmW.length},minmax(0,1fr))">${tmW.map(x=>`<div class="dtCol" data-drop="${esc(x)}">${boxH(x)}<div class="card dtLC"><div class="apTop"><b>${esc(dtName(x))} · ${esc(t("r5.people").replace("{n}",DT.view==="ally"?of(x).filter(af).length:ST[x].n))}</b>${DT.view==="ally"||!RO?"":`<button type="button" class="cpBtn" data-cp="team" data-k="${esc(x)}">${esc(t("dt.cp"))}</button>`}</div><div class="dtList">${list(x)}</div>${dtWm(x,col(x))}</div></div>`).join("")}</div>`;
+    body=`<div class="dtCols" style="grid-template-columns:repeat(${tmW.length},minmax(0,1fr))">${tmW.map(x=>`<div class="dtCol" data-drop="${esc(x)}">${boxH(x)}<div class="card dtLC"><div class="apTop"><b>${esc(dtName(x))} · ${esc(t("r5.people").replace("{n}",DT.view==="ally"?of(x).filter(af).length:ST[x].n))}</b>${DT.view==="ally"?"":!RO?(x==="wait"?"":`<button type="button" class="btn ghost small" data-add="${esc(x)}">＋ ${esc(t("dt.add"))}</button>`):`<button type="button" class="cpBtn" data-cp="team" data-k="${esc(x)}">${esc(t("dt.cp"))}</button>`}</div><div class="dtList">${list(x)}</div>${dtWm(x,col(x))}</div></div>`).join("")}</div>`;
   } else {
     body=`<div class="dtTbs" style="grid-template-columns:repeat(${tm.length},minmax(0,1fr))">${tm.map(tabH).join("")}</div>${tilesH(DT.tab)}${RO?"":`<p class="help" style="margin:-2px 2px 10px">${esc(t("dt.tapHint"))}</p>`}
-      <div class="card"><div class="apTop"><b>${esc(dtName(DT.tab))} · ${esc(t("r5.people").replace("{n}",DT.view==="ally"?of(DT.tab).filter(af).length:ST[DT.tab].n))}</b>${DT.view==="ally"||!RO?"":`<button type="button" class="cpBtn" data-cp="team" data-k="${esc(DT.tab)}">${esc(t("dt.cp"))}</button>`}</div><div class="dtList">${list(DT.tab)}</div></div>`;
+      <div class="card"><div class="apTop"><b>${esc(dtName(DT.tab))} · ${esc(t("r5.people").replace("{n}",DT.view==="ally"?of(DT.tab).filter(af).length:ST[DT.tab].n))}</b>${DT.view==="ally"?"":!RO?(DT.tab==="wait"?"":`<button type="button" class="btn ghost small" data-add="${esc(DT.tab)}">＋ ${esc(t("dt.add"))}</button>`):`<button type="button" class="cpBtn" data-cp="team" data-k="${esc(DT.tab)}">${esc(t("dt.cp"))}</button>`}</div><div class="dtList">${list(DT.tab)}</div></div>`;
   }
   box.innerHTML=`<p class="help" style="margin:0 0 14px">${esc(t(RO?"dt.cfDesc":"dt.editDesc"))}</p>
     ${dtInfo(d,L,RO)}
@@ -9873,4 +9873,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612161835 -->
+<!-- build 202612161845 -->
