@@ -6051,7 +6051,7 @@ function dtEditRender(){
   const manF=nf=>{ const f=Object.assign({},nf); ["name","alliance","id"].forEach(k=>delete f[k]); Object.keys(f).forEach(k=>{ if(f[k]===""||f[k]==null||/^Other \|/.test(f[k])&&/^(inf|lan|mar)$/.test(k)) delete f[k]; }); return f; };
   const taken=self=>id=>(d.list||[]).some(p=>!p.man&&String(p.id||"")===id)||manCopy().some(m=>m.key!==self&&String(m.id||"")===id);
   const opt=d.opt||(LS.de.data&&LS.de.data.opt)||{};
-  box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{ DT.adding=b.dataset.add; DT.addAl=null; DT.addNm=""; dtEditRender(); const n=document.getElementById("adNm"); if(n) n.focus(); });
+  box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{ DT.adding=b.dataset.add; DT.addAl=null; DT.addNm=""; dtEditRender(); const n=document.getElementById("adAl"); if(n) n.focus(); /* 연맹 칸부터 입력 */ });
   const adAl=box.querySelector("#adAl"), adNm=box.querySelector("#adNm");
   if(adNm){ adAl.oninput=()=>DT.addAl=adAl.value; adNm.oninput=()=>DT.addNm=adNm.value;
     const go=()=>{ const a=adAl.value.trim().slice(0,20), n=adNm.value.trim().slice(0,30); if(!a||!n){ toast(t("dt.addNeed")); (a?adNm:adAl).focus(); return; }
@@ -9873,4 +9873,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612161845 -->
+<!-- build 202612161850 -->
