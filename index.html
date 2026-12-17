@@ -544,7 +544,8 @@
   .fmA{position:absolute;width:0;height:0;--c:#888}
   .fmA i{position:absolute;width:clamp(7px,1.4cqw,14px);height:clamp(7px,1.4cqw,14px);border-radius:50%;background:var(--c);border:2px solid #fff;transform:translate(-50%,-50%)}
   .fmA b{position:absolute;left:0;bottom:clamp(6px,1.4cqw,14px);transform:translateX(-50%);background:var(--c);color:#fff;border:2px solid #fff;border-radius:999px;padding:clamp(1px,.4cqw,4px) clamp(5px,1cqw,10px);font-size:clamp(9.5px,1.9cqw,18px);font-weight:800;line-height:1.15;white-space:nowrap}
-  .fmA.down b{bottom:auto;top:clamp(6px,1.4cqw,14px)}
+  .fmA.lt b{color:#1f2329;border-color:rgba(0,0,0,.28)}.fmA.lt i{border-color:rgba(0,0,0,.28)}
+.fmA.down b{bottom:auto;top:clamp(6px,1.4cqw,14px)}
   .fmA.l b{transform:translateX(calc(-100% + 8px))}
   .foSum{text-align:center;font-weight:800;margin:8px 0 4px}
   .foRules{margin:10px 0 0;padding-left:0;list-style:none;font-size:14px;line-height:1.7;color:var(--text2)}
@@ -5006,7 +5007,8 @@ function foMapSvg(){
   for(const [n,xy] of Object.entries(MAP_SH)){ const [x,y]=mapXY(xy); o.push(`<span class="fmB fmBS" style="${pos(x,y)}"><b>${n}</b></span>`); }
   for(const [tag,X,Y,col,down] of MAP_AL){
     const [px,py]=mapXY([X,Y]);
-    o.push(`<span class="fmA${down?" "+down:""}" style="${pos(px,py)};--c:${col}"><i></i><b>${esc(tag)}</b></span>`);
+    const c2=alColor(tag)||col, lt=alLight(c2);
+    o.push(`<span class="fmA${down?" "+down:""}${lt?" lt":""}" style="${pos(px,py)};--c:${c2}"><i></i><b>${esc(tag)}</b></span>`);
   }
   return `<div class="fmap" role="img">${o.join("")}</div>`;
 }
@@ -6384,6 +6386,13 @@ const FAC_PAL=["#3fa88a","#5c6cf0","#ff4d4d","#f2b233","#f4f4f4","#7a3b18","#a07
 const FAC_SEED={"al":{"M90":{"x":713,"y":646,"c":"#3fa88a"},"SSS":{"x":707,"y":425,"c":"#5c6cf0"},"SUS":{"x":426,"y":633,"c":"#ff4d4d"},"IMM":{"x":574,"y":725,"c":"#f2b233"},"NRD":{"x":473,"y":426,"c":"#f4f4f4"},"NYX":{"x":280,"y":439,"c":"#7a3b18"},"ACK":{"x":975,"y":967,"c":"#a07cf0"}},"nodes":[{"id":"f0","x":1034,"y":1028,"t":"con","l":1},{"id":"f1","x":923,"y":1029,"t":"pro","l":1},{"id":"f2","x":1035,"y":900,"t":"gat","l":1},{"id":"f3","x":835,"y":1030,"t":"wpn","l":2},{"id":"f4","x":1034,"y":831,"t":"wpn","l":2},{"id":"f5","x":926,"y":920,"t":"tech","l":1},{"id":"f6","x":1035,"y":714,"t":"pro","l":1},{"id":"f7","x":739,"y":1003,"t":"trn","l":2},{"id":"f8","x":610,"y":1102,"t":"gat","l":1},{"id":"f9","x":638,"y":1034,"t":"con","l":1},{"id":"f10","x":839,"y":833,"t":"tech","l":3},{"id":"f11","x":1037,"y":635,"t":"def","l":2},{"id":"f12","x":1107,"y":538,"t":"gat","l":1},{"id":"f13","x":712,"y":927,"t":"def","l":2},{"id":"f14","x":926,"y":712,"t":"trn","l":2},{"id":"f15","x":740,"y":835,"t":"con","l":3},{"id":"f16","x":1038,"y":537,"t":"con","l":1},{"id":"f17","x":513,"y":1006,"t":"def","l":2},{"id":"f18","x":1038,"y":457,"t":"trn","l":2},{"id":"f19","x":842,"y":640,"t":"exp","l":3},{"id":"f20","x":789,"y":690,"t":"def","l":4},{"id":"f21","x":416,"y":1040,"t":"wpn","l":2},{"id":"f22","x":514,"y":908,"t":"tech","l":1},{"id":"f23","x":910,"y":512,"t":"tech","l":1},{"id":"f24","x":564,"y":838,"t":"wpn","l":4},{"id":"f25","x":464,"y":928,"t":"trn","l":2},{"id":"f26","x":840,"y":542,"t":"con","l":3},{"id":"f27","x":931,"y":414,"t":"def","l":2},{"id":"f28","x":1041,"y":305,"t":"wpn","l":2},{"id":"f29","x":307,"y":1009,"t":"pro","l":1},{"id":"f30","x":469,"y":840,"t":"exp","l":3},{"id":"f31","x":248,"y":1040,"t":"gat","l":1},{"id":"f32","x":801,"y":464,"t":"wpn","l":4},{"id":"f33","x":1042,"y":214,"t":"pro","l":1},{"id":"f34","x":1043,"y":119,"t":"con","l":1},{"id":"f35","x":220,"y":932,"t":"tech","l":1},{"id":"f36","x":310,"y":842,"t":"tech","l":3},{"id":"f37","x":845,"y":307,"t":"tech","l":3},{"id":"f38","x":934,"y":218,"t":"tech","l":1},{"id":"f39","x":121,"y":1011,"t":"con","l":1},{"id":"f40","x":374,"y":695,"t":"def","l":4},{"id":"f41","x":126,"y":933,"t":"pro","l":1},{"id":"f42","x":748,"y":307,"t":"exp","l":3},{"id":"f43","x":934,"y":122,"t":"gat","l":1},{"id":"f44","x":750,"y":222,"t":"trn","l":2},{"id":"f45","x":125,"y":845,"t":"wpn","l":2},{"id":"f46","x":223,"y":746,"t":"def","l":2},{"id":"f47","x":847,"y":122,"t":"wpn","l":2},{"id":"f48","x":313,"y":647,"t":"con","l":3},{"id":"f49","x":651,"y":255,"t":"tech","l":1},{"id":"f50","x":571,"y":312,"t":"def","l":4},{"id":"f51","x":751,"y":125,"t":"pro","l":1},{"id":"f52","x":314,"y":549,"t":"exp","l":3},{"id":"f53","x":127,"y":729,"t":"trn","l":2},{"id":"f54","x":372,"y":468,"t":"wpn","l":4},{"id":"f55","x":472,"y":314,"t":"con","l":3},{"id":"f56","x":129,"y":647,"t":"con","l":1},{"id":"f57","x":255,"y":521,"t":"tech","l":1},{"id":"f58","x":649,"y":127,"t":"def","l":2},{"id":"f59","x":78,"y":651,"t":"gat","l":1},{"id":"f60","x":227,"y":472,"t":"trn","l":2},{"id":"f61","x":425,"y":254,"t":"def","l":2},{"id":"f62","x":132,"y":525,"t":"def","l":2},{"id":"f63","x":526,"y":130,"t":"con","l":1},{"id":"f64","x":318,"y":315,"t":"tech","l":3},{"id":"f65","x":474,"y":129,"t":"trn","l":2},{"id":"f66","x":525,"y":78,"t":"gat","l":1},{"id":"f67","x":132,"y":428,"t":"wpn","l":2},{"id":"f68","x":358,"y":132,"t":"wpn","l":2},{"id":"f69","x":231,"y":229,"t":"tech","l":1},{"id":"f70","x":131,"y":318,"t":"pro","l":1},{"id":"f71","x":134,"y":229,"t":"gat","l":1},{"id":"f72","x":231,"y":132,"t":"pro","l":1},{"id":"f73","x":134,"y":132,"t":"con","l":1}],"edges":[{"al":"ACK","a":"@ACK","b":"f0"},{"al":"ACK","a":"@ACK","b":"f1"},{"al":"ACK","a":"@ACK","b":"f2"},{"al":"ACK","a":"@ACK","b":"f5"},{"al":"ACK","a":"f1","b":"f3"},{"al":"ACK","a":"f3","b":"f7"},{"al":"ACK","a":"f7","b":"f13"},{"al":"IMM","a":"@IMM","b":"f15"},{"al":"IMM","a":"@IMM","b":"f24"},{"al":"IMM","a":"f24","b":"f30"},{"al":"IMM","a":"f30","b":"f22"},{"al":"IMM","a":"f30","b":"f40"},{"al":"IMM","a":"f8","b":"f9"},{"al":"IMM","a":"f9","b":"f17"},{"al":"IMM","a":"f17","b":"f21"},{"al":"IMM","a":"f17","b":"f25"},{"al":"IMM","a":"f21","b":"f29"},{"al":"IMM","a":"f29","b":"f36"},{"al":"SUS","a":"@SUS","b":"f40"},{"al":"SUS","a":"f40","b":"f24"},{"al":"SUS","a":"f40","b":"f48"},{"al":"SUS","a":"f48","b":"f46"},{"al":"SUS","a":"f46","b":"f45"},{"al":"SUS","a":"f45","b":"f41"},{"al":"SUS","a":"f41","b":"f39"},{"al":"SUS","a":"f39","b":"f31"},{"al":"SUS","a":"f41","b":"f35"},{"al":"SUS","a":"f46","b":"f53"},{"al":"SUS","a":"f48","b":"f52"},{"al":"SUS","a":"f52","b":"f64"},{"al":"NRD","a":"@NRD","b":"f52"},{"al":"NRD","a":"f52","b":"f36"},{"al":"NRD","a":"@NRD","b":"f50"},{"al":"NRD","a":"@NRD","b":"f26"},{"al":"NRD","a":"@NRD","b":"f32"},{"al":"NRD","a":"f50","b":"f61"},{"al":"NRD","a":"f61","b":"f68"},{"al":"NRD","a":"f68","b":"f65"},{"al":"NRD","a":"f68","b":"f72"},{"al":"NRD","a":"f72","b":"f73"},{"al":"NRD","a":"f73","b":"f71"},{"al":"NRD","a":"f71","b":"f69"},{"al":"M90","a":"@M90","b":"f20"},{"al":"M90","a":"f20","b":"f10"},{"al":"M90","a":"f20","b":"f19"},{"al":"M90","a":"f19","b":"f14"},{"al":"M90","a":"f14","b":"f6"},{"al":"M90","a":"f6","b":"f4"},{"al":"M90","a":"f6","b":"f11"},{"al":"M90","a":"f11","b":"f16"},{"al":"M90","a":"f16","b":"f12"},{"al":"M90","a":"f19","b":"f26"},{"al":"M90","a":"f26","b":"f23"},{"al":"M90","a":"f26","b":"f32"},{"al":"SSS","a":"@SSS","b":"f42"},{"al":"SSS","a":"f42","b":"f37"},{"al":"SSS","a":"f42","b":"f44"},{"al":"SSS","a":"f44","b":"f51"},{"al":"SSS","a":"f51","b":"f47"},{"al":"SSS","a":"f42","b":"f49"},{"al":"SSS","a":"f49","b":"f50"},{"al":"SSS","a":"f50","b":"f55"},{"al":"SSS","a":"f55","b":"f54"},{"al":"SSS","a":"f51","b":"f58"},{"al":"SSS","a":"f58","b":"f63"},{"al":"SSS","a":"f63","b":"f66"},{"al":"NYX","a":"@NYX","b":"f57"},{"al":"NYX","a":"f57","b":"f60"},{"al":"NYX","a":"f60","b":"f67"},{"al":"NYX","a":"f67","b":"f62"},{"al":"NYX","a":"f62","b":"f56"},{"al":"NYX","a":"f56","b":"f59"},{"al":"NYX","a":"f67","b":"f70"}],"sel":{"M90":["f4","f6","f10","f11","f12","f14","f16","f19","f20","f23","f26","f32"],"SSS":["f37","f42","f44","f47","f49","f50","f51","f54","f55","f58","f63","f66"],"SUS":["f24","f31","f35","f39","f40","f41","f45","f46","f48","f52","f53","f64"],"IMM":["f8","f9","f15","f17","f21","f22","f24","f25","f29","f30","f36","f40"],"NRD":["f26","f32","f36","f50","f52","f61","f65","f68","f69","f71","f72","f73"],"NYX":["f56","f57","f59","f60","f62","f67","f70"],"ACK":["f0","f1","f2","f3","f5","f7","f13"]}};
 const FAC_LM={"castle":[583,574],"fort":{"10":[818,924],"9":[927,798],"11":[583,930],"8":[931,581],"12":[348,934],"7":[935,331],"1":[223,809],"6":[826,223],"2":[227,593],"5":[574,226],"3":[231,340],"4":[355,228]},"sh":{"1":[583,782],"4":[779,578],"2":[387,582],"3":[582,387]}};
 const FAC={data:null,v:0,at:0,by:"",loading:false,err:false,saving:false,map:null,dirty:false,al:"",ver:"A",bmode:"draw",zoom:(window.innerWidth<700?2.25:1),hist:[],clearSure:false};
+// 연맹 색: 서버 탭 시설 공유에서 정한 색 (R5가 불러온 시설 지도 → 공개 설정의 색 → 기본 시설 지도 색). 없으면 ""
+function alColor(tag){ const k=String(tag||"").toUpperCase(), f=m=>m&&m.al?Object.keys(m.al).find(x=>x.toUpperCase()===k):null;
+  let x=f(FAC.map); if(x&&FAC.map.al[x].c) return FAC.map.al[x].c;
+  if(typeof CFG_ALCOL==="object"&&CFG_ALCOL){ x=Object.keys(CFG_ALCOL).find(y=>y.toUpperCase()===k); if(x) return CFG_ALCOL[x]; }
+  x=f(FAC_SEED); return x?FAC_SEED.al[x].c:""; }
+// 밝은 색(흰색 등) 위에는 어두운 글씨
+function alLight(c){ const m=/^#?([0-9a-f]{6})$/i.exec(String(c||"")); if(!m) return false; const n=parseInt(m[1],16), r=n>>16&255, g=n>>8&255, b=n&255; return (r*299+g*587+b*114)/1000>180; }
 const facK=0.72;
 const facXY=(X,Y)=>[(X-Y+1199)/2,(2398-X-Y)/2*facK];
 const facGame=(sx,sy)=>{ const a=2*sx-1199, b=2398-2*sy/facK; return [Math.round(Math.max(0,Math.min(1199,(a+b)/2))),Math.round(Math.max(0,Math.min(1199,(b-a)/2)))]; };
@@ -8861,7 +8870,7 @@ async function renderR5(){
 const CS={data:null, loading:false, err:false, saving:false};
 const CS_SEED=Date.parse("2026-11-07T00:00:00Z"), CS_COL={M90:"#8b5cf6",IMM:"#f97316",NRD:"#ec4899",SSS:"#0ea5e9",SUS:"#ca8a04"}, CS_PAL=["#14b8a6","#6366f1","#ef4444","#84cc16","#a855f7","#f59e0b","#06b6d4","#64748b"];
 // 연맹 색: 서버 탭 시설 공유의 연맹 색을 따름 (불러오기 전에는 기본 시설 지도 색)
-const csCol=a=>{ const m=(FAC.map&&FAC.map.al&&FAC.map.al[a])||(FAC_SEED.al&&FAC_SEED.al[a]); return m&&m.c||CS_COL[a]||CS_PAL[[...String(a)].reduce((s,c)=>s+c.charCodeAt(0),0)%CS_PAL.length]; };
+const csCol=a=>{ return alColor(a)||CS_COL[a]||CS_PAL[[...String(a)].reduce((s,c)=>s+c.charCodeAt(0),0)%CS_PAL.length]; };
 const csIso=ms=>new Date(ms).toISOString().slice(0,10);
 const csMd=ms=>{ const d=new Date(ms); return (d.getUTCMonth()+1)+"/"+d.getUTCDate(); };
 const csDay=ms=>`${csMd(ms)} (${fmtDay(ms,{weekday:"short"})})`;
@@ -8972,7 +8981,7 @@ function csSetPop(ev,ni){
 /* ---------- home ---------- */
 // 다음 서버전: 앱스 스크립트(config.svsNext, SVS_DATE 속성 반영)가 우선, 없으면 28일 주기로 계산
 const SVS_ANCHOR = "2026-12-05", DAY_MS = 86400000;
-let CFG_SVS = null, CFG_NEWS = {};
+let CFG_SVS = null, CFG_NEWS = {}, CFG_ALCOL = null;
 // 공지(등록·수정)된 지 3일 안이면 New!
 const isNew=k=>{ const at=+CFG_NEWS[k]||0; return at>0 && Date.now()-at < 3*DAY_MS; };
 function todayUtcMs(){ return Date.parse(new Date().toISOString().slice(0,10)+"T00:00:00Z"); }
@@ -9072,17 +9081,19 @@ function renderHome(){
 }
 // 신청 현황 그래프 (파이 + 옆 목록). 상위 5개 연맹 외에는 기타로 묶음
 const LV_PAL=["#3182f6","#8e4ec6","#f76b15","#e93d82","#0ea5e9","#eab308","#8b95a1"];
+// 연맹마다 시설 공유 색 (없으면 기본 팔레트, 기타는 회색)
+const lvCol=(k,i)=>k===t("r5h.lvEtc")?LV_PAL[6]:alColor(k)||LV_PAL[i%6];
 function lvPie(arr,R){ const tot=arr.reduce((a,b)=>a+b[1],0)||1, c=R+2; let a=-Math.PI/2, out="";
-  if(arr.length===1) return `<svg class="lvPie" width="${c*2}" height="${c*2}" viewBox="0 0 ${c*2} ${c*2}"><circle cx="${c}" cy="${c}" r="${R}" fill="${LV_PAL[0]}"/><text x="${c}" y="${c+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">100%</text></svg>`;
-  arr.forEach(([k,v],i)=>{ const b=a+v/tot*2*Math.PI, la=b-a>Math.PI?1:0, f=x=>x.toFixed(2), col=k===t("r5h.lvEtc")?LV_PAL[6]:LV_PAL[i%6];
+  if(arr.length===1) return `<svg class="lvPie" width="${c*2}" height="${c*2}" viewBox="0 0 ${c*2} ${c*2}"><circle cx="${c}" cy="${c}" r="${R}" fill="${lvCol(arr[0][0],0)}" stroke="rgba(0,0,0,.15)"/><text x="${c}" y="${c+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${alLight(lvCol(arr[0][0],0))?"#1f2329":"#fff"}">100%</text></svg>`;
+  arr.forEach(([k,v],i)=>{ const b=a+v/tot*2*Math.PI, la=b-a>Math.PI?1:0, f=x=>x.toFixed(2), col=lvCol(k,i);
     out+=`<path d="M${c},${c} L${f(c+R*Math.cos(a))},${f(c+R*Math.sin(a))} A${R},${R} 0 ${la} 1 ${f(c+R*Math.cos(b))},${f(c+R*Math.sin(b))} Z" fill="${col}" stroke="var(--card)" stroke-width="2"/>`;
-    const m=(a+b)/2, p=Math.round(v/tot*100); if(p>=(R<70?12:8)) out+=`<text x="${f(c+R*.62*Math.cos(m))}" y="${f(c+R*.62*Math.sin(m)+4)}" text-anchor="middle" font-size="${R<70?11:12}" font-weight="800" fill="#fff">${p}%</text>`; a=b; });
+    const m=(a+b)/2, p=Math.round(v/tot*100); if(p>=(R<70?12:8)) out+=`<text x="${f(c+R*.62*Math.cos(m))}" y="${f(c+R*.62*Math.sin(m)+4)}" text-anchor="middle" font-size="${R<70?11:12}" font-weight="800" fill="${alLight(col)?"#1f2329":"#fff"}">${p}%</text>`; a=b; });
   return `<svg class="lvPie" width="${c*2}" height="${c*2}" viewBox="0 0 ${c*2} ${c*2}" role="img">${out}</svg>`; }
 function r5LiveH(k,v,two){ const now=Date.now(), D=DAY_MS, left=Math.max(0,v.end-now), dd=Math.floor(left/D), hh=Math.floor(left%D/3600e3), mm=Math.floor(left%3600e3/60000);
   const nu=(key,n)=>t("r5h."+key).replace("{n}",n), lt=dd?nu("lvD",dd)+(hh?" "+nu("lvH",hh):""):hh?nu("lvH",hh)+(mm?" "+nu("lvM",mm):""):nu("lvM",Math.max(1,mm));
   const tot=v.n||0, al=(v.al||[]).slice(0,5); if((v.al||[]).length>5) al.push([t("r5h.lvEtc"),(v.al||[]).slice(5).reduce((a,b)=>a+b[1],0)]);
   const title=k==="de"?`🐉 ${t("home.deTab")} ${t("ph.join")}`:`🏛️ ${t("r5h.posAp")}`, href=k==="de"?"#r5deapps":"#r5apps", btn=k==="de"?"ls.deTitle":"ap.title2";
-  const leg=`<div class="lvLeg">${al.map(([a,n],i)=>`<div><i style="background:${a===t("r5h.lvEtc")?LV_PAL[6]:LV_PAL[i%6]}"></i><b>${esc(a)} (${n})</b><span>${Math.round(n/(tot||1)*100)}%</span></div>`).join("")}</div>`;
+  const leg=`<div class="lvLeg">${al.map(([a,n],i)=>`<div><i style="background:${lvCol(a,i)};box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></i><b>${esc(a)} (${n})</b><span>${Math.round(n/(tot||1)*100)}%</span></div>`).join("")}</div>`;
   return `<div class="lvP"><div class="lvH"><b>${esc(title)}</b></div>
     <div class="lvSub">${v.closed||left<=0?`<span class="lvCl">${esc(t("r5h.lvClosed"))}</span>`:`<span class="lvDl">⏰ ${esc(t("r5h.lvLeft").replace("{t}",lt))}</span>`}</div>
     <div class="lvNum"><b>${tot}</b><small>${esc(t("r5h.lvAppl"))}</small>${v.today?`<span class="lvToday">${esc(t("r5h.lvToday").replace("{n}",v.today))}</span>`:""}</div>
@@ -10124,6 +10135,7 @@ async function loadConfig(){
     OCR_ON = !!(j && j.ok && j.ocr);
     if(j && j.svsNext) CFG_SVS = j.svsNext;
     if(j && j.news) CFG_NEWS = j.news;
+    if(j && j.alCol && typeof j.alCol==="object") CFG_ALCOL = j.alCol;
     if(j && j.minBuild!=null){ MIN_BUILD=+j.minBuild||0; UPD_AT=Date.now(); }
   }catch(e){ OCR_ON = true; }
   configLoaded = true;
@@ -10201,4 +10213,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612180320 -->
+<!-- build 202612180330 -->
