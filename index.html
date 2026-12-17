@@ -8914,10 +8914,11 @@ function csRender(){
     const rb=box.querySelector("#csRe"); if(rb) rb.onclick=()=>{ csLoad(); csRender(); }; return; }
   const today=todayUtcMs(), ev=csCalc(CS.data,today+130*DAY_MS), ni=Math.max(0,ev.findIndex(e=>e.ms>=today));
   const strip=ev.slice(Math.max(0,ni-1),ni+5).map(e=>`<div class="s${e.ms<today?" past":e===ev[ni]?" now":""}${e.lost?" lost":""}"><div class="dt">${esc(csMd(e.ms))}${e.ms<today?`<span class="tg">${esc(t("cs.tgPrev"))}</span>`:e===ev[ni]?`<span class="tg">${esc(t(e.ms===today?"cs.tgToday":"cs.tgNext"))}</span>`:""}</div><div class="ev">${esc(csEv(e))}</div><div class="al">${e.lost?csOpp():csAl(e.who)}</div></div>`).join("");
+  const nsv=ev.findIndex(e=>e.svs&&e.ms>=today); /* 오늘 포함 앞으로 오는 첫 SvS: 결과 칸 항상 보임 */
   const rows=ev.slice(Math.max(0,ni-3),ni+8).map(e=>{ const past=e.ms<today, i=ev.indexOf(e);
     const meta=!e.lost&&e.orig?`<span class="csTag sw"><i class="csSw">⇄</i> ${esc(t("cs.orig").replace("{a}",e.orig))}</span>`:"";
-    // 왼쪽 칸: SvS 결과 (다음 일정(파란 줄)이 되면부터 계속) · 오른쪽 칸: 스왑 (언제나, 뺏긴 회차 빼고)
-    const rv=e.lv?e.lv.v:"", res=e.svs&&(e.ms<=today||i===ni)?`<button type="button" class="btn ghost small csRes${rv==="L"?" L":rv==="K"?" K":""}" data-rs="${i}">${rv==="L"?"✕ "+esc(t("cs.lost")):rv==="K"?"○ "+esc(t("cs.kept")):esc(t("cs.none"))}</button>`:`<span class="ph"></span>`;
+    // 왼쪽 칸: SvS 결과 (지난 SvS 전부 + 오늘 포함 앞으로 오는 첫 SvS) · 오른쪽 칸: 스왑 (언제나, 뺏긴 회차 빼고)
+    const rv=e.lv?e.lv.v:"", res=e.svs&&(e.ms<today||i===nsv)?`<button type="button" class="btn ghost small csRes${rv==="L"?" L":rv==="K"?" K":""}" data-rs="${i}">${rv==="L"?"✕ "+esc(t("cs.lost")):rv==="K"?"○ "+esc(t("cs.kept")):esc(t("cs.none"))}</button>`:`<span class="ph"></span>`;
     const bt=res+(e.lost?`<span class="ph"></span>`:`<button type="button" class="btn ghost small" data-sw="${i}"><i class="csSw">⇄</i> ${esc(t("cs.swap"))}</button>`);
     return `<div class="r${past?" pst":""}${e.lost?" lost":""}${i===ni&&!past?" next":""}"><span class="d">${esc(csDay(e.ms))}<small>${esc(csEv(e))}</small></span><span class="e">${esc(csEv(e))}</span><span class="w">${e.lost?csOpp():csAl(e.who)}</span><span class="m">${meta}</span><span class="bt">${bt}</span></div>`; });
   const cut=ev.slice(Math.max(0,ni-3),ni).length; rows.splice(cut,0,`<div class="now">${esc(t("cs.today").replace("{d}",csMd(today)))}</div>`);
@@ -10214,4 +10215,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612180335 -->
+<!-- build 202612180345 -->
