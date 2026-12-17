@@ -196,7 +196,7 @@
   .tli:before{content:"";position:absolute;inset-inline-start:-15px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--surface2);border:2px solid var(--card)}
   .tli .d{flex:none;min-width:74px;color:var(--muted);font-weight:700;font-size:13px}.tli .tlSub{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:1px}
   .tli.ok{color:var(--muted)}.tli .tDone{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}.tli.ok:before{background:var(--accent)}
-  .tli.now{color:var(--text);font-weight:700}.tli .csAl{font-weight:inherit;color:inherit;gap:5px;vertical-align:top}.tli .csAl i{width:9px;height:9px}.tli.ok .csAl i{opacity:.55}.tli.now:before{background:var(--err);box-shadow:0 0 0 3px var(--errSoft,rgba(229,72,77,.18))}
+  .tli.now{color:var(--text);font-weight:700}.tli.now:before{background:var(--err);box-shadow:0 0 0 3px var(--errSoft,rgba(229,72,77,.18))}
   .tToday{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--err);border-radius:6px;padding:0 6px;vertical-align:1px}
   .pubChips{display:flex;flex-wrap:wrap;gap:6px}
   .pubChip{font-size:13px;font-weight:700;border-radius:9px;padding:5px 9px;background:var(--surface);color:var(--muted)}
@@ -9265,9 +9265,10 @@ function r5HomeRender(box,noLoad){
   const past=all.filter(e=>e[1]<today), next=all.filter(e=>e[1]>=today);
   const evs=past.slice(-3).concat(next.slice(0,8));
   /* 캐슬 전투 · SvS 전투 줄: 캐슬 로테이션 차례 연맹 (뺏김이면 상대 서버) */
-  if(S&&!CS.data&&!CS.loading&&!CS.err) csLoad();
-  const csM={}; if(CS.data) csCalc(CS.data,today+120*D).forEach(e=>{ csM[e.d]=e; });
-  const csTl=(k,a)=>{ if(k!=="r5h.castle"&&k!=="r5h.svs") return ""; const e=csM[csIso(Math.floor(a/D)*D)]; if(!e||e.svs!==(k==="r5h.svs")) return ""; return ` · ${e.lost?csOpp():csAl(e.who)}`; };
+  const CSD=CS.data||(S&&S.cs); /* 상태 응답에 같이 옴 → 일정과 동시에 */
+  if(S&&!CSD&&!CS.loading&&!CS.err) csLoad();
+  const csM={}; if(CSD) csCalc(CSD,today+120*D).forEach(e=>{ csM[e.d]=e; });
+  const csTl=(k,a)=>{ if(k!=="r5h.castle"&&k!=="r5h.svs") return ""; const e=csM[csIso(Math.floor(a/D)*D)]; if(!e||e.svs!==(k==="r5h.svs")) return ""; return ` (${esc(e.lost?t("cs.opp"):e.who)})`; };
   const evHtml=evs.map(([a,b,k,done])=>{ const cls=b<today?"ok":a<=today?"now":""; const lab=a===b?`${md(a)} (${wd(a)})`:`${md(a)}~${md(b)}`;
     return `<div class="tli ${cls}"><span class="d">${esc(lab)}</span><span${done&&!done.stale&&(!done.early||b<today)?' class="tDone"':""}>${esc(k.split("|").map(x=>/\./.test(x)?t(x):x).join(" "))}${csTl(k,a)}${cls==="now"?` <span class="tToday">${esc(t("r5h.today"))}</span>`:""}</span></div>`; }).join("");
   const row=([href,ic,tk,st,cus],n)=>`<a class="hRow r5Row" href="${href}">${n?`<span class="stepNo">${n}</span>`:""}<span class="ic">${ic}</span><div><b>${esc(t(tk))}</b></div><span class="r5St ${st}">${cus!=null?esc(cus):st==="ok"?esc(t("r5h.done")):st==="todo"?esc(t("r5h.todo")):st==="re"?esc(t("r5h.redo")):""}</span><span class="arr">›</span></a>`;
@@ -10221,4 +10222,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612180425 -->
+<!-- build 202612180430 -->
