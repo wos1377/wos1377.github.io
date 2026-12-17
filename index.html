@@ -434,17 +434,17 @@
   .csStrip,.csPv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.csStrip{padding:0!important}
   .csStrip .s,.csPv .s{flex:1 0 120px;padding:12px 14px;border-inline-end:1px solid var(--line);scroll-snap-align:start;min-width:0}.csStrip .s:last-child,.csPv .s:last-child{border-inline-end:0}
   .csStrip .dt,.csPv .dt{font-weight:800;font-variant-numeric:tabular-nums}.csStrip .ev,.csPv .ev{font-size:12px;color:var(--text2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.csStrip .al,.csPv .al{margin-top:6px}
-  .csStrip .s.past{opacity:.5}.csStrip .s.now{background:var(--accentSoft)}.csStrip .s.lost,.csPv .s.lk{background:var(--surface)}.csStrip .s.lost *,.csPv .s.lk *{color:var(--muted)}
+  .csStrip .s.past{background:var(--surface)}.csStrip .s.past *{color:var(--muted)}.csStrip .s.past .csAl i{opacity:.55}.csStrip .s.now{background:var(--accentSoft);box-shadow:inset 0 0 0 2px var(--accent)}.csStrip .s.now:first-child{border-radius:inherit}.csStrip .s.lost,.csPv .s.lk{background:var(--surface)}.csStrip .s.lost *,.csPv .s.lk *{color:var(--muted)}
   .csAl{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--text)}.csAl i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}.csAl.opp{color:var(--muted);font-weight:700}
   .csL{padding:0!important;overflow:hidden}
   .csL .r{display:grid;grid-template-columns:96px 160px 100px 1fr 198px;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line)}.csL .r:last-child{border-bottom:0}
-  .csL .r.pst,.csL .r.pst .csAl{color:var(--muted)}.csL .r.pst .csAl i{opacity:.5}.csL .r.next{background:var(--accentSoft)}.csL .r.lost{background:var(--surface)}
+  .csL .r.pst{background:var(--surface)}.csL .r.pst,.csL .r.pst .csAl{color:var(--muted)}.csL .r.pst .csAl i{opacity:.5}.csL .r.next{background:var(--accentSoft)}.csL .r.lost{background:var(--surface)}
   .csL .d{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.csL .d small{display:none}.csL .e{font-size:13.5px;color:var(--text2);min-width:0}.csL .r.pst .e{color:var(--muted)}
   .csL .m{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
   .csL .bt{display:grid;grid-template-columns:110px 82px;gap:6px;justify-content:end}.csL .bt .btn{min-height:32px;padding:0 4px;font-size:12.5px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.csL .bt .ph{visibility:hidden}
   .csL .bt .csRes.K,.csL .bt .csRes.L{color:var(--text2)}.csL .bt .csRes:not(.K):not(.L){color:var(--text2);border:1.5px dashed var(--muted);background:var(--card)}
   .csPick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.csPick button{font:inherit;font-weight:800;font-size:15px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}.csPick button.on{border-color:var(--accent);background:var(--accentSoft);color:var(--accentText)}
-  .csTag{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--surface);color:var(--text2)}.csTag.sw{background:var(--accentSoft);color:var(--accentText)}
+  .csTag{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--surface);color:var(--text2)}.csTag.sw{background:rgba(245,158,11,.16);color:#c2610c}.csSw{font-style:normal;font-weight:900;color:#e08a00}html[data-theme=dark] .csSw{color:#fbbf24}.csTag.sw .csSw{color:inherit}html[data-theme=dark] .csTag.sw{color:#fbbf24}
   button.csTag{border:0;cursor:pointer;justify-self:center;align-self:center;font-family:inherit}.csTag.lost{background:var(--errSoft,#fde8e8);color:var(--err,#e5484d)}
   .csL .now{display:flex;align-items:center;gap:10px;padding:4px 16px;font-size:12px;font-weight:800;color:var(--accentText)}.csL .now:before,.csL .now:after{content:"";flex:1;height:1px;background:var(--accent);opacity:.5}
   .csPop{width:460px;max-width:calc(100vw - 32px);align-self:center;max-height:calc(100vh - 32px);overflow:auto}.csPH{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.csPH h2{margin:0}
@@ -8905,10 +8905,10 @@ function csRender(){
   const today=todayUtcMs(), ev=csCalc(CS.data,today+130*DAY_MS), ni=Math.max(0,ev.findIndex(e=>e.ms>=today));
   const strip=ev.slice(Math.max(0,ni-1),ni+5).map(e=>`<div class="s${e.ms<today?" past":e===ev[ni]?" now":""}${e.lost?" lost":""}"><div class="dt">${esc(csMd(e.ms))}</div><div class="ev">${esc(csEv(e))}</div><div class="al">${e.lost?csOpp():csAl(e.who)}</div></div>`).join("");
   const rows=ev.slice(Math.max(0,ni-3),ni+8).map(e=>{ const past=e.ms<today, i=ev.indexOf(e);
-    const meta=!e.lost&&e.orig?`<span class="csTag sw">🔁 ${esc(t("cs.orig").replace("{a}",e.orig))}</span>`:"";
+    const meta=!e.lost&&e.orig?`<span class="csTag sw"><i class="csSw">⇄</i> ${esc(t("cs.orig").replace("{a}",e.orig))}</span>`:"";
     // 왼쪽 칸: SvS 결과 (다음 일정(파란 줄)이 되면부터 계속) · 오른쪽 칸: 스왑 (언제나, 뺏긴 회차 빼고)
     const rv=e.lv?e.lv.v:"", res=e.svs&&(e.ms<=today||i===ni)?`<button type="button" class="btn ghost small csRes${rv==="L"?" L":rv==="K"?" K":""}" data-rs="${i}">${rv==="L"?"✕ "+esc(t("cs.lost")):rv==="K"?"○ "+esc(t("cs.kept")):esc(t("cs.none"))}</button>`:`<span class="ph"></span>`;
-    const bt=res+(e.lost?`<span class="ph"></span>`:`<button type="button" class="btn ghost small" data-sw="${i}">🔁 ${esc(t("cs.swap"))}</button>`);
+    const bt=res+(e.lost?`<span class="ph"></span>`:`<button type="button" class="btn ghost small" data-sw="${i}"><i class="csSw">⇄</i> ${esc(t("cs.swap"))}</button>`);
     return `<div class="r${past?" pst":""}${e.lost?" lost":""}${i===ni&&!past?" next":""}"><span class="d">${esc(csDay(e.ms))}<small>${esc(csEv(e))}</small></span><span class="e">${esc(csEv(e))}</span><span class="w">${e.lost?csOpp():csAl(e.who)}</span><span class="m">${meta}</span><span class="bt">${bt}</span></div>`; });
   const cut=ev.slice(Math.max(0,ni-3),ni).length; rows.splice(cut,0,`<div class="now">${esc(t("cs.today").replace("{d}",csMd(today)))}</div>`);
   box.innerHTML=head+`<div class="csSub">${esc(t("cs.glance"))}</div><div class="card csStrip">${strip}</div><div class="csSub">${esc(t("cs.all"))}</div><div class="card csL">${rows.join("")}</div>`;
@@ -8926,7 +8926,7 @@ function csResPop(e){ const lv=e.lv, cur=lv?lv.v:"";
 function csCur(){ const o=(CS.data.orders||[]).slice().sort((a,b)=>a.from<b.from?-1:1); return (o[o.length-1]||{}).order||[]; }
 function csSwapPop(e){ const base=e.orig||e.who, cur=csCur(), opts=cur.concat(Object.values(CS.data.swaps||{}).map(s=>s.a)).filter((a,i,A)=>a!==base&&A.indexOf(a)===i);
   let pick=e.kind==="swap"?e.who:opts[0]||"";
-  const ov=overlay(`<div class="card csPop" role="dialog" aria-modal="true"><div class="csPH"><h2>🔁 ${esc(t("cs.swT"))}</h2><button type="button" class="btn ghost small" data-x>✕</button></div>
+  const ov=overlay(`<div class="card csPop" role="dialog" aria-modal="true"><div class="csPH"><h2><i class="csSw">⇄</i> ${esc(t("cs.swT"))}</h2><button type="button" class="btn ghost small" data-x>✕</button></div>
     <div class="help" style="margin:0">${esc(csDay(e.ms))} · ${esc(csEv(e))} · ${esc(t("cs.orig").replace("{a}",base))}</div>
     <div class="csLb">${esc(t("cs.swWho"))}</div><select class="csSel" id="csSwA">${opts.map(a=>`<option${a===pick?" selected":""}>${esc(a)}</option>`).join("")}</select>
     <div class="csBox" id="csSwN"></div>
@@ -10201,4 +10201,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612180315 -->
+<!-- build 202612180320 -->
