@@ -5686,10 +5686,9 @@ function lsRender(kind){
       <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="lsNo">${esc(t("r5.cancel"))}</button><button class="btn primary" id="lsYes">▶ ${esc(t(lr?"r5.rerun":"r5.run"))}</button></div></div>`);
     ov.querySelector("#lsNo").onclick=()=>ov.remove(); ov.querySelector("#lsYes").onclick=()=>{ ov.remove(); lsRun(kind); }; }; };
   if(S.running||!d.list){ box.innerHTML=head+(S.running?"":`<div class="card state notready"><div class="ic">📋</div><h3>${esc(t("ls.needRunT"))}</h3><p class="help" style="margin:0">${esc(t("ls.needRunD"))}</p></div>`); wireRun(); return; }
-  const AO=["M90","SSS","SUS","IMM","NYX","NRD","AcK"], ao=a=>{ const i=AO.indexOf(String(a||"").trim()); return i<0?99:i; };
-  const dirty=lsDirty(kind), all=d.list.map(p=>lsView(kind,p)).concat(lsAddRows(kind)).sort(kind==="de"?(x,y)=>(x.ts||9e15)-(y.ts||9e15):(x,y)=>ao(x.alliance)-ao(y.alliance)||String(x.alliance).localeCompare(String(y.alliance))||String(x.name).localeCompare(String(y.name))), q=S.q.trim().toLowerCase();
+  const dirty=lsDirty(kind), all=d.list.map(p=>lsView(kind,p)).concat(lsAddRows(kind)).sort((x,y)=>(x.ts||9e15)-(y.ts||9e15)), q=S.q.trim().toLowerCase();
   // 참가 신청자: 신청 시간 순 → 확인 뒤 새 신청은 맨 아래, 구분선 + 파란 점
-  const firstNw=kind==="de"&&d.newN&&!d.confirmed?all.find(p=>p.nw):null;
+  const firstNw=d.newN&&!d.confirmed?all.find(p=>p.nw):null;
   const lsWhen=v=>{ if(!v) return ""; const s=(Date.now()-v)/1000; try{ const rf=new Intl.RelativeTimeFormat(LOC(),{numeric:"auto"}); if(s<3600) return rf.format(-Math.max(1,Math.round(s/60)),"minute"); if(s<86400) return rf.format(-Math.round(s/3600),"hour"); }catch(e){} const d0=new Date(v); return (d0.getMonth()+1)+"/"+d0.getDate()+" "+String(d0.getHours()).padStart(2,"0")+":"+String(d0.getMinutes()).padStart(2,"0"); };
   // 연맹별 필터 (메모리에만 → 새로고침하면 항상 전체)
   const alC={}, alN={}; all.forEach(p=>{ const a=String(p.alliance||"").trim(); if(a){ alC[a]=(alC[a]||0)+1; if(!p.ex&&!p.delPend) alN[a]=(alN[a]||0)+1; } }); // 숫자는 제외 뺀 신청자 수
@@ -5700,7 +5699,7 @@ function lsRender(kind){
     <div class="apTop"><b>${esc(t("ap.count").replace("{n}",all.length-nEx).replace("{x}",nEx))}${ckCounts(nF,nC)}</b><span class="lsTopR"><button type="button" class="btn ghost small lsEq" id="lsAdd">${esc(t("dt.addBtn"))}</button><select id="lsAl" class="lsAlSel lsEq" aria-label="${esc(t("mp.grpT"))}"><option value="">${esc(t("home.rwAllAl"))} (${all.length-nEx})</option>${alK.map(a=>`<option value="${esc(a)}"${S.al===a?" selected":""}>${esc(a)} (${alN[a]||0})</option>`).join("")}</select><input type="search" id="lsQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(S.q)}"></span></div>
     ${all.length?`<div class="apList">${list.map(p=>{ const fl=!p.ex&&p.flags&&p.flags.length;
       return `${p===firstNw?`<div class="lsNewDv">${esc(t("dt.newShort").replace("{n}",d.newN))}</div>`:""}<div class="apRow plRow lsRow${p.ex||p.delPend?" ex":""}${fl&&!p.ck?" flag":""}" data-lk="${esc(p.key)}" role="button" tabindex="0"><span class="plNo">${all.indexOf(p)+1}</span>
-      <div class="apWho"><b>${p.edited||p.pend?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}${p.nw&&kind!=="de"?`<span class="newTag">New!</span>`:""}${kind==="de"&&/Rally Leader/i.test(p.f.role||"")?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}</b><span>[${esc(p.alliance||"-")}]${kind==="de"?` ${lsTroops(p.f)}`:` ${lsDays(p.f)}`}${p.added?` <span class="dtTm">${p.team?esc(t("dt.teamAdd")):"✍️ "+esc(t("dt.added"))}</span>`:""}${fl?ckListTag(p.flags,p.ck):""}</span></div>
+      <div class="apWho"><b>${p.edited||p.pend?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}${kind==="de"&&/Rally Leader/i.test(p.f.role||"")?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}</b><span>[${esc(p.alliance||"-")}]${kind==="de"?` ${lsTroops(p.f)}`:` ${lsDays(p.f)}`}${p.added?` <span class="dtTm">${p.team?esc(t("dt.teamAdd")):"✍️ "+esc(t("dt.added"))}</span>`:""}${fl?ckListTag(p.flags,p.ck):""}</span></div>
       ${p.added&&!p.team?`<button class="btn ghost small apBtn" data-ld="${esc(p.key)}" ${S.busy?"disabled":""}>${esc(t(p.delPend?"dt.undel":"dt.del"))}</button>`:`<button class="btn ghost small apBtn" data-lx="${esc(p.key)}" ${S.busy?"disabled":""}>${esc(t(p.ex?"ap.unex":"ap.ex"))}</button>`}</div>`; }).join("")}</div>`
       :`<div class="state" style="padding:18px 6px">${esc(t("ap.none"))}</div>`}
     ${dirty?`<div class="foSaveBar" style="margin-top:16px"><div class="rkUnsaved">${esc(t("rk.unsaved"))}</div><button class="btn primary wide" id="lsSave" ${S.busy?"disabled":""}>${S.busy?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("ck.save"))}`}</button>${S.busy?"":`<div class="btnRow left" style="margin-top:12px"><button class="btn ghost small" id="lsDiscard">${esc(t("inf.discard"))}</button></div>`}</div>`
@@ -10282,4 +10281,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612192310 -->
+<!-- build 202612192320 -->
