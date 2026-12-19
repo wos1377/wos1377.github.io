@@ -108,7 +108,8 @@
   .quick{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
   .quick button{background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
   .quick button:hover{color:var(--text)}
-  .done{text-align:center;padding:40px 20px}
+  .card.done{text-align:center;padding:36px 20px}
+  @media (max-width:520px){ .card.done{padding:28px 14px} }
   .done .big{font-size:48px}
   .sec{margin:22px 4px 10px;font-size:17px}
 
@@ -1142,7 +1143,7 @@
   .sum{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 14px}
   .sum th{width:42%;color:var(--muted);font-weight:600;font-size:13px;vertical-align:top}
   .sum td,.sum th{padding:6px 8px;border-bottom:1px solid var(--line2);text-align:start}
-  .sum td{overflow-wrap:anywhere}
+  .sum td{overflow-wrap:anywhere}.sum tr:last-child>*{border-bottom:0}
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:18px 0;text-align:center}
 
   /* 테마 버튼: 화면 오른쪽 아래에 고정 (스크롤해도 그 자리) */
@@ -4492,11 +4493,11 @@ function psDone(via,d){
   const box=document.getElementById(via==="photo"?"psBox":"psmBox");
   const rows=[[t("ps.alliance"),d.alliance],[t("ps.name"),d.name],[t("ps.gameId"),d.gameId],[t("ps.score"),psFmt(d.score)]].concat(d.alts.map((a,i)=>[`${t("ps.alts")} ${i+1}`,`${a.name} · ${psFmt(a.score)}`]));
   const tot=Number(d.score||0)+d.alts.reduce((s,a)=>s+Number(a.score||0),0); rows.push([t("ps.total"),psFmt(tot)]);
-  box.dataset.done="1";
+  box.dataset.done="1"; const sec=box.closest("section"); if(sec) sec.classList.add("done");
   box.innerHTML=`<div class="card done"><div class="big">✅</div><h2>${esc(t("svs.doneT"))}</h2><p class="lead">${esc(t("ps.doneP"))}</p>
     <table class="sum" style="max-width:520px;margin:6px auto 18px;text-align:start"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="psAgain">${esc(t("svs.again"))}</button><button class="btn primary" id="psHome">${esc(t("svs.toHome"))}</button></div></div>`;
-  const reset=()=>{ delete box.dataset.done; if(via==="photo"){ PSC.main=[null,null]; PSC.alts=[]; PSC.warnAlt=null; PSC.err=""; PSC.fileErr=false; PSL.k++; Object.assign(PSL,{st:"idle",p:null,m:null,errKey:""}); psRenderPhoto(); } else { PSM.v={alliance:"",name:"",gameId:"",score:""}; PSM.alts=[]; psRenderManual(); } };
+  const reset=()=>{ delete box.dataset.done; if(sec) sec.classList.remove("done"); if(via==="photo"){ PSC.main=[null,null]; PSC.alts=[]; PSC.warnAlt=null; PSC.err=""; PSC.fileErr=false; PSL.k++; Object.assign(PSL,{st:"idle",p:null,m:null,errKey:""}); psRenderPhoto(); } else { PSM.v={alliance:"",name:"",gameId:"",score:""}; PSM.alts=[]; psRenderManual(); } };
   box.querySelector("#psAgain").onclick=reset;
   box.querySelector("#psHome").onclick=()=>{ reset(); location.hash="#home"; };
   window.scrollTo({top:0,behavior:"smooth"});
@@ -4803,13 +4804,13 @@ function deReview(d,via,o){
   draw();
 }
 function deDone(d,via){
-  const box=document.getElementById(via==="manual"?"demBox":"deBox"); box.dataset.done="1";
+  const box=document.getElementById(via==="manual"?"demBox":"deBox"); box.dataset.done="1"; const sec=box.closest("section"); if(sec) sec.classList.add("done");
   const tr=k=>{ const x=d.troops[k]; return `T${x.tier} · FC${x.fc}${x.tier===12?` · ${t("de.ex")} Lv.${x.ex}`:""}`; };
   const rows=[[t("svs.state"),d.state||"1377"],[t("ps.alliance"),d.alliance],[t("svs.name"),d.name],[t("svs.gameId"),d.gameId]].concat(powParse(d.power)?[[t("de.power"),powFmt(powParse(d.power))+" ("+powParse(d.power).toLocaleString("en-US")+")"]]:[]).concat(DE_T.map(k=>[t(DE_TK[k]),tr(k)]));
   box.innerHTML=`<div class="card done"><div class="big">✅</div><h2>${esc(t("svs.doneT"))}</h2><p class="lead">${esc(t("de.doneP"))}</p>
     <table class="sum" style="max-width:520px;margin:6px auto 18px;text-align:start"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="deAgain">${esc(t("svs.again"))}</button><button class="btn primary" id="deHome">${esc(t("svs.toHome"))}</button></div></div>`;
-  const reset=()=>{ delete box.dataset.done; if(via==="manual"){ DEM.v={state:"",alliance:"",name:"",gameId:"",power:""}; DE_T.forEach(k=>DEM.tr[k]={tier:null,fc:null,ex:null}); DEM.ans=null; demRender(); return; } DEC.main=[null,null]; DEC.need=[]; DEC.fl={}; DEC.flBad=[]; DEC.ans=null; DEC.warnProf=DEC.warnTroops=null; DEC.warn=[]; DEC.data=null; DEC.ai=""; DEC.err=""; DEC.fileErr=false; deLiveReset(); deProgClear(); deRender(); };
+  const reset=()=>{ delete box.dataset.done; if(sec) sec.classList.remove("done"); if(via==="manual"){ DEM.v={state:"",alliance:"",name:"",gameId:"",power:""}; DE_T.forEach(k=>DEM.tr[k]={tier:null,fc:null,ex:null}); DEM.ans=null; demRender(); return; } DEC.main=[null,null]; DEC.need=[]; DEC.fl={}; DEC.flBad=[]; DEC.ans=null; DEC.warnProf=DEC.warnTroops=null; DEC.warn=[]; DEC.data=null; DEC.ai=""; DEC.err=""; DEC.fileErr=false; deLiveReset(); deProgClear(); deRender(); };
   box.querySelector("#deAgain").onclick=reset; box.querySelector("#deHome").onclick=()=>{ reset(); location.hash="#home"; };
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -10293,4 +10294,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612192355 -->
+<!-- build 202612200005 -->
