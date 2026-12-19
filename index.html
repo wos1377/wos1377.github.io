@@ -1420,6 +1420,7 @@
   .contacts div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
   .contacts b{display:block}
   .contacts span{color:var(--muted);font-size:14px}
+body.cfgW .page:is(#p-apply,#p-manual,#p-pscore,#p-pscoreman,#p-deapply,#p-deapplyman)>:not(.kicker):not(.titleRow){display:none}body.cfgW .page:is(#p-apply,#p-manual,#p-pscore,#p-pscoreman,#p-deapply,#p-deapplyman)::after{content:"";display:block;width:36px;height:36px;margin:56px auto;border:4px solid var(--accentSoft);border-top-color:var(--accent);border-radius:50%;animation:spin .9s linear infinite}
 .page.apOff .titleRow,.page.apOff .redo,.page.apOff .card.info,.page.apOff #phoBox,.page.apOff #manBox,.page.apOff #psBox,.page.apOff #psmBox,.page.apOff #deBox,.page.apOff #demBox{display:none}
 .apOffCard{text-align:center;padding:26px 16px}.apOffCard .aoT{font-size:18px;font-weight:700}.apOffCard .aoS{margin-top:6px;color:var(--muted);font-size:14px}
 .fmBig{margin:4px 0 16px;padding:14px;font-size:16px;font-weight:700;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;color:var(--text)}
@@ -1469,7 +1470,7 @@ tr.rwHit td{background:var(--accentSoft)}
   }
 .bgSrc{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px!important;margin-bottom:6px}.pdNote{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--warnSoft);border:1px solid var(--warnLine);font-size:13.5px;font-weight:600;color:var(--text);line-height:1.45}.pdNote[hidden]{display:none}.sched div.pdChg{border:1.5px solid #f59e0b;background:var(--warnSoft)!important}.sched .pdB{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:#f59e0b;color:#fff;font-size:11px;font-weight:700;line-height:1.5;vertical-align:1px}@media (max-width:640px){.posDays{grid-template-columns:1fr;gap:6px}.posDays div{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:8px}.posDays b{margin:0}}.dtFl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-4px 0 12px}.dtFlCnt{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;margin-inline-start:4px}.dtFlSum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--text2)}.dtFlSum span{padding:3px 9px;border-radius:999px;background:var(--accentSoft);color:var(--accentText);font-weight:600}.dtFlP{flex-basis:100%;padding:14px 16px!important;margin:0}.dtFlR{display:flex;gap:12px;align-items:center;margin-bottom:10px}.dtFlR>b{flex:0 0 84px;font-size:13px;color:var(--text2)}.dtChs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dtCh2{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text2);font-size:13px;font-weight:600;cursor:pointer}.dtCh2.on{background:var(--accentSoft);border-color:var(--accent);color:var(--accentText)}.dtFlF{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:13px;font-weight:700}.dtClr{border:0;background:none;color:var(--text3,#8b95a1);font-size:13px;text-decoration:underline;cursor:pointer;padding:0 4px}@media (max-width:640px){.dtFlR{flex-direction:column;align-items:flex-start;gap:6px}.dtFlR>b{flex:none}}.apWho .dtNm{font-size:inherit;color:inherit;cursor:copy;text-decoration:underline dotted;text-decoration-color:var(--muted);text-underline-offset:3px}.dtInfo{border:0;background:none;color:var(--muted);font-size:14px;padding:0 2px;cursor:pointer;vertical-align:-1px}.dtInfo.on{color:var(--accent)}.dtFlH{margin:-4px 0 12px;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:12.5px;color:var(--text2);line-height:1.55}.dtFlH p{margin:0 0 4px}.dtFlH ul{margin:0;padding-inline-start:18px}.dtFlH b{color:var(--text)}.flPill{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--accentSoft);color:var(--accentText);font-size:13px;font-weight:700;vertical-align:1px}.dtAlSel{height:34px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text2);font:inherit;font-size:13px;font-weight:700;padding:0 28px 0 10px;cursor:pointer}.dtAlSel.on{border-color:var(--accent);color:var(--accentText);background:var(--accentSoft)}.spCol.dOver{background:var(--accentSoft);box-shadow:inset 0 0 0 2px var(--accent)}.spR[draggable="true"]{cursor:grab}.spR.dragging{opacity:.4}.ntSpH{display:flex;align-items:baseline;gap:4px;font-size:13px;font-weight:800;color:var(--text2);padding:12px 2px 6px;border-bottom:2px solid var(--line)}.ntSpH:first-child{padding-top:2px}.ntSpH i{font-style:normal;color:var(--tc)}.ntSpH small{margin-inline-start:4px;color:var(--muted);font-weight:700}.spGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.spCol{border-top:3px solid var(--c)}.spColH{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}.spColH b{font-size:15px}.spTabs{display:flex;background:var(--surface);border-radius:12px;padding:3px;margin:6px 0 4px}.spC{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;padding:8px 6px;border-radius:9px;cursor:pointer;white-space:nowrap}.spC.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}.dtTop .dtSeg button{flex:none}@media(max-width:640px){.dtTop .dtSeg{display:flex;width:100%}.dtTop .dtSeg button{flex:1;padding-inline:6px}}.spL{display:flex;flex-direction:column}.spR{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line2)}.spR:first-child{border-top:0}.spW{flex:1;min-width:0;line-height:1.45}.spW .dtAl{color:var(--muted);font-size:12.5px}.spS{display:block;color:var(--muted);font-size:12.5px}.spS b{color:var(--text2)}.spRl{margin-inline-start:4px;font-size:12px}.spTr{display:inline-block;margin-inline-start:6px;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--surface);color:var(--text2);white-space:nowrap}.spTr.s3{background:var(--accentSoft);color:var(--accentText)}.spSeg{flex:none;display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.spSeg button{border:0;background:var(--card);color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;cursor:pointer}.spSeg button.on{background:var(--text);color:var(--bg)}.spJs{flex:none;display:inline-flex;gap:6px}</style>
 </head>
-<body>
+<body class="cfgW">
 
 <header>
   <div class="wrap bar">
@@ -5654,13 +5655,16 @@ async function lsSaveAll(kind){ const S=LS[kind], P=lsPend(kind); S.busy=true; l
 const LS_TK=[["inf","infEx","de-flame-inf"],["lan","lanEx","de-flame-lan"],["mar","marEx","de-flame-mar"]];
 const lsTier=s=>{ const m=/T\s*(\d+)/i.exec(String(s||"")); return m?+m[1]:0; }, lsFc=s=>{ const m=/FC\s*(\d+)/i.exec(String(s||"")); return m?+m[1]:0; };
 function lsTierText(f,k,ek){ const tr=lsTier(f[k]); if(!tr) return `<b class="lsQ">?</b>`; const ex=f[ek]; return `T${tr}${tr===12&&ex!==""&&ex!=null?`(${esc(ex)})`:""}`; }
-// 관직: 신청한 관직 (건설·연구·훈련 = 월·화·목) — 안 한 관직은 흐리게
-function lsDays(f){ const on=v=>/^(yes|y|true|1|o|✓)$/i.test(String(v||"").trim()), K={construction:"r5.pc",research:"r5.pr",training:"r5.pt"};
-  return ["mon","tue","thu"].map(k=>`<span class="lsDay${on(f[k])?"":" off"}">${esc(t(K[posOfDay(k)]||""))}</span>`).join(""); }
+// 관직: 신청한 관직 — 신청서 열은 관직 기준 (mon=건설 F열, tue=연구 J열, thu=훈련 N열, 요일을 바꿔도 그대로). 표시는 지금 요일 순서로. 안 한 관직은 흐리게
+const LS_PP={mon:"construction",tue:"research",thu:"training"}, LS_PK={construction:"r5.pc",research:"r5.pr",training:"r5.pt"};
+const lsPosKeys=()=>["mon","tue","thu"].sort((a,b)=>dayIdx(POSDAY[LS_PP[a]])-dayIdx(POSDAY[LS_PP[b]]));
+const lsPosLab=k=>`${dayLabel(POSDAY[LS_PP[k]])} (${t(LS_PK[LS_PP[k]])})`;
+function lsDays(f){ const on=v=>/^(yes|y|true|1|o|✓)$/i.test(String(v||"").trim());
+  return lsPosKeys().map(k=>`<span class="lsDay${on(f[k])?"":" off"}">${esc(t(LS_PK[LS_PP[k]]))}</span>`).join(""); }
 function lsTroops(f){ return LS_TK.map(([k,ek])=>`<span class="lsTr"><img src="${LS_IC[k]}" alt="">${lsTierText(f,k,ek)}</span>`).join(""); }
 function lsRender(kind){
   const box=document.getElementById(LS_BOX[kind]); if(!box) return; const S=LS[kind];
-  if(!S.data){ box.innerHTML=S.err?`<div class="card state">${esc(t("ap.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="lsRetry">${esc(t("r5.retry"))}</button></div></div>`:`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`;
+  if(!S.data||(kind==="pos"&&!configLoaded)){ box.innerHTML=S.err?`<div class="card state">${esc(t("ap.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="lsRetry">${esc(t("r5.retry"))}</button></div></div>`:`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`;
     const rb=box.querySelector("#lsRetry"); if(rb) rb.onclick=()=>{ S.err=false; lsRender(kind); lsLoad(kind); }; return; }
   const d=S.data, B=Date.parse(d.svs+"T00:00:00Z"), md=x=>fmtDay(x,{month:"long",day:"numeric"}), ymd=v=>v?md(Date.parse(v+"T00:00:00Z")):"";
   const per=kind==="de"?[B-13*DAY_MS,B-8*DAY_MS]:[B-14*DAY_MS,B-8*DAY_MS];
@@ -5742,7 +5746,7 @@ function lsPop(kind,key,tm){
   if(kind==="pos"){
     const hs=new Set(/UTC/.test(String(f.time||""))?[...String(f.time||"").matchAll(/(\d{1,2})\s*-\s*\d{1,2}\s*UTC/g)].map(m=>+m[1]):(String(f.time||"").match(/\d{1,2}/g)||[]).map(Number)), p2=n=>String(n).padStart(2,"0");
     body=`<h3 class="plSub">${esc(t("ls.basic"))}</h3><div class="peG">${inp("name","ls.nick")}${inp("alliance","ls.ally")}${inp("id","ls.id",1)}${inp("fc","ls.fc")}</div>
-      <h3 class="plSub">${esc(t("ls.apply"))}</h3>${msel("pos","",["mon","tue","thu"].map(k=>[k,t("ls."+k),/^yes$/i.test(String(f[k]||"").trim())]))}
+      <h3 class="plSub">${esc(t("ls.apply"))}</h3>${msel("pos","",lsPosKeys().map(k=>[k,lsPosLab(k),/^yes$/i.test(String(f[k]||"").trim())]))}
       <h3 class="plSub">${esc(t("ls.hours"))}</h3>${msel("time","",[...Array(24).keys()].map(h=>[h,p2(h)+"~"+p2(h+1),hs.has(h)]),1)}
       <h3 class="plSub">${esc(t("ls.res"))}</h3><div class="peG">${inp("crys","ls.crys",1)}${inp("rcon","ls.rcon",1)}${inp("shard","ls.shard",1)}${inp("rres","ls.rres",1)}${inp("scon","ls.scon",1)}${inp("sres","ls.sres",1)}${inp("stra","ls.stra",1)}${inp("sgen","ls.sgen",1)}</div>`;
   } else {
@@ -9126,7 +9130,7 @@ function renderHome(){
       ${ctaBtns()}
     </div>
     <div class="hEvs">
-      ${[(()=>{ const B=nextB("svs"), C=B-14*DAY_MS; return C>=today?["🏰",t("cs.castleSh"),t("cs.castle"),C,0]:["⚔️","SvS",t("home.svsFull"),B,svsHref]; })(),["🐉","FDT",t("home.deFull"),nextB("de"),"#deapply"],["🛡️","TAL",t("home.talFull"),talB(),"",talB()?0:talEst()]]
+      ${[(()=>{ const B=nextB("svs"), C=B-14*DAY_MS; return C>today?["🏰",t("cs.castleSh"),t("cs.castle"),C,0]:["⚔️","SvS",t("home.svsFull"),B,svsHref]; })(),["🐉","FDT",t("home.deFull"),nextB("de"),"#deapply"],["🛡️","TAL",t("home.talFull"),talB(),"",talB()?0:talEst()]]
         .sort((a,b)=>(a[3]||a[5]||Infinity)-(b[3]||b[5]||Infinity)).map(x=>evCell(...x)).join("")}
     </div>
     <h2 class="hSec">🔔 ${esc(t("home.secApply"))}</h2>
@@ -10204,6 +10208,8 @@ async function loadConfig(){
   configLoaded = true;
   updCheck();
   renderPosDays(); renderManual(false); renderPhoto(false); renderHome(); psRender(); deRender(); apGate(currentPage());
+  document.body.classList.remove("cfgW");
+  if(currentPage()==="r5apps") lsRender("pos");
 }
 const R5_STEP_T={r5pos:"ap.title",r5apps:"ap.title2",r5deapps:"ls.deTitle",r5deteam:"ls.deTeam",r5sched:"r5.schedT",r5prank:"soon.rpIn",r5plist:"soon.ra",r5rew:"soon.rewRun",r5rank:"soon.arankIn",r5fort:"soon.fortRun",r5plan:"plan.title"};
 function render(){
@@ -10276,4 +10282,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612182000 -->
+<!-- build 202612192310 -->
