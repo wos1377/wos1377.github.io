@@ -3784,6 +3784,10 @@ function toPayload(d){
   if(has("construction")){ p.fireCrystals=d.fireCrystals; p.refinedCon=d.refined; p.conSpeedups=d.conSpeedups; }
   if(has("research")){ p.shards=d.shards; p.refinedRes=d.refined; p.resSpeedups=d.resSpeedups; }
   if(has("training")){ p.traSpeedups=d.traSpeedups; }
+  /* 캡처로 신청: 신청 안 한 관직 자원도 읽은 값이 있으면 같이 보냄 (확인 화면에 안 나온 칸) */
+  const x=d.ocrAll; if(x){ const n=v=>v!=null&&v!==""&&/^\d{1,9}$/.test(String(v))?v:undefined, set=(k,v)=>{ if(p[k]===undefined&&n(v)!==undefined) p[k]=v; };
+    set("fireCrystals",x.fireCrystals); set("refinedCon",d.refined!=null&&d.refined!==""?d.refined:x.refined); set("conSpeedups",x.conSpeedups);
+    set("shards",x.shards); set("refinedRes",d.refined!=null&&d.refined!==""?d.refined:x.refined); set("resSpeedups",x.resSpeedups); set("traSpeedups",x.traSpeedups); }
   return p;
 }
 function summaryRows(d){
@@ -3974,7 +3978,7 @@ function buildPhoto(){
   return `
   <div class="card info" style="margin-bottom:12px">
     <h3><span class="step">1</span>${esc(t("photo.exTitle"))}</h3>
-    ${exFigs(ex.map(([a,b],i)=>[["ex-profile-cap.jpg?v=1","ex-bag.jpg?v=3","ex-speed.jpg?v=3"][i],t("photo."+a),t("photo."+b),1]))}
+    ${exFigs(ex.map(([a,b],i)=>[["ex-profile-cap.jpg?v=1","ex-bag.jpg?v=4","ex-speed.jpg?v=3"][i],t("photo."+a),t("photo."+b),1]))}
   </div>
   <form id="pho" novalidate>
     <h3 class="sec"><span class="step">2</span>${esc(t("photo.upTitle"))}</h3>
@@ -4218,7 +4222,7 @@ function openReview(box, base, o){
   ov.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",()=>el.parentElement.classList.remove("missing")));
   ov.querySelector("#rvBack").onclick=()=>ov.remove();
   ov.querySelector("#rvOk").onclick=async ()=>{
-    const d = {...base, furnace: vals.furnace};
+    const d = {...base, furnace: vals.furnace, ocrAll: vals};
     let bad=false;
     ov.querySelectorAll("[data-k]").forEach(el=>{
       let v=(el.value||"").trim(); if(el.dataset.num) v=v.replace(/,/g,"");
@@ -5577,9 +5581,17 @@ function fortRender(R){
     const bb=box.querySelector("[data-fpbuff]"); if(bb) bb.onclick=()=>copyText(buffText()); }
 }
 /* ---------- R5 관직: 요일 설정 ---------- */
-const PS={days:null, saving:false};
+const PS={days:null, saving:false, ed:undefined, edBusy:false};
+/* 최근 수정(누가·언제): 페이지를 열 때 서버에서 받아서 같이 그림 (받기 전에는 로딩) */
+async function posEdLoad(){ if(PS.edBusy) return; PS.edBusy=true;
+  try{ const j=await r5Call({type:"r5_posdays", token:R5.token}); if(j&&j.ok){ PS.ed=j.ed||null;
+      if(j.days&&!POSINFO.some(p=>PS.days&&PS.days[p.pos]!==POSDAY[p.pos])){ POSDAY={...POSDAY, ...Object.fromEntries(Object.entries(j.days).filter(([k,v])=>v))}; PS.days={...POSDAY}; } }
+    else if(j&&j.error==="r5_auth"){ PS.edBusy=false; r5Clear(); renderR5(); return; } else PS.ed=null; }
+  catch(e){ PS.ed=null; }
+  PS.edBusy=false; if(currentPage()==="r5pos") posRender(); }
 function posRender(){
   const box=document.getElementById("r5posBox"); if(!box) return;
+  if(PS.ed===undefined){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; posEdLoad(); return; }
   if(!PS.days) PS.days={...POSDAY};
   const DAYS=["Monday","Tuesday","Thursday"];
   const byDay={}; Object.entries(PS.days).forEach(([p,d])=>{ byDay[d]=p; });
@@ -5588,6 +5600,7 @@ function posRender(){
   box.innerHTML=`<div class="card"><p class="help foDesc" style="margin-top:0">${esc(t("ap.desc"))}</p>
     <div class="psGrid">${DAYS.map(d=>`<label class="psRow"><b>${esc(dayLabel(d))}</b><select data-day="${d}">${POSINFO.map(p=>`<option value="${p.pos}" ${byDay[d]===p.pos?"selected":""}>${esc(t(p.pkey))}</option>`).join("")}</select></label>`).join("")}</div>
     ${dup?`<div class="rkWarn">${esc(t("ap.dup"))}</div>`:""}</div>
+    <div style="margin-top:12px">${edStamp(PS.ed)}</div>
     <div class="foSaveBar">${dirty?`<div class="rkUnsaved">${esc(t("rk.unsaved"))}</div>`:""}
     <button class="btn primary wide rkMain" id="psSave" ${dup||!dirty||PS.saving?"disabled":""}>${PS.saving?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("rk.save"))}`}</button></div>`;
   box.querySelectorAll("[data-day]").forEach(sel=>sel.onchange=()=>{ const d=sel.dataset.day, pos=sel.value;
@@ -5596,7 +5609,7 @@ function posRender(){
     PS.days[pos]=d; if(other&&other!==pos) PS.days[other]=prevDay; posRender(); });
   box.querySelector("#psSave").onclick=async()=>{ PS.saving=true; posRender();
     try{ const j=await r5Call({type:"r5_posdays", token:R5.token, days:PS.days});
-      if(j.ok){ POSDAY={...POSDAY, ...Object.fromEntries(Object.entries(j.days||PS.days).filter(([k,v])=>v))}; PS.days={...POSDAY}; renderPosDays(); toast(t("rk.saved")); }
+      if(j.ok){ POSDAY={...POSDAY, ...Object.fromEntries(Object.entries(j.days||PS.days).filter(([k,v])=>v))}; PS.days={...POSDAY}; if(j.ed) PS.ed=j.ed; renderPosDays(); toast(t("rk.saved")); }
       else if(j.error==="r5_auth"){ r5Clear(); PS.saving=false; renderR5(); return; }
       else toast(t("rk.saveFail"));
     }catch(e){ toast(t("rk.saveFail")); }
@@ -8686,7 +8699,7 @@ async function renderR5(){
   const page = currentPage();
   if(R5.me){
     if(page==="r5"){ r5HomeRender(box); return; }
-    if(page==="r5pos"){ posRender(); return; }
+    if(page==="r5pos"){ if(!PS.edBusy) PS.ed=undefined; posRender(); return; }
     if(page==="r5apps"||page==="r5deapps"){ const k=page==="r5apps"?"pos":"de", S=LS[k]; lsRender(k); if(!S.data && !S.loading && !S.err) lsLoad(k); return; }
     if(page==="r5deteam"||page==="r5deedit"||page==="r5deconf"){ dtRender(); if(!DT.data && !DT.loading && !DT.err) dtLoad(); return; }
     { const ro=mpRoleOf(page); if(ro && ro[1]!=="ntc"){ mpUseKind(ro[0]); mpAny(); if(!MP.items && !MP.loading && !MP.err) mpLoad(); if(ro[1]==="plan"){ if(page==="r5deplan" && !DT.data && !DT.loading && !DT.err) dtLoad(); if(!OV.ntc && !OV.ntcLoading && !OV.ntcErr) ovNtcLoad(); } return; } }
@@ -10281,4 +10294,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612192320 -->
+<!-- build 202612192340 -->
