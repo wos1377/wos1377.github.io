@@ -9350,7 +9350,7 @@ function r5HomeRender(box,noLoad){
   const agSt=!AG?["",null]:AG.all?["ok","✅ "+AG.n+"/"+AG.m]:AG.need?["todo",t("ck.need")]:["",t("dt.stN").replace("{n}",AG.n).replace("{m}",AG.m)];
   const grp=(titleK,k)=>`<div class="r5Sec">${esc(t(titleK))}</div><div class="card homeList">${G[k].map((r,i)=>row(r,i+1)).join("")}</div>`;
   // 신청 기간: 일정 옆(모바일은 위)에 연맹별 신청자 그래프
-  const LV=(S&&S.live)||{}, lvs=[["de",LV.de],["pos",LV.pos]].filter(x=>x[1]);
+  const LV=(S&&S.live)||{}, lvs=[["de",LV.de],["pos",LV.pos]].filter(x=>x[1]&&!(x[0]==="de"&&x[1].end&&Date.now()>=x[1].end+6*DAY_MS)); /* FDT 그래프는 이틀 전(금)까지만 */
   const liveH=lvs.length?`<div class="r5Live${lvs.length>1?" two":""}">${lvs.map(([k,v])=>r5LiveH(k,v,lvs.length>1)).join("")}</div>`:"";
   // 오늘 걸친 R5 일정(일정의 빨간 '오늘')이 있는 탭에도 빨간 점. 미완료 점과 같은 색
   const evTab=k=>/^tal\./.test(k)?"tal":/^(r5h\.de|home\.deTab)/.test(k)?"de":"svs", liveT={};
@@ -10294,4 +10294,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612200005 -->
+<!-- build 202612200010 -->
