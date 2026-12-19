@@ -8613,8 +8613,8 @@ async function ntTr(){ if(NT.trBusy||!NT.data||!NT.data.parts||!NT.data.parts.nt
   NT.lang=want; NT.trBusy=false; if(currentPage()==="notice") ntRender(); }
 try{ NT.code=localStorage.getItem("ntcCode")||""; }catch(e){}
 async function ntLoad(code){ NT.busy=true; NT.err=""; ntRender();
-  /* 인터넷이 끊기면 끝없이 기다리지 않게: 25초 넘으면 다시 시도 화면 */
-  const ac=typeof AbortController==="function"?new AbortController():null, tm=ac?setTimeout(()=>ac.abort(),25000):0;
+  /* 인터넷이 끊기면 끝없이 기다리지 않게: 30초 넘으면 다시 시도 화면 */
+  const ac=typeof AbortController==="function"?new AbortController():null, tm=ac?setTimeout(()=>ac.abort(),30000):0;
   try{ const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"ntc_view",code,lang}),signal:ac?ac.signal:undefined}); const j=await r.json();
     if(j.ok){ NT.data=j; NT.code=code; NT.lang=lang; try{ localStorage.setItem("ntcCode",code); }catch(e){} }
     else { NT.data=null; NT.err=j.error==="none"?"none":j.error==="busy"?"busy":"bad"; if(j.error!=="busy"){ try{ localStorage.removeItem("ntcCode"); }catch(e){} } } }
@@ -9226,7 +9226,7 @@ function r5LiveH(k,v,two){ const now=Date.now(), D=DAY_MS, left=Math.max(0,v.end
 const R5H={st:null, loading:false, tab:"svs", user:false};
 // 지난번 상태를 먼저 써서 빨간 점 · 먼저 열 탭을 바로 보여 주고, 새 상태가 오면 바꿈 (12시간 지난 건 안 씀)
 try{ const c=JSON.parse(localStorage.getItem("r5st")||"null"); if(c&&c.st&&Date.now()-c.at<12*3600000) R5H.st=c.st; }catch(e){}
-window.addEventListener("hashchange",()=>{ if(location.hash==="#r5") R5H.user=false; });
+/* 직접 고른 탭은 다른 페이지에 갔다 와도(이전으로 · R5 홈) 그대로. 새로 열면 다시 점 있는 탭 먼저 */
 // R5 홈 맨 위 '팀 배정 확인' 안내 줄: 일정과 따로 가볍게 다시 받음 (처음 값은 로그인 확인에 같이 옴)
 async function r5AgLoad(){ if(R5.agBusy||Date.now()-(R5.agAt||0)<20000||!R5.token) return; R5.agBusy=true; R5.agAt=Date.now();
   try{ const j=await r5Call({type:"r5_de_ag",token:R5.token}); if(j&&j.ok&&R5.me){ const ch=JSON.stringify(R5.me.deAg||null)!==JSON.stringify(j.deAg||null); R5.me.deAg=j.deAg||null; if(ch&&currentPage()==="r5"){ const box=document.getElementById("r5Box"); if(box) r5HomeRender(box,true); } } }catch(e){}
@@ -10342,4 +10342,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612200250 -->
+<!-- build 202612200305 -->
