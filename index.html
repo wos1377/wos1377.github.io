@@ -6952,7 +6952,9 @@ function trKick(token){ const L=["en","ko","zh","zh-CN","ar","ru","hi","es","th"
   for(let i=0;i<n;i++){ const langs=L.filter((x,k)=>k%n===i); try{ fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"r5_tr_kick",token,langs}),keepalive:false}).catch(()=>{}); }catch(e){} } }
 async function r5Call(payload){
   for(const k in PF) delete PF[k];
-  const ac=typeof AbortController==="function"?new AbortController():null, tm=ac?setTimeout(()=>ac.abort(),60000):0;
+  /* 스케줄 만들기 · 캡처 읽기처럼 오래 걸리는 실행은 서버 한도(6분)까지 기다림. 나머지는 60초 */
+  const lim=/_(run|ocr)$/.test(payload.type||"")?360000:60000;
+  const ac=typeof AbortController==="function"?new AbortController():null, tm=ac?setTimeout(()=>ac.abort(),lim):0;
   try{ const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:ac?ac.signal:undefined});
     const j = await r.json();
     // 다른 R5가 같은 기능을 쓰는 중: 서버가 실행하지 않고 돌려보냄. 자동으로 다시 보내지 않음 (그 사이 바뀐 결과를 보고 다시 판단하도록)
@@ -10342,4 +10344,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612200305 -->
+<!-- build 202612200310 -->
