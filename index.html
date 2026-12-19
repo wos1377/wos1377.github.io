@@ -8107,7 +8107,7 @@ function mpItemSvg(o,i){
     return `<g${di} style="cursor:move"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*0.07}" fill="rgba(25,31,40,.75)"/><g font-size="${f}" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central"><text x="${x+w/2}" y="${y+h*0.17}">N</text><text x="${x+w/2}" y="${y+h*0.83}">S</text><text x="${x+w*0.12}" y="${y+h/2}">W</text><text x="${x+w*0.88}" y="${y+h/2}">E</text></g>${mpCastle(x+w/2,y+h/2,w*0.16)}${MP_DIRSRC?mpDirMarks(MP_DIRSRC,x,y,w,h):`<circle cx="${x+o.px*w}" cy="${y+o.py*h}" r="${w*0.04}" fill="#3182f6" stroke="#fff" stroke-width="${w*0.012}"${i==null?"":` data-h="dot" data-i="${i}" style="cursor:grab"`}/>`}</g>`; }
   return "";
 }
-function mpDirMarks(all,x,y,w,h){ const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), fx=X=>cl(x+w*(0.5+(X-MP_CX)/MP_RX*0.27),x+w*0.05,x+w*0.95), fy=Y=>cl(y+h*(0.5+(Y-MP_CY)/MP_RY*0.22),y+h*0.05,y+h*0.95);
+function mpDirMarks(all,x,y,w,h){ const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), fx=X=>x+w*(0.5+cl((X-MP_CX)/MP_RX*0.22,-0.27,0.27)), fy=Y=>y+h*(0.5+cl((Y-MP_CY)/MP_RY*0.19,-0.24,0.24));
   const z=all.filter(o=>o&&o.t==="zone"&&Array.isArray(o.pts)&&o.pts.length>2).map(o=>`<polygon points="${o.pts.map(p=>fx(p[0])+","+fy(p[1])).join(" ")}" fill="${o.c}" fill-opacity=".55" stroke="${o.c}" stroke-width="${w*0.012}" stroke-linejoin="round"/>`).join("");
   const p=all.filter(o=>o&&o.t==="pin").map(o=>`<circle cx="${fx(o.x)}" cy="${fy(o.y)}" r="${w*0.035}" fill="${o.c}" stroke="#fff" stroke-width="${w*0.012}"/>`).join("");
   return `<g pointer-events="none">${z}${p}</g>`; }
@@ -10326,4 +10326,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612200200 -->
+<!-- build 202612200205 -->
