@@ -1462,6 +1462,8 @@
   .contacts span{color:var(--muted);font-size:14px}
 body.cfgW .page:is(#p-apply,#p-manual,#p-pscore,#p-pscoreman,#p-deapply,#p-deapplyman)>:not(.kicker):not(.titleRow){display:none}body.cfgW .page:is(#p-apply,#p-manual,#p-pscore,#p-pscoreman,#p-deapply,#p-deapplyman)::after{content:"";display:block;width:36px;height:36px;margin:56px auto;border:4px solid var(--accentSoft);border-top-color:var(--accent);border-radius:50%;animation:spin .9s linear infinite}
 .page.apOff .titleRow,.page.apOff .redo,.page.apOff .card.info,.page.apOff #phoBox,.page.apOff #manBox,.page.apOff #psBox,.page.apOff #psmBox,.page.apOff #deBox,.page.apOff #demBox{display:none}
+@keyframes celShk{0%,100%{transform:rotate(0)}12%{transform:rotate(-5deg) scale(1.04)}26%{transform:rotate(5deg) scale(1.04)}40%{transform:rotate(-4deg)}54%{transform:rotate(3deg)}68%{transform:rotate(-2deg)}82%{transform:rotate(1deg)}}
+.celShk{animation:celShk .9s ease-in-out 1}@media (prefers-reduced-motion:reduce){.celShk{animation:none}}
 .celC{margin-top:14px}.celHero{border-radius:16px;padding:22px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#1e3a8a,#3f91ff 55%,#8360d2);position:relative;overflow:hidden}
 .celHero .cf{position:absolute;font-style:normal;font-size:18px;pointer-events:none}.celHero .cf.a{left:16px;top:10px}.celHero .cf.b{right:14px;top:10px}.celHero .cf.c{left:18px;bottom:10px}.celHero .cf.d{right:22px;bottom:12px}
 .celDr{font-size:34px}.celT{font-size:24px;font-weight:900;margin:2px 0 6px;letter-spacing:-.3px}.celS{font-size:14px;opacity:.92}
@@ -9267,6 +9269,10 @@ function celHtml(){ if(Date.now()>=CEL.until) return ""; const n=CEL.tt.length;
   if(CEL_I==null){ try{ const v=localStorage.getItem("celI"); CEL_I=v==null||isNaN(+v)?Math.floor(Math.random()*n):(+v+1)%n; localStorage.setItem("celI",String(CEL_I)); }catch(e){ CEL_I=Math.floor(Math.random()*n); } }
   const x=CEL.tx[lang]||CEL.tx.en;
   return `<div class="celC"><div class="celHero"><i class="cf a">🎊</i><i class="cf b">✨</i><i class="cf c">❄️</i><i class="cf d">🎉</i><div class="celDr">🐉</div><div class="celT" dir="auto">${esc(CEL.tt[CEL_I])}</div><div class="celS">${esc(x[0])}</div><div class="celPills"><span>⏱️ ${esc(x[1])}</span><span>🛡️ ${esc(x[2])}</span></div></div><div class="celSw">${CEL.img.map((u,i)=>`<div class="celI"><img src="${u}" alt="${esc(x[i+1])}" loading="lazy"></div>`).join("")}</div></div>`; }
+/* 일반 홈에 들어올 때마다 FDT 칸을 한 번 흔듦 (자축 배너가 있는 동안만) */
+let CEL_SHK=0; window.addEventListener("hashchange",()=>{ try{ if(currentPage()!=="home") CEL_SHK=0; }catch(e){} });
+function celShakeHome(){ if(CEL_SHK||Date.now()>=CEL.until) return; CEL_SHK=1;
+  setTimeout(()=>{ const a=document.querySelector('#homeBox .hEvs a[href="#deapply"]'); if(!a) return; a.classList.remove("celShk"); void a.offsetWidth; a.classList.add("celShk"); setTimeout(()=>a.classList.remove("celShk"),1200); },700); }
 function apGate(page,force){ const k=AP_PAGE[page], sec=document.getElementById("p-"+page); if(!k||!sec) return;
   if(force) AP_FORCED[k]=1; const w=apWins()[k], off=!w.open||!!AP_FORCED[k]; sec.classList.toggle("apOff",off);
   let c=sec.querySelector(".apOffCard"); if(!off){ if(c) c.remove(); return; }
@@ -9329,6 +9335,7 @@ function renderHome(){
       ${btn("#rew","🏅",t("soon.rew"),false,isNew("rew"))}
       ${btn("#fort","🏯",t("soon.arFortT"),false,isNew("arank")||isNew("fort"))}
     </div>`;
+  celShakeHome();
 }
 // 신청 현황 그래프 (파이 + 옆 목록). 상위 5개 연맹 외에는 기타로 묶음
 const LV_PAL=["#3182f6","#8e4ec6","#f76b15","#e93d82","#0ea5e9","#eab308","#8b95a1"];
@@ -10476,4 +10483,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612220417 -->
+<!-- build 202612220424 -->
