@@ -1151,6 +1151,8 @@
   .dtP.edU{padding:8px 10px;align-items:center;touch-action:pan-y}
   .dtP.edU .apWho>b{display:flex;align-items:center;gap:6px;padding-inline-end:0}
   .dtP.edU .apWho b .edUnN{font-weight:800;color:var(--text);font-size:inherit}
+  .dtP.edU .edUnCp{margin-inline-start:auto;padding:3px 8px;font-size:12px}
+  .dtP.edU .edUnCp+.edUnC{margin-inline-start:4px}
   .edUnC{margin-inline-start:auto;font-size:12px;color:var(--muted);font-weight:500}
   .dtP.edU.drag{opacity:.35}
   .dtP .apWho>span.edTr{display:grid;gap:4px;margin-top:6px}
@@ -7842,7 +7844,7 @@ function edTabsHtml(days){ const sv=schedule; schedule=ED.data;
 function edUnHtml(){ const d=ED.day, L=edUnas(d), dn=t("day."+d);
   if(!L.length) return `<div class="card edUn"><b class="edUnOk">✅ ${esc(t("r5.unAllT").replace("{d}",dn))}</b></div>`;
   return `<div class="card edUn"><div class="edUnH">🙋 ${esc(t("r5.unDayT").replace("{d}",dn).replace("{n}",L.length))}</div><div class="edUnL">${L.map((a,i)=>{ const k=String(a.id||a.name), op=ED.open===d+"|"+k, sp=a.sp||[];
-    return `<div class="dtP edU${op?" open":""}" data-un="${i}"><div class="apWho"><b><span class="edUnN">${esc(a.name||"-")}</span> <span class="dtAl">[${esc(a.alliance||"-")}]</span><span class="edUnC">${op?"▴":"▾"}</span></b>${op&&sp.length?`<span class="edTr" style="grid-template-columns:repeat(${sp.length},minmax(0,1fr))">${sp.map(([k2,v])=>`<span><i><img src="${ED_IC[k2]||""}" alt="">${esc(edSpV(k2,v))}</i></span>`).join("")}</span>`:""}</div></div>`; }).join("")}</div></div>`; }
+    return `<div class="dtP edU${op?" open":""}" data-un="${i}"><div class="apWho"><b><span class="edUnN">${esc(a.name||"-")}</span> <span class="dtAl">[${esc(a.alliance||"-")}]</span><button type="button" class="cpBtn edUnCp" data-uncp="${i}">${esc(t("dt.cp"))}</button><span class="edUnC">${op?"▴":"▾"}</span></b>${op&&sp.length?`<span class="edTr" style="grid-template-columns:repeat(${sp.length},minmax(0,1fr))">${sp.map(([k2,v])=>`<span><i><img src="${ED_IC[k2]||""}" alt="">${esc(edSpV(k2,v))}</i></span>`).join("")}</span>`:""}</div></div>`; }).join("")}</div></div>`; }
 function edFabHtml(){ const n=Object.keys(ED.pend).length; if(!n||ED.saving) return "";
   return `<div class="svFab" id="edFab"><span>✏️ ${esc(t("dt.svN").replace("{n}",n))}</span><button type="button" class="btn primary small" data-svnow>💾 ${esc(t("ck.save"))}</button></div>`; }
 function r5EdHtml(){
@@ -8015,7 +8017,16 @@ function edDrag(e,src,label,canDrop,onDrop,onTap){
   if(touch) timer=setTimeout(()=>{ if(!on) start(); },350);
   document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up); document.addEventListener("pointercancel",cancel); document.addEventListener("touchmove",tm,{passive:false});
 }
+/* 미배정자에게 보낼 영어 메시지 (복사 내용은 영어로만) */
+function edUnMsg(a){ const DN={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"}, idK=String(a.id||"").replace(/\D/g,""), nmK=String(a.name||"").trim().toLowerCase();
+  const me=x=>{ const i2=String(x.id||"").replace(/\D/g,""); return idK?i2===idK:String(x.name||"").trim().toLowerCase()===nmK; };
+  const days=edDays(), applied=days.filter(d=>((ED.data.apps&&ED.data.apps[d])||[]).some(me)), miss=applied.filter(d=>edUnas(d).some(me));
+  const ls=x=>x.length<2?x.join(""):x.slice(0,-1).join(", ")+" and "+x[x.length-1];
+  const open=miss.map(d=>{ const g=edRows(d).filter(r=>![r.name,r.alliance,r.id].some(v=>String(v||"").trim())).map(r=>r.time); return "• "+DN[d]+": "+(g.length?g.join(", ")+" UTC":"no open slots left"); });
+  const when=miss.length===applied.length&&applied.length>1?(applied.length===2?"on either day":"on any of those days"):"on "+ls(miss.map(d=>DN[d]));
+  return "Hi "+a.name+"! 👋\nThanks for signing up for the SvS position on "+ls(applied.map(d=>DN[d]))+" 🙏\nUnfortunately you didn't get a slot "+when+". Players with more resources + speedups had priority for the same times 😢\n\nWould any of these open times work for you?\n"+open.join("\n")+"\n\nJust tell me which one and I'll put you in! 😊"; }
 function edUnBind(root){ const d=ED.day, L=edUnas(d);
+  root.querySelectorAll("[data-uncp]").forEach(b=>{ b.addEventListener("pointerdown",e=>e.stopPropagation()); b.onclick=e=>{ e.stopPropagation(); const a=L[Number(b.dataset.uncp)]; if(a) copyText(edUnMsg(a)); }; });
   root.querySelectorAll("[data-un]").forEach(c=>{ const a=L[Number(c.dataset.un)]; if(!a) return; const k=d+"|"+String(a.id||a.name);
     c.addEventListener("pointerdown",e=>{ if(e.button>0) return; e.preventDefault();
       edDrag(e,c,(a.alliance?"["+a.alliance+"] ":"")+a.name, tr=>tr.classList.contains("gap"),
@@ -10430,4 +10441,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612220000 -->
+<!-- build 202612220005 -->
