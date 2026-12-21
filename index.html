@@ -794,7 +794,7 @@
   .ntSoon{color:var(--muted);text-align:center;font-size:13.5px;padding:18px 8px}
   .ntPop{max-width:720px;width:calc(100% - 24px);max-height:calc(100vh - 40px);overflow:auto;align-self:center}.ntPop.big{max-width:1200px;padding:12px}
   .ntPopH{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ntPopH h2{margin:0;font-size:18px}.ntPopH .btn{margin-inline-start:auto}
-  .resQ{display:flex;gap:8px;margin:12px 0 10px}.resQ .ntAlSel{flex:0 0 auto;width:auto;max-width:45%;margin:0}.resQ .apQ{flex:1;min-width:0;max-width:none;margin:0}.rqN{color:var(--accentText)}.rqHits{width:100%;border-collapse:collapse}.rqHits td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}.rqHits td:first-child{width:46%}
+  .resQ{display:flex;gap:8px;margin:12px 0 10px}.resQ .ntAlSel{flex:0 0 auto;width:auto;max-width:45%;margin:0}.resQ .apQ{flex:1;min-width:0;max-width:none;margin:0}.rqN{color:var(--accentText)}.rqHits{width:100%;border-collapse:collapse}.rqP{padding:12px 14px}.rqPH{font-weight:800;font-size:14px;margin:0 0 2px}.rqPI{padding:10px 0;border-top:1px solid var(--line)}.rqPI:first-of-type{border-top:0}.rqPN{margin:0 0 8px;font-size:15px}.rqPN .cpCell{font-weight:800}.rqPN .help{font-size:13px}.rqPS{display:flex;gap:6px;flex-wrap:wrap}.rqPS>span{display:inline-flex;align-items:baseline;gap:6px;padding:6px 10px;border-radius:10px;background:var(--surface);font-size:13px}.rqPS small{color:var(--muted);font-size:11.5px}.rqHits td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}.rqHits td:first-child{width:46%}
   .ntTop{display:flex;gap:8px;align-items:stretch;margin:0 0 10px}.ntTop .ntAlSel{flex:1;min-width:0;margin:0}.ntCp{flex:0 0 auto;white-space:nowrap}.ntAlSum{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin:0 0 6px}.ntAlSum i{font-style:normal;font-weight:800}.ntAlSum b{color:var(--text)}.ntAlSel{width:100%;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:15px;font-weight:600}.ntTabs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
   .ntTabs button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--text)}.ntTabs button b{color:var(--tc)}.ntTabs button small{color:var(--muted);font-size:12px}
   .ntTabs button.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 10%,var(--card))}
@@ -1132,7 +1132,7 @@
   .edGrid input:focus{outline:none;border-color:var(--accent);background:var(--bg)}
   .edGrid td:nth-child(3){width:42%} .edGrid td:nth-child(4){width:24%} .edGrid td:nth-child(5){width:24%}
   .edGrid td.est{width:1%;min-width:22px;text-align:center;font-weight:700;color:var(--accent)}
-  .edGrid td.edAct{width:1%;white-space:nowrap;text-align:right}.edGrip{cursor:grab;color:var(--muted);padding:4px 6px;touch-action:none;user-select:none;font-size:16px}.edX{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:4px 6px;border-radius:6px}.edX:hover{color:var(--err);background:var(--surface)}
+  .edGrid td.edAct{width:1%;white-space:nowrap;text-align:right}.edGrip{cursor:grab;color:var(--muted);padding:4px 6px;touch-action:none;user-select:none;-webkit-user-select:none;font-size:16px;border:0;background:none;font-family:inherit;line-height:1.2}.edX{border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;padding:4px 6px;border-radius:6px}.edX:hover{color:var(--err);background:var(--surface)}
   .edGrid tr.drag td{opacity:.35}.edGrid tr.drop td{box-shadow:inset 0 0 0 9999px rgba(49,130,246,.12)}.edGrid tr.drop{outline:2px dashed var(--accent);outline-offset:-2px}
   .edGrid td.time{white-space:nowrap}
   .edPen{font-size:11px;margin-left:4px}
@@ -1150,6 +1150,7 @@
   .edUnL{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;align-items:start}
   .dtP.edU{padding:8px 10px;align-items:center;touch-action:pan-y}
   .dtP.edU .apWho>b{display:flex;align-items:center;gap:6px;padding-inline-end:0}
+  .edUnG{color:var(--muted);font-weight:800;margin-inline-end:2px;cursor:grab;touch-action:none;padding:2px 2px 2px 0}
   .dtP.edU .apWho b .edUnN{font-weight:800;color:var(--text);font-size:inherit}
   .dtP.edU .edUnCp{margin-inline-start:auto;padding:3px 8px;font-size:12px}
   .dtP.edU .edUnCp+.edUnC{margin-inline-start:4px}
@@ -1163,15 +1164,15 @@
   .edGrid tr.gap td.time{cursor:default}
   .edGrid tr.dim td{opacity:.35}
   .edGrid tr.hit td{box-shadow:inset 0 0 0 9999px rgba(49,130,246,.08)}
-  @media (max-width:560px){ .edScr{overflow-x:auto;-webkit-overflow-scrolling:touch} .edGrid{table-layout:fixed;min-width:432px} .edGrid th.local,.edGrid td.local{display:none}
+  @media (max-width:560px){ .edScr{overflow-x:auto;-webkit-overflow-scrolling:touch} .edGrid{table-layout:fixed;min-width:458px} .edGrid th.local,.edGrid td.local{display:none}
     .edGrid th.time,.edGrid td.time{width:78px;position:sticky;left:0;z-index:1;background:var(--card);box-shadow:2px 0 0 var(--line)} .edGrid tr.gap td.time{background:var(--gap)}
-    .edGrid td:nth-child(3){width:150px} .edGrid td:nth-child(4){width:66px} .edGrid td:nth-child(5){width:104px} .edGrid td.edAct,.edGrid th.edAct{width:28px;text-align:left;padding:2px 0} .edGrid td.est,.edGrid th.est{width:6px;padding:0} }
+    .edGrid td:nth-child(3){width:150px} .edGrid td:nth-child(4){width:66px} .edGrid td:nth-child(5){width:104px} .edGrid td.edAct,.edGrid th.edAct{width:54px;text-align:left;padding:2px 0} .edGrid td.est,.edGrid th.est{width:6px;padding:0} }
   .edGrid tr.bad td{box-shadow:inset 0 0 0 9999px rgba(229,72,77,.08)}.edWarn{margin:0 0 10px;text-align:left}.edWarn div{font-weight:600;margin-top:2px}
   .edGhost{position:fixed;z-index:9999;pointer-events:none;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-weight:700;font-size:14px}
   .edGrid tr.saving td{opacity:.7}
   .edGrid tr.err td.est{color:var(--err)}
   .edGrid tr.err td{box-shadow:inset 0 0 0 9999px rgba(220,38,38,.06)}
-  @media (max-width:560px){ .edGrid input{font-size:13px;padding:6px 5px} .edGrid td.time{padding:2px 6px} .edGrid td:nth-child(3){width:32%} .edGrid td:nth-child(4){width:20%} .edGrid td:nth-child(5){width:34%} .edGrip{padding:4px 2px;font-size:15px} .edX{padding:4px 3px;font-size:14px} }
+  @media (max-width:560px){ .edGrid input{font-size:13px;padding:6px 5px} .edGrid td.time{padding:2px 6px} .edGrid td:nth-child(3){width:32%} .edGrid td:nth-child(4){width:20%} .edGrid td:nth-child(5){width:34%} .edGrip{padding:6px 5px;font-size:15px} .edX{padding:4px 3px;font-size:14px} }
   .sum{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 14px}
   .sum th{width:42%;color:var(--muted);font-weight:600;font-size:13px;vertical-align:top}
   .sum td,.sum th{padding:6px 8px;border-bottom:1px solid var(--line2);text-align:start}
@@ -6387,6 +6388,8 @@ function renderResults(){
 }
 // 관직 스케줄 표 (R5 공지 확인하기 · 공유 링크 같이 씀). 연맹 드롭다운 + 검색(닉네임 · ID), 복사는 고른 연맹만
 const RQ={res:{q:"",al:""},pv:{q:"",al:""}};
+/* 요일 짧게 (월 · Mon) */
+function dShort(d){ const i=["mon","tue","wed","thu","fri","sat","sun"].indexOf(d); try{ return new Date(Date.UTC(2024,0,1+i)).toLocaleDateString(LOC(),{weekday:"short",timeZone:"UTC"}); }catch(e){ return t("day."+d); } }
 function resBody(box,o){
   const S=RQ[o.noId?"pv":"res"], days=schedDays(), tx=v=>String(v||"").trim(), q=S.q.trim().toLowerCase();
   const cnt={}; days.forEach(d=>(schedule.days[d]||[]).forEach(r=>{ if(tx(r.name)){ const a=tx(r.alliance)||"-"; cnt[a]=(cnt[a]||0)+1; } }));
@@ -6401,8 +6404,9 @@ function resBody(box,o){
   const cell=v=>v?`<button type="button" class="cpCell" data-cp="${esc(v)}">${esc(v)}</button>`:"";
   let body="";
   if(q){ const hits=[]; days.forEach(d=>(schedule.days[d]||[]).forEach(r=>{ if(tx(r.name)&&okAl(r)&&(tx(r.name).toLowerCase().includes(q)||(!o.noId&&String(r.id||"").includes(q)))) hits.push([d,r]); }));
-    body=`<div class="card block"><div class="block-head"><h3><span class="bd">🔎 ${esc(t("res.hits").replace("{q}",S.q.trim()).replace("{n}",hits.length))}</span></h3></div>${hits.length?`<table class="rqHits"><tbody>${hits.map(([d,r])=>{ const [h,m]=String(r.time).split(":").map(Number), pp=dayTitleParts(d)[1];
-      return `<tr><td><b>${esc(t("day."+d))} ${esc(r.time)}</b><br><small class="help">${esc(fmtLocal(h,m))}${pp?" · "+esc(pp):""}</small></td><td class="name">${cell(tx(r.name))} <small class="help">[${esc(tx(r.alliance)||"-")}]</small>${o.noId||!r.id?"":`<br><small class="help">ID ${cell(String(r.id))}</small>`}</td></tr>`; }).join("")}</tbody></table>`:`<p class="help" style="margin:12px 16px">-</p>`}</div>`; }
+    const P={}, PO=[]; hits.forEach(([d,r])=>{ const k=String(r.id||"").replace(/\D/g,"")||(tx(r.alliance)+"|"+tx(r.name)).toLowerCase(); if(!P[k]){ P[k]={r,s:[]}; PO.push(k); } P[k].s.push([d,r]); }); /* 한 사람 = 한 묶음 (요일마다 한 칸) */
+    body=`<div class="card rqP"><div class="rqPH">🔎 ${esc(t("res.hits").replace("{q}",S.q.trim()).replace("{n}",PO.length))}</div>${PO.length?PO.map(k=>{ const p=P[k], r=p.r;
+      return `<div class="rqPI"><div class="rqPN">${cell(tx(r.name))} <span class="help">[${esc(tx(r.alliance)||"-")}]${o.noId||!r.id?"":` · ID ${cell(String(r.id))}`}</span></div><div class="rqPS">${p.s.map(([d,x])=>{ const [h,m]=String(x.time).split(":").map(Number); return `<span><b>${esc(t("day."+d))} ${esc(x.time)}</b><small>${esc(fmtLocal(h,m))}</small></span>`; }).join("")}</div></div>`; }).join(""):`<p class="help" style="margin:8px 0 4px">-</p>`}</div>`; }
   else { const bl=blocksFor(activeDay).map(rows=>S.al?rows.filter(r=>tx(r.name)&&okAl(r)):rows);
     body=bl.map((rows,bi)=>{ if(!rows.length) return ""; const all=blocksFor(activeDay)[bi];
       return `<div class="card block"><div class="block-head"><h3>${(([d,p])=>`${p?`<span class="bd">${esc(p)}</span><span class="bsep"> · </span>`:""}<span class="bt">${esc(all[0].time)} ~ ${esc(all[all.length-1].time)} UTC</span>`)(dayTitleParts(activeDay))}</h3>
@@ -7844,7 +7848,7 @@ function edTabsHtml(days){ const sv=schedule; schedule=ED.data;
 function edUnHtml(){ const d=ED.day, L=edUnas(d), dn=t("day."+d);
   if(!L.length) return `<div class="card edUn"><b class="edUnOk">✅ ${esc(t("r5.unAllT").replace("{d}",dn))}</b></div>`;
   return `<div class="card edUn"><div class="edUnH">🙋 ${esc(t("r5.unDayT").replace("{d}",dn).replace("{n}",L.length))}</div><div class="edUnL">${L.map((a,i)=>{ const k=String(a.id||a.name), op=ED.open===d+"|"+k, sp=a.sp||[];
-    return `<div class="dtP edU${op?" open":""}" data-un="${i}"><div class="apWho"><b><span class="edUnN">${esc(a.name||"-")}</span> <span class="dtAl">[${esc(a.alliance||"-")}]</span><button type="button" class="cpBtn edUnCp" data-uncp="${i}">${esc(t("dt.cp"))}</button><span class="edUnC">${op?"▴":"▾"}</span></b>${op&&sp.length?`<span class="edTr" style="grid-template-columns:repeat(${sp.length},minmax(0,1fr))">${sp.map(([k2,v])=>`<span><i><img src="${ED_IC[k2]||""}" alt="">${esc(edSpV(k2,v))}</i></span>`).join("")}</span>`:""}</div></div>`; }).join("")}</div></div>`; }
+    return `<div class="dtP edU${op?" open":""}" data-un="${i}"><div class="apWho"><b><span class="edUnG" aria-hidden="true">⠿</span><span class="edUnN">${esc(a.name||"-")}</span> <span class="dtAl">[${esc(a.alliance||"-")}]</span><button type="button" class="cpBtn edUnCp" data-uncp="${i}">${esc(t("dt.cp"))}</button><span class="edUnC">${op?"▴":"▾"}</span></b>${op&&sp.length?`<span class="edTr" style="grid-template-columns:repeat(${sp.length},minmax(0,1fr))">${sp.map(([k2,v])=>`<span><i><img src="${ED_IC[k2]||""}" alt="">${esc(edSpV(k2,v))}</i></span>`).join("")}</span>`:""}</div></div>`; }).join("")}</div></div>`; }
 function edFabHtml(){ const n=Object.keys(ED.pend).length; if(!n||ED.saving) return "";
   return `<div class="svFab" id="edFab"><span>✏️ ${esc(t("dt.svN").replace("{n}",n))}</span><button type="button" class="btn primary small" data-svnow>💾 ${esc(t("ck.save"))}</button></div>`; }
 function r5EdHtml(){
@@ -7863,7 +7867,7 @@ function r5EdHtml(){
         <td><input data-f="name" maxlength="40" autocomplete="off" value="${esc(r.name||"")}" aria-label="${esc(r.time)} ${esc(t("res.name"))}"></td>
         <td><input data-f="alliance" maxlength="40" autocomplete="off" value="${esc(r.alliance||"")}" aria-label="${esc(r.time)} ${esc(t("res.alliance"))}"></td>
         <td><input data-f="id" inputmode="numeric" maxlength="12" autocomplete="off" value="${esc(r.id||"")}" aria-label="${esc(r.time)} ${esc(t("res.id"))}"></td>
-        <td class="edAct">${gap?"":`<button type="button" class="edX" data-edx="${i}" title="${esc(t("r5.edXbtn"))}" aria-label="${esc(t("r5.edXbtn"))}">✕</button>`}</td><td class="est"></td></tr>`; }).join("")}</tbody></table></div></div>
+        <td class="edAct">${gap?"":`<button type="button" class="edGrip" data-edg="${i}" title="${esc(t("dt.move"))}" aria-label="${esc(t("dt.move"))}">⠿</button><button type="button" class="edX" data-edx="${i}" title="${esc(t("r5.edXbtn"))}" aria-label="${esc(t("r5.edXbtn"))}">✕</button>`}</td><td class="est"></td></tr>`; }).join("")}</tbody></table></div></div>
     <div class="edSaveBar">${edBarHtml()}</div>${edLogHtml()}<div id="edFabBox">${edFabHtml()}</div>`;
 }
 // 아래 칸: 고쳤으면 저장, 안 고쳤으면 확인 완료(공지), 했으면 누가 언제
@@ -8000,8 +8004,8 @@ function edSearch(root){ const q=String(ED.q||"").trim().toLowerCase(), hit=root
   const by={}; edDays().forEach(d=>edRows(d).forEach(r=>{ if(String(r.name||"").trim()&&m(r)){ const k=(r.alliance?"["+r.alliance+"] ":"")+r.name, g=(by[k]=by[k]||{}); (g[d]=g[d]||[]).push(r.time); } }));
   const ks=Object.keys(by); hit.innerHTML=ks.length?ks.slice(0,6).map(k=>`<div><b>${esc(k)}</b> · ${esc(Object.keys(by[k]).map(d=>t("day."+d)+" "+by[k][d].join(", ")).join(" · "))}</div>`).join(""):`<div>${esc(t("r5.qNone"))}</div>`; }
 /* 끌기: 마우스는 조금 움직이면, 손가락은 꾹 누르면 시작 (짧게 누르면 onTap) */
-function edDrag(e,src,label,canDrop,onDrop,onTap){
-  const touch=e.pointerType!=="mouse"; let on=false, tgt=null, gh=null, timer=null; const sx=e.clientX, sy=e.clientY;
+function edDrag(e,src,label,canDrop,onDrop,onTap,now){
+  const touch=e.pointerType!=="mouse"&&!now; /* ⠿ 손잡이는 꾹 누르지 않아도 바로 끌림 */ let on=false, tgt=null, gh=null, timer=null; const sx=e.clientX, sy=e.clientY;
   const start=()=>{ on=true; gh=document.createElement("div"); gh.className="edGhost"; gh.textContent=label; document.body.appendChild(gh); src.classList.add("drag"); if(navigator.vibrate) try{ navigator.vibrate(12); }catch(x){} };
   const tm=ev=>{ if(on) ev.preventDefault(); };
   const end=()=>{ clearTimeout(timer); if(raf) cancelAnimationFrame(raf); raf=0; document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up); document.removeEventListener("pointercancel",cancel); document.removeEventListener("touchmove",tm); if(gh) gh.remove(); src.classList.remove("drag"); if(tgt) tgt.classList.remove("drop"); };
@@ -8028,10 +8032,10 @@ function edUnMsg(a){ const DN={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"T
 function edUnBind(root){ const d=ED.day, L=edUnas(d);
   root.querySelectorAll("[data-uncp]").forEach(b=>{ b.addEventListener("pointerdown",e=>e.stopPropagation()); b.onclick=e=>{ e.stopPropagation(); const a=L[Number(b.dataset.uncp)]; if(a) copyText(edUnMsg(a)); }; });
   root.querySelectorAll("[data-un]").forEach(c=>{ const a=L[Number(c.dataset.un)]; if(!a) return; const k=d+"|"+String(a.id||a.name);
-    c.addEventListener("pointerdown",e=>{ if(e.button>0) return; e.preventDefault();
+    c.addEventListener("pointerdown",e=>{ if(e.button>0) return; e.preventDefault(); const g=!!e.target.closest(".edUnG");
       edDrag(e,c,(a.alliance?"["+a.alliance+"] ":"")+a.name, tr=>tr.classList.contains("gap"),
         tr=>{ const ti=Number(tr.dataset.i); ED.pend[d+"|"+ti]={name:a.name||"",alliance:a.alliance||"",id:String(a.id||"").replace(/\D/g,"")}; edNorm(d,[ti]); edReB(); },
-        ()=>{ ED.open=ED.open===k?null:k; const ub=root.querySelector("#edUnBox"); if(ub){ ub.innerHTML=edUnHtml(); edUnBind(root); } }); }); }); }
+        ()=>{ ED.open=ED.open===k?null:k; const ub=root.querySelector("#edUnBox"); if(ub){ ub.innerHTML=edUnHtml(); edUnBind(root); } },g); }); }); }
 function r5EdBind(root){
   const rb=root.querySelector("#edRetry"); if(rb) rb.onclick=()=>{ ED.err=""; r5EdLoad(); renderR5(); };
   const eb=root.querySelector(".edSaveBar"); if(eb) edBarBind(eb);
@@ -8058,13 +8062,13 @@ function r5EdBind(root){
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="xNo">${esc(t("r5.cancel"))}</button><button class="btn primary" id="xYes">${esc(t("r5.edXbtn"))}</button></div></div>`);
     ov.querySelector("#xNo").onclick=()=>ov.remove(); ov.querySelector("#xYes").onclick=()=>{ ov.remove(); ED.pend[ED.day+"|"+i]={name:"",alliance:"",id:"",_k:"clear"}; edNorm(ED.day,[i]); edReB(); }; });
   // 시간 칸을 끌기: 빈칸에 놓으면 옮기기, 사람 위에 놓으면 자리 바꾸기 (같은 요일 안에서만)
-  root.querySelectorAll(".edGrid tbody tr:not(.gap) td.time").forEach(td=>td.addEventListener("pointerdown",e=>{ if(e.button>0) return; const src=td.closest("tr"), si=Number(src.dataset.i), r=curOf(si), d=ED.day;
-    if(e.pointerType==="mouse") e.preventDefault();
+  root.querySelectorAll(".edGrid tbody tr:not(.gap) td.time, .edGrid [data-edg]").forEach(td=>td.addEventListener("pointerdown",e=>{ if(e.button>0) return; const src=td.closest("tr"), si=Number(src.dataset.i), r=curOf(si), d=ED.day;
+    const grip=!!e.target.closest("[data-edg]"); if(e.pointerType==="mouse"||grip) e.preventDefault();
     edDrag(e,src,(r.alliance?"["+r.alliance+"] ":"")+(r.name||""), ()=>true, tgt=>{ const ti=Number(tgt.dataset.i), o=curOf(ti), V=x=>({name:x.name||"",alliance:x.alliance||"",id:String(x.id||"").replace(/\D/g,"")});
       const gap=![o.name,o.alliance,o.id].some(x=>String(x||"").trim());
       ED.pend[d+"|"+ti]=Object.assign(V(r),{_k:"move",_from:r.time});
       ED.pend[d+"|"+si]=gap?{name:"",alliance:"",id:"",_k:"moveout"}:Object.assign(V(o),{_k:"move",_from:o.time});
-      edNorm(d,[ti,si]); edReB(); }); }));
+      edNorm(d,[ti,si]); edReB(); },null,grip); }));
 }
 /* ---------- R5: FDT 전투 계획 · 지도 편집 ---------- */
 const MP0=()=>({data:null,loading:false,err:false,items:null,sel:-1,tool:"sel",color:"#3182f6",hist:[],fut:[],dirty:false,saving:false,draft:null,drag:null,saved:null,bd:null});
@@ -10441,4 +10445,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612220005 -->
+<!-- build 202612220028 -->
