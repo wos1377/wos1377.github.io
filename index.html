@@ -1462,6 +1462,12 @@
   .contacts span{color:var(--muted);font-size:14px}
 body.cfgW .page:is(#p-apply,#p-manual,#p-pscore,#p-pscoreman,#p-deapply,#p-deapplyman)>:not(.kicker):not(.titleRow){display:none}body.cfgW .page:is(#p-apply,#p-manual,#p-pscore,#p-pscoreman,#p-deapply,#p-deapplyman)::after{content:"";display:block;width:36px;height:36px;margin:56px auto;border:4px solid var(--accentSoft);border-top-color:var(--accent);border-radius:50%;animation:spin .9s linear infinite}
 .page.apOff .titleRow,.page.apOff .redo,.page.apOff .card.info,.page.apOff #phoBox,.page.apOff #manBox,.page.apOff #psBox,.page.apOff #psmBox,.page.apOff #deBox,.page.apOff #demBox{display:none}
+.celC{margin-top:14px}.celHero{border-radius:16px;padding:22px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#1e3a8a,#3f91ff 55%,#8360d2);position:relative;overflow:hidden}
+.celHero .cf{position:absolute;font-style:normal;font-size:18px;pointer-events:none}.celHero .cf.a{left:16px;top:10px}.celHero .cf.b{right:14px;top:10px}.celHero .cf.c{left:18px;bottom:10px}.celHero .cf.d{right:22px;bottom:12px}
+.celDr{font-size:34px}.celT{font-size:24px;font-weight:900;margin:2px 0 6px;letter-spacing:-.3px}.celS{font-size:14px;opacity:.92}
+.celPills{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.celPills span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px}
+.celSw{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:12px}.celSw .celI{flex:0 0 82%;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.celSw .celI img{display:block;width:100%}
+@media(min-width:601px){.celSw .celI{flex:1 1 0}}
 .apOffCard{text-align:center;padding:26px 16px}.apOffCard .aoT{font-size:18px;font-weight:700}.apOffCard .aoS{margin-top:6px;color:var(--muted);font-size:14px}
 .fmBig{margin:4px 0 16px;padding:14px;font-size:16px;font-weight:700;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;color:var(--text)}
 .fmBtns{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.fmHead{margin-bottom:6px}.fmHead .plSchedT{margin:0}
@@ -9254,12 +9260,20 @@ function apWins(){ const now=Date.now(), D=DAY_MS, pos=ppWin("pos"), ps=ppWin("p
     deapply:{href:"#deapply",open:!!(dj&&dj[1]<=now&&now<dj[2]),e:dj?dj[2]:0,s:dj?(dj[1]>now?dj[1]:dj[1]+DE_CYCLE*D):0,cy:DE_CYCLE} }; }
 const AP_PAGE={apply:"apply",manual:"apply",pscore:"pscore",pscoreman:"pscore",deapply:"deapply",deapplyman:"deapply"};
 const AP_FORCED={};
+/* ---------- FDT 자축 (12/20 결과) · 다음 신청 시작(2/1) 전까지만 FDT 신청 페이지에 보임. 지나면 이 부분 지워도 됨 ---------- */
+const CEL={until:Date.UTC(2027,1,1),img:["cel-fdt1220-occ.jpg","cel-fdt1220-ally.jpg"],tt:["We did it, 1377!", "1377, you were amazing!", "This is 1377 🔥", "Proud of you, 1377 💙", "Teamwork made the dream work, 1377!", "1377 showed up. 🐉"],tx:{"ko": ["드래곤 엠페러에서 1377의 이름을 보여줬어요. 다음에도 함께해요!", "점령 시간 4위", "연맹 점수 3위"], "en": ["1377 made its name known in Dragon Emperor. Let's do it again next time!", "Occupation time #4", "Alliance points #3"], "ja": ["ドラゴンエンペラーで1377の名を轟かせました。次も一緒に!", "占領時間 4位", "同盟ポイント 3位"], "zh-TW": ["1377 在龍帝之戰打出名號了!下次也一起加油!", "佔領時間 第4名", "聯盟積分 第3名"], "zh-CN": ["1377 在龙帝之战打出名号了!下次也一起加油!", "占领时间 第4名", "联盟积分 第3名"], "de": ["1377 hat sich beim Drachenkaiser einen Namen gemacht. Nächstes Mal wieder zusammen!", "Besetzungszeit Platz 4", "Allianzpunkte Platz 3"], "fr": ["1377 s'est fait un nom à l'Empereur Dragon. On remet ça la prochaine fois !", "Temps d'occupation : 4e", "Points d'alliance : 3e"], "ar": ["أثبت 1377 اسمه في إمبراطور التنين. لنفعلها معًا مرة أخرى!", "زمن الاحتلال: المركز 4", "نقاط التحالف: المركز 3"], "ru": ["1377 заявил о себе в Императоре драконов. В следующий раз — снова вместе!", "Время захвата: 4 место", "Очки альянса: 3 место"], "tr": ["1377, Ejderha İmparatoru'nda adını duyurdu. Bir dahaki sefere yine birlikte!", "İşgal süresi 4.", "İttifak puanı 3."], "es": ["1377 se hizo notar en el Emperador Dragón. ¡La próxima, otra vez juntos!", "Tiempo de ocupación: 4.º", "Puntos de alianza: 3.º"], "it": ["1377 si è fatto valere all'Imperatore Drago. La prossima volta ancora insieme!", "Tempo di occupazione: 4º", "Punti alleanza: 3º"], "pl": ["1377 pokazał się w Smoczym Imperatorze. Następnym razem znowu razem!", "Czas okupacji: 4. miejsce", "Punkty sojuszu: 3. miejsce"], "pt-BR": ["O 1377 mostrou seu nome no Imperador Dragão. Na próxima, juntos de novo!", "Tempo de ocupação: 4º", "Pontos da aliança: 3º"], "pt-PT": ["O 1377 mostrou o seu nome no Imperador Dragão. Na próxima, juntos outra vez!", "Tempo de ocupação: 4.º", "Pontos da aliança: 3.º"], "th": ["1377 สร้างชื่อในศึกจักรพรรดิมังกรแล้ว ครั้งหน้ามาลุยด้วยกันอีกนะ!", "เวลายึดครอง อันดับ 4", "คะแนนพันธมิตร อันดับ 3"], "id": ["1377 menunjukkan namanya di Dragon Emperor. Lain kali bareng lagi!", "Waktu pendudukan #4", "Poin aliansi #3"], "hi": ["ड्रैगन एम्परर में 1377 ने अपना नाम दिखाया। अगली बार फिर साथ!", "कब्ज़ा समय: 4था", "एलायंस पॉइंट: 3रा"], "nl": ["1377 heeft zich laten zien bij de Drakenkeizer. Volgende keer weer samen!", "Bezettingstijd: 4e", "Alliantiepunten: 3e"]}};
+let CEL_I=null; /* 제목: 사람마다 처음은 랜덤, 새로고침할 때마다 다음 문구 */
+function celHtml(){ if(Date.now()>=CEL.until) return ""; const n=CEL.tt.length;
+  if(CEL_I==null){ try{ const v=localStorage.getItem("celI"); CEL_I=v==null||isNaN(+v)?Math.floor(Math.random()*n):(+v+1)%n; localStorage.setItem("celI",String(CEL_I)); }catch(e){ CEL_I=Math.floor(Math.random()*n); } }
+  const x=CEL.tx[lang]||CEL.tx.en;
+  return `<div class="celC"><div class="celHero"><i class="cf a">🎊</i><i class="cf b">✨</i><i class="cf c">❄️</i><i class="cf d">🎉</i><div class="celDr">🐉</div><div class="celT" dir="auto">${esc(CEL.tt[CEL_I])}</div><div class="celS">${esc(x[0])}</div><div class="celPills"><span>⏱️ ${esc(x[1])}</span><span>🛡️ ${esc(x[2])}</span></div></div><div class="celSw">${CEL.img.map((u,i)=>`<div class="celI"><img src="${u}" alt="${esc(x[i+1])}" loading="lazy"></div>`).join("")}</div></div>`; }
 function apGate(page,force){ const k=AP_PAGE[page], sec=document.getElementById("p-"+page); if(!k||!sec) return;
   if(force) AP_FORCED[k]=1; const w=apWins()[k], off=!w.open||!!AP_FORCED[k]; sec.classList.toggle("apOff",off);
   let c=sec.querySelector(".apOffCard"); if(!off){ if(c) c.remove(); return; }
   if(!c){ c=document.createElement("div"); c.className="card apOffCard"; const tr=sec.querySelector(".titleRow"); tr.insertAdjacentElement("afterend",c); }
   const d=new Date(w.s), md=(d.getUTCMonth()+1)+"/"+d.getUTCDate();
-  c.innerHTML=`<div class="aoT">🔒 ${esc(t("home.apClosed"))}</div>${w.s?`<div class="aoS">${esc(t("home.starts").replace("{d}",md))}</div>`:""}`; }
+  c.innerHTML=`<div class="aoT">🔒 ${esc(t("home.apClosed"))}</div>${w.s?`<div class="aoS">${esc(t("home.starts").replace("{d}",md))}</div>`:""}`;
+  if(page==="deapply"){ let e=sec.querySelector(".celC"); const h=celHtml(); if(!h){ if(e) e.remove(); } else if(!e) c.insertAdjacentHTML("afterend",h); } }
 // 화면 자동 갱신: 열어 둔 홈·R5 홈의 신청 가능/마감·D-day·단계 상태를 시간에 맞게 다시 계산 (데이터는 새로 받지 않음, 신청서는 건드리지 않음)
 const AUTO_SIG={};
 function autoSig(){ let w=""; try{ w=Object.values(apWins()).map(x=>x.open?1:0).join(""); }catch(e){} return todayUtcMs()+"|"+w+"|"+Math.floor(Date.now()/3600000); }
@@ -10462,4 +10476,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612220257 -->
+<!-- build 202612220417 -->
