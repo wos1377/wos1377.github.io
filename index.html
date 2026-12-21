@@ -109,6 +109,28 @@
   .quick button{background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
   .quick button:hover{color:var(--text)}
   .card.done{text-align:center;padding:36px 20px}
+  .fc{margin:4px auto 18px;max-width:420px;border:1px solid var(--line);border-radius:16px;padding:16px 14px 14px;background:var(--card);position:relative}
+  .fc.gold{border:2px solid #f2b233;background:linear-gradient(180deg,rgba(255,206,64,.2),rgba(255,206,64,.05));box-shadow:0 0 0 4px rgba(242,178,51,.15)}
+  .fcT{display:block;font-size:15px}
+  .fcBtn{display:block;margin:6px auto 0;background:none;border:0;padding:4px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+  .fcEm{position:relative;display:block;width:96px;height:96px;font-size:76px;line-height:96px}
+  .fcEm>span{position:absolute;inset:0;text-align:center;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+  .fcEm .fcL{clip-path:polygon(0 0,54% 0%,54% 8%,55% 14%,54.5% 18%,52.5% 23%,51% 29%,49.5% 35%,48% 41%,46.5% 47%,45% 52%,43.5% 56.5%,42.5% 62%,42% 70%,41.5% 80%,41% 100%,0 100%);transform-origin:45% 85%}
+  .fcEm .fcR{clip-path:polygon(54% 0%,100% 0,100% 100%,41% 100%,41.5% 80%,42% 70%,42.5% 62%,43.5% 56.5%,45% 52%,46.5% 47%,48% 41%,49.5% 35%,51% 29%,52.5% 23%,54.5% 18%,55% 14%,54% 8%);transform-origin:45% 85%}
+  .fc:not(.open) .fcEm{animation:fcWig 2.6s ease-in-out infinite}
+  .fc.gold .fcEm{filter:sepia(.55) saturate(2.4) hue-rotate(-10deg) brightness(1.06) drop-shadow(0 0 10px rgba(255,190,40,.8))}
+  .fc.open .fcEm .fcL{transform:translate(-20px,-2px) rotate(-18deg)}.fc.open .fcEm .fcR{transform:translate(20px,-2px) rotate(18deg)}
+  .fcSp{position:absolute;font-style:normal;font-size:16px;animation:fcTw 1.6s ease-in-out infinite}.fcSp.s1{right:-16px;top:-4px;font-size:18px}.fcSp.s2{left:-14px;bottom:6px;animation-delay:.8s}.fcSp.s3{left:-6px;top:-6px;font-size:11px;animation-delay:.4s}.fcSp.s4{right:-8px;bottom:4px;font-size:11px;animation-delay:1.2s}
+  .fcHint{font-size:13px;color:var(--muted);margin-top:4px}
+  .fc.open .fcHint{display:none}
+  .fcIn{display:none}.fc.open .fcIn{display:block;animation:fcIn .45s .2s both}
+  .fcPap{background:#fffdf6;color:#2a2a2a;border:1px solid #eadfc4;border-radius:4px;padding:10px 14px;font-size:15px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12);margin:6px auto 0;max-width:330px;transform:rotate(-1.2deg)}
+  .fcLuck,.fcSub{font-size:12.5px;color:var(--muted);margin-top:9px}
+  .fcNum{display:inline-block;margin-top:12px;background:#e5484d;color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px}
+  @keyframes fcWig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-6deg)}82%{transform:rotate(6deg)}88%{transform:rotate(-4deg)}94%{transform:rotate(3deg)}}
+  @keyframes fcIn{from{opacity:0;transform:translateY(-10px) scaleX(.3)}to{opacity:1;transform:none}}
+  @keyframes fcTw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  @media (prefers-reduced-motion:reduce){.fcEm,.fcSp,.fc.open .fcIn{animation:none!important}.fcEm>span{transition:none}}
   @media (max-width:520px){ .card.done{padding:28px 14px} }
   .done .big{font-size:48px}
   .sec{margin:22px 4px 10px;font-size:17px}
@@ -1464,7 +1486,10 @@ body.cfgW .page:is(#p-apply,#p-manual,#p-pscore,#p-pscoreman,#p-deapply,#p-deapp
 .page.apOff .titleRow,.page.apOff .redo,.page.apOff .card.info,.page.apOff #phoBox,.page.apOff #manBox,.page.apOff #psBox,.page.apOff #psmBox,.page.apOff #deBox,.page.apOff #demBox{display:none}
 @keyframes celShk{0%,100%{transform:rotate(0)}12%{transform:rotate(-5deg) scale(1.04)}26%{transform:rotate(5deg) scale(1.04)}40%{transform:rotate(-4deg)}54%{transform:rotate(3deg)}68%{transform:rotate(-2deg)}82%{transform:rotate(1deg)}}
 .celShk{animation:celShk .9s ease-in-out 1}@media (prefers-reduced-motion:reduce){.celShk{animation:none}}
-.celC{margin-top:14px}.celHero{border-radius:16px;padding:22px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#1e3a8a,#3f91ff 55%,#8360d2);position:relative;overflow:hidden}
+.celC{margin-top:14px}.celC{position:relative}.celConf{position:absolute;left:0;top:0;pointer-events:none;z-index:5}
+.celC.celIn .celHero{animation:celPop .6s cubic-bezier(.2,1.4,.4,1) both}.celC.celIn .celSw{animation:celUp .5s .35s both}
+@keyframes celPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}@keyframes celUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.celHero{border-radius:16px;padding:22px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#1e3a8a,#3f91ff 55%,#8360d2);position:relative;overflow:hidden}
 .celHero .cf{position:absolute;font-style:normal;font-size:18px;pointer-events:none}.celHero .cf.a{left:16px;top:10px}.celHero .cf.b{right:14px;top:10px}.celHero .cf.c{left:18px;bottom:10px}.celHero .cf.d{right:22px;bottom:12px}
 .celDr{font-size:34px}.celT{font-size:24px;font-weight:900;margin:2px 0 6px;letter-spacing:-.3px}.celS{font-size:14px;opacity:.92}
 .celPills{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.celPills span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px}
@@ -3853,12 +3878,25 @@ async function sendPayload(payload){
   const j = await psCall(payload);
   if(!j.ok) throw new Error(j.error||"fail");
 }
+/* ---------- 포춘쿠키: 신청을 마치면 쿠키를 열어 운세 한 줄. 13 · 77 · 137번째 신청자는 황금 쿠키 (상품 없음, 기분 좋으라고) ---------- */
+const FC={ft:["Even the longest blizzard ends with sunshine. ☀️", "Today's lucky color is orange. Wear it like Mythic gear. 🧡", "Your smile might be the best buff you have today. 😊", "Take a break. Heroes rest too. ☕", "A kind word costs nothing and warms everyone. 💬", "Good things take time. So do level-ups. ⏳", "Somewhere, someone is glad you exist. 💙", "Small steps still move you forward. 👣", "Today is a good day to call someone you miss. 📱", "Fortune tip: drink water before your next rally. 💧", "You don't need to be the strongest to be the warmest. 🔥", "Look up tonight — the stars are on your side. 🌙", "Mia's crystal ball flickers… something bright for you. 🔮", "The Lucky Wheel feels friendly today. 🎡", "Swing that pickaxe with confidence. Treasure loves the brave. ⛏️", "An orange glow could be hiding in a Lucky Hero Gear Chest. 🧡", "The Bear looks restless… keep a chest close by. 🐻", "Rumor has it Crazy Joe is busy elsewhere today. 😎", "Every Help you tap comes back as warmth. 🤝", "1377 believes in you. That part is certain. 💙"],gt:["The stars feel unusually bright for you this week. 🍀", "Mia smiled when she saw your name… 🔮", "A Mythic glow might be closer than you think. 🌟", "Luck seems to be following you around today. 🎉", "Out of everyone, 1377's luck picked you. 🏆"],tx:{"ko": ["신청 기념 포춘쿠키", "황금 포춘쿠키!", "쿠키를 눌러서 열어보세요", "특별한 쿠키가 나왔어요. 눌러서 열어보세요", "행운의 숫자 {n} · 행운의 시간 {t} UTC", "🎉 {n}번째 신청자예요!", "오늘은 운이 좋은 날이에요 🍀"], "en": ["Your fortune cookie", "Golden fortune cookie!", "Tap the cookie to open it", "A special cookie! Tap to open it", "Lucky number {n} · Lucky time {t} UTC", "🎉 You're applicant #{n}!", "Today is your lucky day 🍀"], "ja": ["申請記念フォーチュンクッキー", "ゴールデンクッキー!", "クッキーをタップして開けてね", "特別なクッキー!タップして開けてね", "ラッキーナンバー {n} · ラッキータイム {t} UTC", "🎉 {n}番目の申請者です!", "今日はラッキーデー 🍀"], "zh-TW": ["報名紀念幸運餅乾", "黃金幸運餅乾!", "點一下餅乾打開", "特別的餅乾!點一下打開", "幸運數字 {n} · 幸運時間 {t} UTC", "🎉 你是第 {n} 位報名者!", "今天是你的幸運日 🍀"], "zh-CN": ["报名纪念幸运饼干", "黄金幸运饼干!", "点一下饼干打开", "特别的饼干!点一下打开", "幸运数字 {n} · 幸运时间 {t} UTC", "🎉 你是第 {n} 位报名者!", "今天是你的幸运日 🍀"], "de": ["Dein Glückskeks", "Goldener Glückskeks!", "Tippe auf den Keks, um ihn zu öffnen", "Ein besonderer Keks! Tippe zum Öffnen", "Glückszahl {n} · Glückszeit {t} UTC", "🎉 Du bist Bewerber Nr. {n}!", "Heute ist dein Glückstag 🍀"], "fr": ["Ton biscuit de fortune", "Biscuit de fortune doré !", "Touche le biscuit pour l'ouvrir", "Un biscuit spécial ! Touche pour l'ouvrir", "Chiffre porte-bonheur {n} · Heure {t} UTC", "🎉 Tu es le {n}e inscrit !", "C'est ton jour de chance 🍀"], "ar": ["كعكة الحظ الخاصة بك", "كعكة حظ ذهبية!", "اضغط على الكعكة لفتحها", "كعكة مميزة! اضغط لفتحها", "رقم الحظ {n} · وقت الحظ {t} UTC", "🎉 أنت المتقدم رقم {n}!", "اليوم يوم حظك 🍀"], "ru": ["Твоё печенье с предсказанием", "Золотое печенье!", "Нажми на печенье, чтобы открыть", "Особое печенье! Нажми, чтобы открыть", "Счастливое число {n} · Время удачи {t} UTC", "🎉 Ты {n}-й участник!", "Сегодня твой счастливый день 🍀"], "tr": ["Şans kurabiyen", "Altın şans kurabiyesi!", "Açmak için kurabiyeye dokun", "Özel bir kurabiye! Açmak için dokun", "Şanslı sayı {n} · Şanslı saat {t} UTC", "🎉 {n}. başvuran sensin!", "Bugün şanslı günün 🍀"], "es": ["Tu galleta de la fortuna", "¡Galleta de la fortuna dorada!", "Toca la galleta para abrirla", "¡Una galleta especial! Tócala para abrirla", "Número de la suerte {n} · Hora {t} UTC", "🎉 ¡Eres el inscrito n.º {n}!", "Hoy es tu día de suerte 🍀"], "it": ["Il tuo biscotto della fortuna", "Biscotto della fortuna d'oro!", "Tocca il biscotto per aprirlo", "Un biscotto speciale! Tocca per aprirlo", "Numero fortunato {n} · Ora {t} UTC", "🎉 Sei il {n}º iscritto!", "Oggi è il tuo giorno fortunato 🍀"], "pl": ["Twoje ciasteczko z wróżbą", "Złote ciasteczko!", "Dotknij ciasteczka, aby je otworzyć", "Wyjątkowe ciasteczko! Dotknij, aby otworzyć", "Szczęśliwa liczba {n} · Godzina {t} UTC", "🎉 Jesteś {n}. zgłoszeniem!", "Dziś twój szczęśliwy dzień 🍀"], "pt-BR": ["Seu biscoito da sorte", "Biscoito da sorte dourado!", "Toque no biscoito para abrir", "Um biscoito especial! Toque para abrir", "Número da sorte {n} · Hora {t} UTC", "🎉 Você é o inscrito nº {n}!", "Hoje é seu dia de sorte 🍀"], "pt-PT": ["O teu biscoito da sorte", "Biscoito da sorte dourado!", "Toca no biscoito para abrir", "Um biscoito especial! Toca para abrir", "Número da sorte {n} · Hora {t} UTC", "🎉 És o inscrito n.º {n}!", "Hoje é o teu dia de sorte 🍀"], "th": ["คุกกี้เสี่ยงทายของคุณ", "คุกกี้เสี่ยงทายทองคำ!", "แตะคุกกี้เพื่อเปิด", "คุกกี้พิเศษ! แตะเพื่อเปิด", "เลขนำโชค {n} · เวลานำโชค {t} UTC", "🎉 คุณคือผู้สมัครคนที่ {n}!", "วันนี้เป็นวันโชคดีของคุณ 🍀"], "id": ["Kue keberuntunganmu", "Kue keberuntungan emas!", "Ketuk kue untuk membukanya", "Kue spesial! Ketuk untuk membuka", "Angka keberuntungan {n} · Jam {t} UTC", "🎉 Kamu pendaftar ke-{n}!", "Hari ini hari keberuntunganmu 🍀"], "hi": ["आपकी फॉर्च्यून कुकी", "सुनहरी फॉर्च्यून कुकी!", "खोलने के लिए कुकी पर टैप करें", "खास कुकी! खोलने के लिए टैप करें", "भाग्यशाली अंक {n} · भाग्यशाली समय {t} UTC", "🎉 आप {n}वें आवेदक हैं!", "आज आपका भाग्यशाली दिन है 🍀"], "nl": ["Jouw gelukskoekje", "Gouden gelukskoekje!", "Tik op het koekje om het te openen", "Een speciaal koekje! Tik om te openen", "Geluksgetal {n} · Gelukstijd {t} UTC", "🎉 Jij bent aanmelder nr. {n}!", "Vandaag is je geluksdag 🍀"]}};
+let FC_LAST=null;
+/* 🥠 이모지 하나를 반으로 잘라 둔 것 (닫혀 있을 때는 한 개로 보임, 열면 양쪽으로 갈라짐) */
+function fcSvg(gold){ return `<span class="fcEm" aria-hidden="true"><span class="fcL">🥠</span><span class="fcR">🥠</span></span>`; }
+function fcHtml(f){ if(!f||!f.n) return ""; const x=FC.tx[lang]||FC.tx.en, g=!!f.lucky, pool=g?FC.gt:FC.ft, line=pool[Math.floor(Math.random()*pool.length)];
+  const ln=1+Math.floor(Math.random()*99), lh=String(Math.floor(Math.random()*24)).padStart(2,"0")+":00";
+  return `<div class="fc${g?" gold":""}"><b class="fcT">🥠 ${esc(g?x[1]:x[0])}</b><button type="button" class="fcBtn" aria-label="${esc(g?x[3]:x[2])}">${fcSvg(g)}${g?`<i class="fcSp s1">✨</i><i class="fcSp s2">✨</i><i class="fcSp s3">⭐</i><i class="fcSp s4">✨</i>`:""}</button><div class="fcHint">${esc(g?x[3]:x[2])}</div>
+    <div class="fcIn"><div class="fcPap" dir="auto">${esc(line)}</div>${g?`<div class="fcNum">${esc(x[5].replace("{n}",f.n))}</div><div class="fcSub">${esc(x[6])}</div>`:`<div class="fcLuck">${esc(x[4].replace("{n}",ln).replace("{t}",lh))}</div>`}</div></div>`; }
+/* 신청 완료 화면에 쿠키를 붙임 (받은 순번은 한 번만 씀) */
+function fcAttach(box){ const f=FC_LAST; FC_LAST=null; const lead=box&&box.querySelector(".card.done .lead"); if(!f||!lead) return;
+  lead.insertAdjacentHTML("afterend",fcHtml(f)); const el=box.querySelector(".fc"), b=el&&el.querySelector(".fcBtn"); if(!b) return;
+  b.onclick=()=>{ if(el.classList.contains("open")) return; el.classList.add("open"); b.setAttribute("aria-disabled","true"); b.style.cursor="default"; }; }
 function doneScreen(box, rebuild, d){
   const sum = d ? `<table class="sum" style="max-width:520px;margin:6px auto 18px;text-align:start"><tbody>${summaryRows(d).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>` : "";
   box.innerHTML = `<div class="card done"><div class="big">✅</div><h2>${esc(t("svs.doneT"))}</h2><p class="lead">${esc(t("svs.doneP"))}</p>${sum}
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="again">${esc(t("svs.again"))}</button>
     <button class="btn primary" id="toHome">${esc(t("svs.toHome"))}</button></div></div>`;
-  const sec = box.closest("section"); if(sec) sec.classList.add("done");
+  const sec = box.closest("section"); if(sec) sec.classList.add("done"); fcAttach(box);
   box.querySelector("#again").onclick=()=>{ if(sec) sec.classList.remove("done"); rebuild(); };
   box.querySelector("#toHome").onclick=()=>{ if(sec) sec.classList.remove("done"); rebuild(); location.hash="#home"; };
   window.scrollTo({top:0,behavior:"smooth"});
@@ -4422,6 +4460,7 @@ async function psCall(body,ms){ if(updOld()){ updShow(); throw new Error("old_pa
       if(sub) clog_(kind,"submit","bad_response x2"); throw new SyntaxError("bad_response"); }
     if(a) clog_(kind,"retry","ok after bad_response ("+body.type+")");
     if(j&&j.error==="old_page"){ updShow(); throw new Error("old_page"); }
+    if(sub&&j&&j.ok) FC_LAST=j.fc||null; /* 포춘쿠키 순번 */
     return j;
   }
 }
@@ -4545,6 +4584,7 @@ function psDone(via,d){
     <table class="sum" style="max-width:520px;margin:6px auto 18px;text-align:start"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="psAgain">${esc(t("svs.again"))}</button><button class="btn primary" id="psHome">${esc(t("svs.toHome"))}</button></div></div>`;
   const reset=()=>{ delete box.dataset.done; if(sec) sec.classList.remove("done"); if(via==="photo"){ PSC.main=[null,null]; PSC.alts=[]; PSC.warnAlt=null; PSC.err=""; PSC.fileErr=false; PSL.k++; Object.assign(PSL,{st:"idle",p:null,m:null,errKey:""}); psRenderPhoto(); } else { PSM.v={alliance:"",name:"",gameId:"",score:""}; PSM.alts=[]; psRenderManual(); } };
+  fcAttach(box);
   box.querySelector("#psAgain").onclick=reset;
   box.querySelector("#psHome").onclick=()=>{ reset(); location.hash="#home"; };
   window.scrollTo({top:0,behavior:"smooth"});
@@ -4858,7 +4898,7 @@ function deDone(d,via){
     <table class="sum" style="max-width:520px;margin:6px auto 18px;text-align:start"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="deAgain">${esc(t("svs.again"))}</button><button class="btn primary" id="deHome">${esc(t("svs.toHome"))}</button></div></div>`;
   const reset=()=>{ delete box.dataset.done; if(sec) sec.classList.remove("done"); if(via==="manual"){ DEM.v={state:"",alliance:"",name:"",gameId:"",power:""}; DE_T.forEach(k=>DEM.tr[k]={tier:null,fc:null,ex:null}); DEM.ans=null; demRender(); return; } DEC.main=[null,null]; DEC.need=[]; DEC.fl={}; DEC.flBad=[]; DEC.ans=null; DEC.warnProf=DEC.warnTroops=null; DEC.warn=[]; DEC.data=null; DEC.ai=""; DEC.err=""; DEC.fileErr=false; deLiveReset(); deProgClear(); deRender(); };
-  box.querySelector("#deAgain").onclick=reset; box.querySelector("#deHome").onclick=()=>{ reset(); location.hash="#home"; };
+  fcAttach(box); box.querySelector("#deAgain").onclick=reset; box.querySelector("#deHome").onclick=()=>{ reset(); location.hash="#home"; };
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -9273,13 +9313,22 @@ function celHtml(){ if(Date.now()>=CEL.until) return ""; const n=CEL.tt.length;
 let CEL_SHK=0; window.addEventListener("hashchange",()=>{ try{ if(currentPage()!=="home") CEL_SHK=0; }catch(e){} });
 function celShakeHome(){ if(CEL_SHK||Date.now()>=CEL.until) return; CEL_SHK=1;
   setTimeout(()=>{ const a=document.querySelector('#homeBox .hEvs a[href="#deapply"]'); if(!a) return; a.classList.remove("celShk"); void a.offsetWidth; a.classList.add("celShk"); setTimeout(()=>a.classList.remove("celShk"),1200); },700); }
+/* 자축 칸 등장: 배너가 톡 튀어나오고 색종이가 한 번 터짐 (FDT 신청 페이지에 들어올 때마다, 동작 줄이기면 안 함) */
+function celPlay(){ const e=document.querySelector("#p-deapply .celC"); if(!e) return; try{ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; }catch(x){}
+  e.classList.remove("celIn"); void e.offsetWidth; e.classList.add("celIn");
+  const h=e.querySelector(".celHero"); if(!h) return; const old=e.querySelector(".celConf"); if(old) old.remove();
+  const W=h.offsetWidth, H=h.offsetHeight+420, d=Math.min(2,window.devicePixelRatio||1), cv=document.createElement("canvas"); cv.className="celConf"; cv.width=W*d; cv.height=H*d; cv.style.width=W+"px"; cv.style.height=H+"px"; e.appendChild(cv);
+  const x=cv.getContext("2d"), C=["#e5484d","#f2b233","#3f91ff","#8360d2","#ffffff","#ffaf4d"], P=[]; x.scale(d,d);
+  for(let i=0;i<110;i++) P.push({x:W/2+(Math.random()-.5)*40,y:h.offsetHeight*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*11-3,r:Math.random()*6,s:4+Math.random()*5,c:C[i%C.length],w:Math.random()*.3-.15});
+  let t=0; (function f(){ t++; x.clearRect(0,0,W,H); P.forEach(p=>{ p.vy+=.35; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.w; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.globalAlpha=Math.max(0,1-t/110); x.fillStyle=p.c; x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); x.restore(); }); if(t<115&&cv.isConnected) requestAnimationFrame(f); else cv.remove(); })(); }
+window.addEventListener("hashchange",()=>{ try{ if(currentPage()==="deapply") setTimeout(celPlay,120); }catch(e){} });
 function apGate(page,force){ const k=AP_PAGE[page], sec=document.getElementById("p-"+page); if(!k||!sec) return;
   if(force) AP_FORCED[k]=1; const w=apWins()[k], off=!w.open||!!AP_FORCED[k]; sec.classList.toggle("apOff",off);
   let c=sec.querySelector(".apOffCard"); if(!off){ if(c) c.remove(); return; }
   if(!c){ c=document.createElement("div"); c.className="card apOffCard"; const tr=sec.querySelector(".titleRow"); tr.insertAdjacentElement("afterend",c); }
   const d=new Date(w.s), md=(d.getUTCMonth()+1)+"/"+d.getUTCDate();
   c.innerHTML=`<div class="aoT">🔒 ${esc(t("home.apClosed"))}</div>${w.s?`<div class="aoS">${esc(t("home.starts").replace("{d}",md))}</div>`:""}`;
-  if(page==="deapply"){ let e=sec.querySelector(".celC"); const h=celHtml(); if(!h){ if(e) e.remove(); } else if(!e) c.insertAdjacentHTML("afterend",h); } }
+  if(page==="deapply"){ let e=sec.querySelector(".celC"); const h=celHtml(); if(!h){ if(e) e.remove(); } else if(!e){ c.insertAdjacentHTML("afterend",h); if(currentPage()==="deapply") setTimeout(celPlay,80); } } }
 // 화면 자동 갱신: 열어 둔 홈·R5 홈의 신청 가능/마감·D-day·단계 상태를 시간에 맞게 다시 계산 (데이터는 새로 받지 않음, 신청서는 건드리지 않음)
 const AUTO_SIG={};
 function autoSig(){ let w=""; try{ w=Object.values(apWins()).map(x=>x.open?1:0).join(""); }catch(e){} return todayUtcMs()+"|"+w+"|"+Math.floor(Date.now()/3600000); }
@@ -10483,4 +10532,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612220432 -->
+<!-- build 202612220507 -->
