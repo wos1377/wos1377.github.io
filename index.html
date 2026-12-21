@@ -6497,6 +6497,7 @@ const FAC={data:null,v:0,at:0,by:"",loading:false,err:false,saving:false,map:nul
 function alColor(tag){ const k=String(tag||"").toUpperCase(), f=m=>m&&m.al?Object.keys(m.al).find(x=>x.toUpperCase()===k):null;
   let x=f(FAC.map); if(x&&FAC.map.al[x].c) return FAC.map.al[x].c;
   if(typeof CFG_ALCOL==="object"&&CFG_ALCOL){ x=Object.keys(CFG_ALCOL).find(y=>y.toUpperCase()===k); if(x) return CFG_ALCOL[x]; }
+  let SC=null; try{ SC=R5H.st&&R5H.st.alCol; }catch(e){} if(SC&&typeof SC==="object"){ x=Object.keys(SC).find(y=>y.toUpperCase()===k); if(x) return SC[x]; } /* R5 홈 현황과 같이 온 색 */
   x=f(FAC_SEED); return x?FAC_SEED.al[x].c:""; }
 // 밝은 색(흰색 등) 위에는 어두운 글씨
 function alLight(c){ const m=/^#?([0-9a-f]{6})$/i.exec(String(c||"")); if(!m) return false; const n=parseInt(m[1],16), r=n>>16&255, g=n>>8&255, b=n&255; return (r*299+g*587+b*114)/1000>180; }
@@ -10461,4 +10462,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612220252 -->
+<!-- build 202612220257 -->
