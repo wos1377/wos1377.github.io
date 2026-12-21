@@ -9483,10 +9483,15 @@ function r5HomeRender(box,noLoad){
   // 일정: 이벤트 D-day · 모집 시작/마감 · 만들기/공지하기 (지난 일 몇 개도 흐리게, 오늘 걸친 일은 빨간 점)
   const ev=[];
   if(S){
-    ev.push([P,P,"r5h.svs",null],[N,N,"r5h.svs",null],[DE,DE,"r5h.de",null],
-      [P,P,"r5h.psOpen",null],[P+3*D,P+3*D,"r5h.psDl",null],[P+4*D,P+7*D,"r5h.rewRun",S.ps.rew],[P+7*D,P+7*D,"r5h.rewPub",S.ps.pub],
-      [F+D,F+3*D,"r5h.fortRun",S.fort.plan],[F+3*D,F+3*D,"r5h.fortPub",S.fort.pub],
-      [N-14*D,N-14*D,"r5h.posOpen",null],[N-5*D,N,"SvS|ph.prep",null],[DE-13*D,DE-8*D,"home.deTab|ph.join",null],[DE-7*D,DE-7*D,"home.deTab|ph.team",null],[DE-6*D,DE-5*D,"home.deTab|ph.sign",null],[DE-4*D,DE-3*D,"home.deTab|ph.dispatch",null],[N-8*D,N-8*D,"r5h.posDl",null],[N-7*D,N-6*D,"r5h.posRun",S.pos.run],[N-6*D,N-6*D,"r5h.schedPub",S.pos.pub]);
+    ev.push([P,P,"r5h.svs",null],[N,N,"r5h.svs",null],[DE,DE,"r5h.de",null],[DE-13*D,DE-8*D,"home.deTab|ph.join",null],[DE-7*D,DE-7*D,"home.deTab|ph.team",null],[DE-6*D,DE-5*D,"home.deTab|ph.sign",null],[DE-4*D,DE-3*D,"home.deTab|ph.dispatch",null]);
+    /* SvS 뒤 일(포상 · 요새): 지난 SvS(P)와 다음 SvS(N) 둘 다. 다음 회차 것은 아직 안 한 일 */
+    [[P,S.ps,S.fort],[N,null,null]].forEach(([X,ps,fo])=>{ if(!X) return; ps=ps||{}; fo=fo||{};
+      ev.push([X,X,"r5h.psOpen",null],[X+3*D,X+3*D,"r5h.psDl",null],[X+4*D,X+7*D,"r5h.rewRun",ps.rew||null],[X+7*D,X+7*D,"r5h.rewPub",ps.pub||null],
+        [X+D,X+3*D,"r5h.fortRun",fo.plan||null],[X+3*D,X+3*D,"r5h.fortPub",fo.pub||null]); });
+    /* 관직: 다음 SvS(N)와 그다음(N+28) */
+    [[N,S.pos],[N+28*D,null]].forEach(([X,po])=>{ po=po||{};
+      ev.push([X-14*D,X-14*D,"r5h.posOpen",null],[X-8*D,X-8*D,"r5h.posDl",null],[X-7*D,X-6*D,"r5h.posRun",po.run||null],[X-6*D,X-6*D,"r5h.schedPub",po.pub||null],[X-5*D,X,"SvS|ph.prep",null]); });
+    ev.push([N+28*D,N+28*D,"r5h.svs",null]);
     // 캐슬 전투(서버 안 선캐슬 쟁탈): 2026-12-19(토)부터 4주마다 토요일
     { const C0=Date.UTC(2026,11,19), CP=28*D, k=Math.floor((today-C0)/CP); for(let i=k-1;i<=k+2;i++){ const x=C0+i*CP; if(x>=C0) ev.push([x,x,"r5h.castle",null]); } }
     const TMx=talMatchMs(); if(TMx){ const dd=Math.floor(TMx/DAY_MS)*DAY_MS; ev.push([dd,dd,"tal.tlMatch",null]); }
@@ -10456,4 +10461,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612220122 -->
+<!-- build 202612220244 -->
