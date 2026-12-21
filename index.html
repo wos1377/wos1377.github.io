@@ -8838,7 +8838,7 @@ async function renderR5(){
       const ebox = document.getElementById("r5eBox");
       const tab = "Schedule " + (R5.me.svs||"");
       const step=(n,ic,tk,dk,extra="")=>`<div class="card stepcard"><div class="no">${n}</div><div><h3>${ic} ${esc(t(tk))}</h3><p>${esc(t(dk))}</p>${extra}</div></div>`;
-      if(!R5.me.stats || !ranAfter){   // 마감 전 실행은 실행으로 치지 않음
+      if(!R5.me.stats || !ran){   /* FDT 팀 수정하기처럼: 이번 회차에 실행했으면 마감 전이어도 보여 줌 (새 신청이 있으면 위에 다시 실행 안내) */
         ebox.innerHTML = `<div class="card bigstate"><div class="ic">🗓️</div><h2>${esc(t("r5.noSchedT").replace("{date}",svsMs?fd(svsMs,{month:"long",day:"numeric"}):""))}</h2>
           <p class="help" style="margin:0 0 16px">${esc(t("r5.noSchedD"))}</p><a class="btn primary" href="#r5sched">${esc(t("r5.toSched"))} ›</a></div>`;
         return;
@@ -10344,4 +10344,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612200310 -->
+<!-- build 202612212230 -->
