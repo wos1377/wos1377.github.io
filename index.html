@@ -1150,6 +1150,12 @@
   .edUnL{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;align-items:start}
   .dtP.edU{padding:8px 10px;align-items:center;touch-action:pan-y}
   .dtP.edU .apWho>b{display:flex;align-items:center;gap:6px;padding-inline-end:0}
+  .edNmW{display:flex;align-items:center;gap:4px}
+  .edNmW input{flex:1;min-width:0}
+  .dtCh.edCmW{margin:0;flex:none;display:flex;align-items:center}
+  .dtCh>span.edCmI{font-size:13px;padding:2px 7px;border-radius:7px;line-height:16px;display:inline-flex;align-items:center}
+  .dtCh.edUnCmW{margin-inline-start:auto}
+  .dtCh.edUnCmW+.edUnCp{margin-inline-start:6px}
   .edUnG{color:var(--muted);font-weight:800;margin-inline-end:2px;cursor:grab;touch-action:none;padding:2px 2px 2px 0}
   .dtP.edU .apWho b .edUnN{font-weight:800;color:var(--text);font-size:inherit}
   .dtP.edU .edUnCp{margin-inline-start:auto;padding:3px 8px;font-size:12px}
@@ -1164,9 +1170,9 @@
   .edGrid tr.gap td.time{cursor:default}
   .edGrid tr.dim td{opacity:.35}
   .edGrid tr.hit td{box-shadow:inset 0 0 0 9999px rgba(49,130,246,.08)}
-  @media (max-width:560px){ .edScr{overflow-x:auto;-webkit-overflow-scrolling:touch} .edGrid{table-layout:fixed;min-width:458px} .edGrid th.local,.edGrid td.local{display:none}
+  @media (max-width:560px){ .edScr{overflow-x:auto;-webkit-overflow-scrolling:touch} .edGrid{table-layout:fixed;min-width:468px} .edGrid th.local,.edGrid td.local{display:none}
     .edGrid th.time,.edGrid td.time{width:78px;position:sticky;left:0;z-index:1;background:var(--card);box-shadow:2px 0 0 var(--line)} .edGrid tr.gap td.time{background:var(--gap)}
-    .edGrid td:nth-child(3){width:150px} .edGrid td:nth-child(4){width:66px} .edGrid td:nth-child(5){width:104px} .edGrid td.edAct,.edGrid th.edAct{width:54px;text-align:left;padding:2px 0} .edGrid td.est,.edGrid th.est{width:6px;padding:0} }
+    .edGrid td:nth-child(3){width:160px} .edGrid td:nth-child(4){width:66px} .edGrid td:nth-child(5){width:104px} .edGrid td.edAct,.edGrid th.edAct{width:54px;text-align:left;padding:2px 0} .edGrid td.est,.edGrid th.est{width:6px;padding:0} }
   .edGrid tr.bad td{box-shadow:inset 0 0 0 9999px rgba(229,72,77,.08)}.edWarn{margin:0 0 10px;text-align:left}.edWarn div{font-weight:600;margin-top:2px}
   .edGhost{position:fixed;z-index:9999;pointer-events:none;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-weight:700;font-size:14px}
   .edGrid tr.saving td{opacity:.7}
@@ -7840,6 +7846,10 @@ function edRows(d){ return ED.data.days[d].map((r,i)=>ED.pend[d+"|"+i]?Object.as
 function edUnas(d){ const ap=(ED.data.apps&&ED.data.apps[d])||[], tx=v=>String(v||"").trim().toLowerCase(), ids={}, nms={};
   edRows(d).forEach(r=>{ const id=String(r.id||"").replace(/\D/g,""); if(id) ids[id]=1; if(tx(r.name)) nms[tx(r.name)]=1; });
   return ap.filter(a=>{ const id=String(a.id||"").replace(/\D/g,""); return id?!ids[id]:!nms[tx(a.name)]; }); }
+/* 이 사람 신청서 의견 (요일 상관없이 같은 사람) */
+function edCm(r){ const id=String(r.id||"").replace(/\D/g,""), nm=String(r.name||"").trim().toLowerCase(); if(!id&&!nm) return ""; let out="";
+  Object.values((ED.data&&ED.data.apps)||{}).some(L=>(L||[]).some(a=>{ const ai=String(a.id||"").replace(/\D/g,""); if((id&&ai?ai===id:String(a.name||"").trim().toLowerCase()===nm)&&a.cm){ out=a.cm; return true; } return false; })); return out; }
+function edCmChip(cm,nm){ return cm?`<span class="dtCh edCmW"><span class="dtCm edCmI" role="button" data-cm="${esc(cm)}" data-nm="${esc(nm||"")}" title="${esc(cm)}" aria-label="${esc(t("dt.cmT"))}">💬</span></span>`:""; }
 function edSpV(k,v){ v=Number(v)||0; return /^(con|res|tra|gen)$/.test(k)?t("r5.dN").replace("{n}",(v/1440).toFixed(1)):v.toLocaleString(LOC()); }
 function edTabsHtml(days){ const sv=schedule; schedule=ED.data;
   const h=`<div class="tabs" role="tablist" id="edTabs">${days.map(d=>{ const pen=Object.keys(ED.pend).some(k=>k.indexOf(d+"|")===0);
@@ -7848,7 +7858,7 @@ function edTabsHtml(days){ const sv=schedule; schedule=ED.data;
 function edUnHtml(){ const d=ED.day, L=edUnas(d), dn=t("day."+d);
   if(!L.length) return `<div class="card edUn"><b class="edUnOk">✅ ${esc(t("r5.unAllT").replace("{d}",dn))}</b></div>`;
   return `<div class="card edUn"><div class="edUnH">🙋 ${esc(t("r5.unDayT").replace("{d}",dn).replace("{n}",L.length))}</div><div class="edUnL">${L.map((a,i)=>{ const k=String(a.id||a.name), op=ED.open===d+"|"+k, sp=a.sp||[];
-    return `<div class="dtP edU${op?" open":""}" data-un="${i}"><div class="apWho"><b><span class="edUnG" aria-hidden="true">⠿</span><span class="edUnN">${esc(a.name||"-")}</span> <span class="dtAl">[${esc(a.alliance||"-")}]</span><button type="button" class="cpBtn edUnCp" data-uncp="${i}">${esc(t("dt.cp"))}</button><span class="edUnC">${op?"▴":"▾"}</span></b>${op&&sp.length?`<span class="edTr" style="grid-template-columns:repeat(${sp.length},minmax(0,1fr))">${sp.map(([k2,v])=>`<span><i><img src="${ED_IC[k2]||""}" alt="">${esc(edSpV(k2,v))}</i></span>`).join("")}</span>`:""}</div></div>`; }).join("")}</div></div>`; }
+    return `<div class="dtP edU${op?" open":""}" data-un="${i}"><div class="apWho"><b><span class="edUnG" aria-hidden="true">⠿</span><span class="edUnN">${esc(a.name||"-")}</span> <span class="dtAl">[${esc(a.alliance||"-")}]</span>${a.cm?`<span class="dtCh edCmW edUnCmW"><span class="dtCm" data-cm="${esc(a.cm)}" data-nm="${esc(a.name||"")}" title="${esc(a.cm)}">💬 ${esc(t("dt.cmT"))}</span></span>`:""}<button type="button" class="cpBtn edUnCp" data-uncp="${i}">${esc(t("dt.cp"))}</button><span class="edUnC">${op?"▴":"▾"}</span></b>${op&&sp.length?`<span class="edTr" style="grid-template-columns:repeat(${sp.length},minmax(0,1fr))">${sp.map(([k2,v])=>`<span><i><img src="${ED_IC[k2]||""}" alt="">${esc(edSpV(k2,v))}</i></span>`).join("")}</span>`:""}</div></div>`; }).join("")}</div></div>`; }
 function edFabHtml(){ const n=Object.keys(ED.pend).length; if(!n||ED.saving) return "";
   return `<div class="svFab" id="edFab"><span>✏️ ${esc(t("dt.svN").replace("{n}",n))}</span><button type="button" class="btn primary small" data-svnow>💾 ${esc(t("ck.save"))}</button></div>`; }
 function r5EdHtml(){
@@ -7864,7 +7874,7 @@ function r5EdHtml(){
     <div class="edScr"><table class="edGrid"><thead><tr><th class="time">${esc(t("res.time"))}</th><th class="local">${esc(t("res.local"))}</th><th>${esc(t("res.name"))}</th><th>${esc(t("res.alliance"))}</th><th>${esc(t("res.id"))}</th><th class="edAct"></th><th class="est"></th></tr></thead>
     <tbody>${rows.map((r,i)=>{ const [h,m]=String(r.time).split(":").map(Number); const gap=![r.name,r.alliance,r.id].some(x=>String(x||"").trim()), bad=ISS.rows[ED.day+"|"+i];
       return `<tr class="${gap?"gap":""}${ED.pend[ED.day+"|"+i]?" chg":""}${bad?" bad":""}" data-i="${i}"><td class="time"${gap?"":` title="${esc(t("dt.move"))}"`}>${esc(r.time)}${ED.pend[ED.day+"|"+i]?'<span class="edPen">✏️</span>':""}</td><td class="local">${esc(fmtLocal(h,m))}</td>
-        <td><input data-f="name" maxlength="40" autocomplete="off" value="${esc(r.name||"")}" aria-label="${esc(r.time)} ${esc(t("res.name"))}"></td>
+        <td>${(cm=>cm?`<div class="edNmW"><input data-f="name" maxlength="40" autocomplete="off" value="${esc(r.name||"")}" aria-label="${esc(r.time)} ${esc(t("res.name"))}">${edCmChip(cm,r.name)}</div>`:`<input data-f="name" maxlength="40" autocomplete="off" value="${esc(r.name||"")}" aria-label="${esc(r.time)} ${esc(t("res.name"))}">`)(gap?"":edCm(r))}</td>
         <td><input data-f="alliance" maxlength="40" autocomplete="off" value="${esc(r.alliance||"")}" aria-label="${esc(r.time)} ${esc(t("res.alliance"))}"></td>
         <td><input data-f="id" inputmode="numeric" maxlength="12" autocomplete="off" value="${esc(r.id||"")}" aria-label="${esc(r.time)} ${esc(t("res.id"))}"></td>
         <td class="edAct">${gap?"":`<button type="button" class="edGrip" data-edg="${i}" title="${esc(t("dt.move"))}" aria-label="${esc(t("dt.move"))}">⠿</button><button type="button" class="edX" data-edx="${i}" title="${esc(t("r5.edXbtn"))}" aria-label="${esc(t("r5.edXbtn"))}">✕</button>`}</td><td class="est"></td></tr>`; }).join("")}</tbody></table></div></div>
@@ -7884,7 +7894,7 @@ function edLogHtml(){
     else if(ty==="Clear"){ a=`${dn(r.day)} ${r.time}`; c=clean(r.before); }
     else { a=`${dn(r.day)} ${r.time}`; c=`${clean(r.before)||t("r5.lgEmpty")} → ${clean(r.after)||t("r5.lgEmpty")}`; }
     return `<div class="dtLgR${run?" run":""}"><div class="dtLgH"><span>${esc(at(r.at))}</span><span>${esc(r.who)}</span></div><div><b style="color:${C[ty]||"var(--accentText)"}">${esc(t(K[ty]||"r5.lgEdit"))}</b>${a?` · ${esc(a)}`:""}${c?` <span class="dtLgC">${esc(c)}</span>`:""}</div></div>`; };
-  return `<details class="dtLg" open><summary>${esc(t("dt.lgT"))} (${L.length})</summary>${L.length?`<div class="dtLgL">${L.map(row).join("")}</div>`:`<p style="margin:0;color:var(--muted);font-size:13.5px">${esc(t("dt.lgNone"))}</p>`}${ED.data.logUrl?`<div class="btnRow left" style="margin-top:10px"><a class="btn ghost small" href="${esc(ED.data.logUrl)}" target="_blank" rel="noopener">${esc(t("dt.lgSheet"))} ↗</a></div>`:""}</details>`;
+  return `<details class="dtLg" open><summary>${esc(t("dt.lgT"))} (${L.length})</summary>${L.length?`<div class="dtLgL">${L.map(row).join("")}</div>`:`<p style="margin:0;color:var(--muted);font-size:13.5px">${esc(t("dt.lgNone"))}</p>`}</details>`;
 }
 // 저장 전 확인: 같은 요일에 같은 연맹·닉네임이 두 칸 이상(고친 칸이 섞였을 때) · 고친 칸에 연맹/닉네임/ID 빠짐 → 저장 못 함
 function edIssues(){
@@ -8029,7 +8039,8 @@ function edUnMsg(a){ const DN={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"T
   const open=miss.map(d=>{ const g=edRows(d).filter(r=>![r.name,r.alliance,r.id].some(v=>String(v||"").trim())).map(r=>r.time); return "• "+DN[d]+": "+(g.length?g.join(", ")+" UTC":"no open slots left"); });
   const when=miss.length===applied.length&&applied.length>1?(applied.length===2?"on either day":"on any of those days"):"on "+ls(miss.map(d=>DN[d]));
   return "Hi "+a.name+"! 👋\nThanks for signing up for the SvS position on "+ls(applied.map(d=>DN[d]))+" 🙏\nUnfortunately you didn't get a slot "+when+". Players with more resources + speedups had priority for the same times 😢\n\nWould any of these open times work for you?\n"+open.join("\n")+"\n\nJust tell me which one and I'll put you in! 😊"; }
-function edUnBind(root){ const d=ED.day, L=edUnas(d);
+function edCmBind(root){ const bs=[...root.querySelectorAll(".dtCm")]; bs.forEach(b=>{ b.addEventListener("pointerdown",e=>e.stopPropagation()); b.onclick=e=>{ e.stopPropagation(); cmPop(b.dataset.nm,b.dataset.cm); }; }); if(bs.length) cmTrFetch(bs.map(b=>b.dataset.cm)); }
+function edUnBind(root){ const d=ED.day, L=edUnas(d); edCmBind(root.querySelector("#edUnBox")||root);
   root.querySelectorAll("[data-uncp]").forEach(b=>{ b.addEventListener("pointerdown",e=>e.stopPropagation()); b.onclick=e=>{ e.stopPropagation(); const a=L[Number(b.dataset.uncp)]; if(a) copyText(edUnMsg(a)); }; });
   root.querySelectorAll("[data-un]").forEach(c=>{ const a=L[Number(c.dataset.un)]; if(!a) return; const k=d+"|"+String(a.id||a.name);
     c.addEventListener("pointerdown",e=>{ if(e.button>0) return; e.preventDefault(); const g=!!e.target.closest(".edUnG");
@@ -8039,7 +8050,7 @@ function edUnBind(root){ const d=ED.day, L=edUnas(d);
 function r5EdBind(root){
   const rb=root.querySelector("#edRetry"); if(rb) rb.onclick=()=>{ ED.err=""; r5EdLoad(); renderR5(); };
   const eb=root.querySelector(".edSaveBar"); if(eb) edBarBind(eb);
-  edTabBind(root); edUnBind(root); edFabBind(root);
+  edTabBind(root); edUnBind(root); edFabBind(root); edCmBind(root.querySelector(".edGrid")||root);
   const q=root.querySelector("#edQ"); if(q){ q.addEventListener("input",()=>{ ED.q=q.value; edSearch(root); }); edSearch(root); }
   root.querySelectorAll(".edGrid tbody tr").forEach(tr=>{
     const ins=[...tr.querySelectorAll("input")];
@@ -10445,4 +10456,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612220028 -->
+<!-- build 202612220122 -->
