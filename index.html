@@ -9331,9 +9331,10 @@ function celHtml(){ if(Date.now()>=CEL.until) return ""; const n=CEL.tt.length;
   if(CEL_I==null){ try{ const v=localStorage.getItem("celI"); CEL_I=v==null||isNaN(+v)?Math.floor(Math.random()*n):(+v+1)%n; localStorage.setItem("celI",String(CEL_I)); }catch(e){ CEL_I=Math.floor(Math.random()*n); } }
   const x=CEL.tx[lang]||CEL.tx.en;
   return `<div class="celC"><div class="celHero"><i class="cf a">🎊</i><i class="cf b">✨</i><i class="cf c">❄️</i><i class="cf d">🎉</i><div class="celDr">🐉</div><div class="celT" dir="auto">${esc(CEL.tt[CEL_I])}</div><div class="celS">${esc(x[0])}</div><div class="celPills"><span>⏱️ ${esc(x[1])}</span><span>🛡️ ${esc(x[2])}</span></div></div><div class="celSw">${CEL.img.map((u,i)=>`<div class="celI"><img src="${u}" alt="${esc(x[i+1])}" loading="lazy"></div>`).join("")}</div></div>`; }
-/* 일반 홈에 들어올 때마다 FDT 칸을 한 번 흔듦 (자축 배너가 있는 동안만) */
+/* 일반 홈에 들어올 때마다 FDT 칸을 한 번 흔듦: FDT(12/20) 끝나고 1주(12/27 한국 시간 자정)까지만 */
+const CEL_SHK_UNTIL=Date.UTC(2026,11,27,15);
 let CEL_SHK=0; window.addEventListener("hashchange",()=>{ try{ if(currentPage()!=="home") CEL_SHK=0; }catch(e){} });
-function celShakeHome(){ if(CEL_SHK||Date.now()>=CEL.until) return; CEL_SHK=1;
+function celShakeHome(){ if(CEL_SHK||Date.now()>=CEL_SHK_UNTIL) return; CEL_SHK=1;
   setTimeout(()=>{ const a=document.querySelector('#homeBox .hEvs a[href="#deapply"]'); if(!a) return; a.classList.remove("celShk"); void a.offsetWidth; a.classList.add("celShk"); setTimeout(()=>a.classList.remove("celShk"),1200); },700); }
 /* 자축 칸 등장: 배너가 톡 튀어나오고 색종이가 한 번 터짐 (FDT 신청 페이지에 들어올 때마다, 동작 줄이기면 안 함) */
 function celPlay(n){ n=n||0; const e=document.querySelector("#p-deapply .celC"); if(!e) return; try{ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; }catch(x){}
@@ -10557,4 +10558,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612241200 -->
+<!-- build 202612241210 -->
