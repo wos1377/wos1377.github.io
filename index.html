@@ -7058,19 +7058,22 @@ async function r5Call(payload){
 /* 내가 누른 스케줄 만들기가 서버에서 아직 도는 중이면 (다른 앱에 다녀와 화면이 새로 열렸을 때 등) 끝날 때까지 기다렸다가 결과를 보여줌 */
 async function schedWatch(since){
   if(R5.watching) return; R5.watching=true; R5.running=true; R5.msg=""; R5.msgCls=""; if(currentPage()==="r5sched") renderR5();
-  const t0=Date.now();
+  const t0=Date.now(), fresh=v=>!!(v&&v.at>=since-60000);
+  /* 기다리다가 화면으로 돌아오면 바로 다시 확인 */
+  const nap=ms=>new Promise(res=>{ let tm=0; const f=()=>{ if(document.visibilityState==="visible") done(); }, done=()=>{ clearTimeout(tm); document.removeEventListener("visibilitychange",f); res(); }; tm=setTimeout(done,ms); document.addEventListener("visibilitychange",f); });
+  let lr=null;
   for(let first=true;;first=false){
-    if(!first) await new Promise(r=>setTimeout(r,4000));
+    if(!first) await nap(4000);
     if(!R5.token) break;
-    let j=null; try{ j=await r5Call({type:"r5_busy_now",token:R5.token}); }catch(e){}
+    let j=null; try{ j=await r5Call({type:"r5_busy_now",token:R5.token,lr:1}); }catch(e){}
     const x=j&&j.ok&&j.busy?j.busy.pos:null;
-    if(j&&j.ok&&!(x&&x.t==="r5_run")) break;
+    if(j&&j.ok&&!(x&&x.t==="r5_run")){ lr=j.lastRun||null; break; }
     if(Date.now()-t0>420000) break;
   }
-  let lr=null;
-  for(let k=0;k<3;k++){ await new Promise(r=>setTimeout(r,2500)); R5.si=false; await siLoad(); lr=R5.me&&R5.me.lastRun; if(lr&&lr.at>=since-60000) break; } /* 끝난 직후엔 캐시가 아직 옛것일 수 있어 몇 번 더 확인 */
+  if(fresh(lr)){ R5.si=false; siLoad(); } /* 결과는 바로 보여주고 배정 현황 등은 뒤에서 새로 받음 */
+  else for(let k=0;k<3;k++){ if(k) await nap(2500); R5.si=false; await siLoad(); lr=R5.me&&R5.me.lastRun; if(fresh(lr)) break; }
   R5.watching=false; R5.running=false;
-  if(lr&&lr.at>=since-60000){ R5.msg=t("r5.doneD").replace("{sheet}","Schedule "+(R5.me.svs||"")).replace("{sec}",Math.round((lr.ms||0)/1000)); R5.msgCls="ok"; ED.data=null; ED.err=""; ED.pend={}; }
+  if(fresh(lr)){ R5.msg=t("r5.doneD").replace("{sheet}","Schedule "+(R5.me&&R5.me.svs||"")).replace("{sec}",Math.round((lr.ms||0)/1000)); R5.msgCls="ok"; ED.data=null; ED.err=""; ED.pend={}; }
   else { R5.msg=t("r5.fail"); R5.msgCls="err"; }
   if(currentPage()==="r5sched"){ renderR5(); window.scrollTo(0,0); }
 }
@@ -10558,4 +10561,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612241210 -->
+<!-- build 202612241435 -->
