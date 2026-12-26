@@ -819,7 +819,7 @@ html[data-theme=dark] .apGrace{background:#3a2a12;border-color:#7a5a20;color:#ff
   .ntPop{max-width:720px;width:calc(100% - 24px);max-height:calc(100vh - 40px);overflow:auto;align-self:center}.ntPop.big{max-width:1200px;padding:12px}
   .ntPopH{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ntPopH h2{margin:0;font-size:18px}.ntPopH .btn{margin-inline-start:auto}
   .resQ{display:flex;gap:8px;margin:12px 0 10px}.resQ .ntAlSel{flex:0 0 auto;width:auto;max-width:45%;margin:0}.resQ .apQ{flex:1;min-width:0;max-width:none;margin:0}.rqN{color:var(--accentText)}.rqHits{width:100%;border-collapse:collapse}.rqP{padding:12px 14px}.rqPH{font-weight:800;font-size:14px;margin:0 0 2px}.rqPI{padding:10px 0;border-top:1px solid var(--line)}.rqPI:first-of-type{border-top:0}.rqPN{margin:0 0 8px;font-size:15px}.rqPN .cpCell{font-weight:800}.rqPN .help{font-size:13px}.rqPS{display:flex;gap:6px;flex-wrap:wrap}.rqPS>span{display:inline-flex;align-items:baseline;gap:6px;padding:6px 10px;border-radius:10px;background:var(--surface);font-size:13px}.rqPS small{color:var(--muted);font-size:11.5px}.rqHits td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}.rqHits td:first-child{width:46%}
-  .gpBar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px 8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:46px;box-sizing:border-box}.gpBar>span{flex:1;min-width:0;font-size:13px;color:var(--muted)}.gpBar .legend{margin:0 4px 0 0}.gpBar .btn{flex:none;white-space:nowrap}
+  .gpBar{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 8px 7px 12px;border-radius:12px;background:#fff8e6;color:#8a5a00;min-height:46px;box-sizing:border-box}.gpBar>span{flex:1;min-width:0;font-size:14px;line-height:1.5}.gpBar .btn{flex:none;white-space:nowrap}html[data-theme=dark] .gpBar{background:#3a2e12;color:#f3c66b}
   .help.tipL{margin:0 0 10px;color:var(--text2)}
   .edUnGap{font-weight:600;font-size:13px;color:var(--muted);margin-inline-start:6px}
   .pbSt{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface)}.pbSt.on{background:#eaf3ff}html[data-theme=dark] .pbSt.on{background:#14284a}.pbSt>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pbSt small{color:var(--muted);font-size:13px}.pbSt .btn{flex:none;white-space:nowrap}
@@ -6469,9 +6469,10 @@ function resBody(box,o){
   const tabs = `<div class="tabs" role="tablist">${days.map(d=>`<button role="tab" data-day="${d}" class="${d===activeDay&&!q?"on":""}">${esc(t("day."+d))}${dayDateText(d)?` <small>${esc(dayDateText(d))}</small>`:""}</button>`).join("")}</div>`;
   const bar=`<div class="resQ"><select id="rqAl" class="ntAlSel" aria-label="${esc(t("mp.alAll"))}"><option value="">${esc(t("mp.alAll"))}</option>${als.map(a=>`<option value="${esc(a)}"${S.al===a?" selected":""}>${esc(a)}</option>`).join("")}</select><input type="search" id="rqQ" class="apQ" placeholder="${esc(t(o.noId?"res.qN":"res.q"))}" value="${esc(S.q)}"></div>`;
   const svsTxt = dayDateText("sat");
+  const hasGap=!!q||(schedule.days[activeDay]||[]).some(r=>![r.name,r.alliance,r.id].some(x=>tx(x))); /* 빈 슬롯 없는 요일은 범례도 숨김 */
   const meta = o.meta?`<div class="meta"><span>${esc(t("res.sheet"))}: <b>${esc(schedule.sheet)}</b></span>${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}
     <span>${esc(t("res.updated"))}: ${esc(schedule.loadedAt.toLocaleString(LOC(),{dateStyle:"short",timeStyle:"short"}))}</span>
-    <span class="legend"><i></i>${esc(t("res.gapShort"))}</span><span>🌐 ${esc(tzName())}</span></div>`:`<p class="help" style="margin:0 0 10px">🌐 ${esc(tzName())} · <span class="legend"><i></i>${esc(t("res.gapShort"))}</span></p>`;
+    ${hasGap?`<span class="legend"><i></i>${esc(t("res.gapShort"))}</span>`:""}<span>🌐 ${esc(tzName())}</span></div>`:`<p class="help" style="margin:0 0 10px">🌐 ${esc(tzName())}${hasGap?` · <span class="legend"><i></i>${esc(t("res.gapShort"))}</span>`:""}</p>`;
   const cell=v=>!v?"":o.link?`<button type="button" class="cpCell" data-cp="${esc(v)}">${esc(v)}</button>`:esc(v); /* 공유 링크는 눌러 복사 없음 */
   let body="";
   if(q){ const hits=[]; days.forEach(d=>(schedule.days[d]||[]).forEach(r=>{ if(tx(r.name)&&okAl(r)&&(tx(r.name).toLowerCase().includes(q)||(!o.noId&&String(r.id||"").includes(q)))) hits.push([d,r]); }));
@@ -6490,8 +6491,8 @@ function resBody(box,o){
     S._bl=bl; }
   const prevBar = !o.noId&&schedule.prev ? `<div class="banner prevBar"><span>📂 ${esc(dayDateText("sat") ? t("res.prevBanner").replace("{date}",dayDateText("sat")) : t("res.prevBanner0"))}</span><button class="btn ghost small" id="curBtn">${esc(t("res.backCur"))}</button></div>` : "";
   const gapN=o.link&&!q?(schedule.days[activeDay]||[]).filter(r=>![r.name,r.alliance,r.id].some(x=>tx(x))).length:-1; /* R5 공지: 지금 요일 빈 슬롯만 복사 */
-  const gapBar=gapN<0?"":`<div class="gpBar"><span><span class="legend"><i></i></span>${esc(t(gapN?"res.gpCnt":"res.gpNone").replace("{d}",t("day."+activeDay)).replace("{n}",gapN))}</span>${gapN?`<button type="button" class="btn ghost small" id="gpCopy">📋 ${esc(t("res.gpCp"))}</button>`:""}</div>`;
-  box.innerHTML = prevBar + (o.link&&!schedule.prev?`<div class="card" id="plCard" style="margin-bottom:14px">${pslHtml()}</div>`:"") + tabs + bar + gapBar + (o.link?"":`<div class="pvGap">🟨 ${esc(t("res.pvGap"))}</div>`) + (o.link?`<p class="help" style="margin:0 0 10px">👆 ${esc(t(o.noId?"res.tapN":"home.rpTap"))}</p>`:"") + meta + body;
+  const gapBar=gapN<=0?"":`<div class="gpBar"><span>🟨 ${esc(t("res.gpCnt").replace("{d}",t("day."+activeDay)).replace("{n}",gapN))}</span><button type="button" class="btn ghost small" id="gpCopy">📋 ${esc(t("res.gpCp"))}</button></div>`;
+  box.innerHTML = prevBar + (o.link&&!schedule.prev?`<div class="card" id="plCard" style="margin-bottom:14px">${pslHtml()}</div>`:"") + tabs + bar + gapBar + (!o.link&&!q&&(schedule.days[activeDay]||[]).some(r=>![r.name,r.alliance,r.id].some(x=>tx(x)))?`<div class="pvGap">🟨 ${esc(t("res.pvGap"))}</div>`:"") + (o.link?`<p class="help" style="margin:0 0 10px">👆 ${esc(t(o.noId?"res.tapN":"home.rpTap"))}</p>`:"") + meta + body;
   box.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>copyText(b.dataset.cp));
   const cb=box.querySelector("#curBtn"); if(cb) cb.onclick=()=>loadSchedule("current");
   box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ activeDay=b.dataset.day; S.q=""; o.re(); });
@@ -10608,4 +10609,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612270550 -->
+<!-- build 202612270600 -->
