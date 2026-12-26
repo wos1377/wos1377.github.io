@@ -4963,7 +4963,7 @@ function dayTitleEn(k){
 function schedDays(){ return DAY_ORDER.filter(k=>schedule && schedule.days && schedule.days[k] && schedule.days[k].length); }
 function blocksFor(day){ const rows=(schedule.days[day]||[]); const out=[]; for(let i=0;i<rows.length;i+=8) out.push(rows.slice(i,i+8)); return out; }
 /* 빈 슬롯만 한 줄로 (복사는 영어) */
-function gapText(day){ const g=(schedule.days[day]||[]).filter(r=>![r.name,r.alliance,r.id].some(x=>String(x||"").trim())).map(r=>r.time); return `${dayTitleEn(day)} Open Slots (UTC): ${g.length?g.join(", "):"None"}`; }
+function gapText(day){ const g=(schedule.days[day]||[]).filter(r=>![r.name,r.alliance,r.id].some(x=>String(x||"").trim())).map(r=>r.time); return `📢 Open slots: feel free to apply in-game!\n\n${dayTitleEn(day)} · UTC: ${g.length?g.join(", "):"None"}`; }
 function blockText(day,rows){
   const head = `[${dayTitleEn(day)}]`;
   const lines = rows.map(r=> r.name ? `${r.time} ${r.alliance?`[${r.alliance}] `:""}${r.name}` : `${r.time} — Open slot`);
@@ -6463,7 +6463,7 @@ function resBody(box,o){
   const meta = o.meta?`<div class="meta"><span>${esc(t("res.sheet"))}: <b>${esc(schedule.sheet)}</b></span>${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}
     <span>${esc(t("res.updated"))}: ${esc(schedule.loadedAt.toLocaleString(LOC(),{dateStyle:"short",timeStyle:"short"}))}</span>
     <span class="legend"><i></i>${esc(t("res.gapShort"))}</span><span>🌐 ${esc(tzName())}</span></div>`:`<p class="help" style="margin:0 0 10px">🌐 ${esc(tzName())} · <span class="legend"><i></i>${esc(t("res.gapShort"))}</span></p>`;
-  const cell=v=>v?`<button type="button" class="cpCell" data-cp="${esc(v)}">${esc(v)}</button>`:"";
+  const cell=v=>!v?"":o.link?`<button type="button" class="cpCell" data-cp="${esc(v)}">${esc(v)}</button>`:esc(v); /* 공유 링크는 눌러 복사 없음 */
   let body="";
   if(q){ const hits=[]; days.forEach(d=>(schedule.days[d]||[]).forEach(r=>{ if(tx(r.name)&&okAl(r)&&(tx(r.name).toLowerCase().includes(q)||(!o.noId&&String(r.id||"").includes(q)))) hits.push([d,r]); }));
     const P={}, PO=[]; hits.forEach(([d,r])=>{ const k=String(r.id||"").replace(/\D/g,"")||(tx(r.alliance)+"|"+tx(r.name)).toLowerCase(); if(!P[k]){ P[k]={r,s:[]}; PO.push(k); } P[k].s.push([d,r]); }); /* 한 사람 = 한 묶음 (요일마다 한 칸) */
@@ -6480,9 +6480,9 @@ function resBody(box,o){
     </div>`; }).join("")||`<div class="card state">-</div>`;
     S._bl=bl; }
   const prevBar = !o.noId&&schedule.prev ? `<div class="banner prevBar"><span>📂 ${esc(dayDateText("sat") ? t("res.prevBanner").replace("{date}",dayDateText("sat")) : t("res.prevBanner0"))}</span><button class="btn ghost small" id="curBtn">${esc(t("res.backCur"))}</button></div>` : "";
-  const gapN=o.link&&!q?(schedule.days[activeDay]||[]).filter(r=>![r.name,r.alliance,r.id].some(x=>tx(x))).length:-1; /* R5 공지: 지금 요일 빈 슬롯만 복사 */
+  const gapN=!q?(schedule.days[activeDay]||[]).filter(r=>![r.name,r.alliance,r.id].some(x=>tx(x))).length:-1; /* R5 공지: 지금 요일 빈 슬롯만 복사 */
   const gapBar=gapN<0?"":`<div class="gpBar"><span><span class="legend"><i></i></span>${esc(t(gapN?"res.gpCnt":"res.gpNone").replace("{d}",t("day."+activeDay)).replace("{n}",gapN))}</span>${gapN?`<button type="button" class="btn ghost small" id="gpCopy">📋 ${esc(t("res.gpCp"))}</button>`:""}</div>`;
-  box.innerHTML = prevBar + (o.link&&!schedule.prev?`<div class="card" id="plCard" style="margin-bottom:14px">${pslHtml()}</div>`:"") + tabs + bar + gapBar + `<p class="help" style="margin:0 0 10px">👆 ${esc(t(o.noId?"res.tapN":"home.rpTap"))}</p>` + meta + body;
+  box.innerHTML = prevBar + (o.link&&!schedule.prev?`<div class="card" id="plCard" style="margin-bottom:14px">${pslHtml()}</div>`:"") + tabs + bar + gapBar + (o.link?`<p class="help" style="margin:0 0 10px">👆 ${esc(t(o.noId?"res.tapN":"home.rpTap"))}</p>`:"") + meta + body;
   box.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>copyText(b.dataset.cp));
   const cb=box.querySelector("#curBtn"); if(cb) cb.onclick=()=>loadSchedule("current");
   box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ activeDay=b.dataset.day; S.q=""; o.re(); });
@@ -6539,6 +6539,7 @@ function pvRender(){
   box.innerHTML=head; box.appendChild(inner);
   // 복사 · 탭은 이 화면의 스케줄로
   const bl=RQ.pv._bl, dd=activeDay; inner.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{ const s0=schedule; schedule=d.sched; copyText(blockText(dd,bl[Number(b.dataset.copy)])); schedule=s0; });
+  const gc=inner.querySelector("#gpCopy"); if(gc) gc.onclick=()=>{ const s0=schedule; schedule=d.sched; copyText(gapText(dd)); schedule=s0; }; /* 공유 링크도 빈 슬롯 복사 */
   schedule=sv;
 }
 
@@ -10588,4 +10589,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612270450 -->
+<!-- build 202612270456 -->
