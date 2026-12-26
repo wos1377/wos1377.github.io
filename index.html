@@ -6480,7 +6480,7 @@ function resBody(box,o){
   const prevBar = !o.noId&&schedule.prev ? `<div class="banner prevBar"><span>📂 ${esc(dayDateText("sat") ? t("res.prevBanner").replace("{date}",dayDateText("sat")) : t("res.prevBanner0"))}</span><button class="btn ghost small" id="curBtn">${esc(t("res.backCur"))}</button></div>` : "";
   const gapN=o.link&&!q?(schedule.days[activeDay]||[]).filter(r=>![r.name,r.alliance,r.id].some(x=>tx(x))).length:-1; /* R5 공지: 지금 요일 빈 슬롯만 복사 */
   const gapBar=gapN<0?"":`<div class="gpBar"><span><span class="legend"><i></i></span>${esc(t(gapN?"res.gpCnt":"res.gpNone").replace("{d}",t("day."+activeDay)).replace("{n}",gapN))}</span>${gapN?`<button type="button" class="btn ghost small" id="gpCopy">📋 ${esc(t("res.gpCp"))}</button>`:""}</div>`;
-  box.innerHTML = prevBar + (o.link&&!schedule.prev?`<div class="card" id="plCard" style="margin-bottom:14px">${pslHtml()}</div>`:"") + tabs + bar + `<p class="help" style="margin:0 0 10px">👆 ${esc(t(o.noId?"res.tapN":"home.rpTap"))}</p>` + meta + body;
+  box.innerHTML = prevBar + (o.link&&!schedule.prev?`<div class="card" id="plCard" style="margin-bottom:14px">${pslHtml()}</div>`:"") + tabs + bar + gapBar + `<p class="help" style="margin:0 0 10px">👆 ${esc(t(o.noId?"res.tapN":"home.rpTap"))}</p>` + meta + body;
   box.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>copyText(b.dataset.cp));
   const cb=box.querySelector("#curBtn"); if(cb) cb.onclick=()=>loadSchedule("current");
   box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ activeDay=b.dataset.day; S.q=""; o.re(); });
@@ -10582,4 +10582,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612261310 -->
+<!-- build 202612261450 -->
