@@ -820,7 +820,7 @@ html[data-theme=dark] .apGrace{background:#3a2a12;border-color:#7a5a20;color:#ff
   .ntPopH{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ntPopH h2{margin:0;font-size:18px}.ntPopH .btn{margin-inline-start:auto}
   .resQ{display:flex;gap:8px;margin:12px 0 10px}.resQ .ntAlSel{flex:0 0 auto;width:auto;max-width:45%;margin:0}.resQ .apQ{flex:1;min-width:0;max-width:none;margin:0}.rqN{color:var(--accentText)}.rqHits{width:100%;border-collapse:collapse}.rqP{padding:12px 14px}.rqPH{font-weight:800;font-size:14px;margin:0 0 2px}.rqPI{padding:10px 0;border-top:1px solid var(--line)}.rqPI:first-of-type{border-top:0}.rqPN{margin:0 0 8px;font-size:15px}.rqPN .cpCell{font-weight:800}.rqPN .help{font-size:13px}.rqPS{display:flex;gap:6px;flex-wrap:wrap}.rqPS>span{display:inline-flex;align-items:baseline;gap:6px;padding:6px 10px;border-radius:10px;background:var(--surface);font-size:13px}.rqPS small{color:var(--muted);font-size:11.5px}.rqHits td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}.rqHits td:first-child{width:46%}
   .gpBar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px 8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:46px;box-sizing:border-box}.gpBar>span{flex:1;min-width:0;font-size:13px;color:var(--muted)}.gpBar .legend{margin:0 4px 0 0}.gpBar .btn{flex:none;white-space:nowrap}
-  .help.tipL{margin:-4px 0 10px;color:var(--text2)}
+  .help.tipL{margin:0 0 10px;color:var(--text2)}
   .ntTop{display:flex;gap:8px;align-items:stretch;margin:0 0 10px}.ntTop .ntAlSel{flex:1;min-width:0;margin:0}.ntCp{flex:0 0 auto;white-space:nowrap}.ntAlSum{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin:0 0 6px}.ntAlSum i{font-style:normal;font-weight:800}.ntAlSum b{color:var(--text)}.ntAlSel{width:100%;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:15px;font-weight:600}.ntTabs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
   .ntTabs button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--text)}.ntTabs button b{color:var(--tc)}.ntTabs button small{color:var(--muted);font-size:12px}
   .ntTabs button.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 10%,var(--card))}
@@ -3814,8 +3814,8 @@ const positionsField = () => field.check("positions", t("svs.positions"),
   posInDayOrder().map(p=>({v:p.pos, l:t(p.pkey), s:dayLabel(POSDAY[p.pos])})), {help:t("svs.positionsHelp"), cls:"pos"});
 const timesField = () => field.check("times", t("svs.times"),
   Array.from({length:24},(_,h)=>({v:String(h), l:`${h}–${h+1} UTC`, s:`${fmtLocal(h)} – ${fmtLocal((h+1)%24)}`})),
-  {help:t("svs.timesHelp"), cls:"wide",
-   extra:`<p class="help tipL">💡 ${esc(t("svs.timesTip"))}</p><div class="tz">🌐 ${esc(t("svs.yourTz"))}: ${esc(tzName())}</div><div class="quick"><button type="button" data-all="times">${esc(t("svs.all"))}</button><button type="button" data-none="times">${esc(t("svs.none"))}</button></div>`});
+  {cls:"wide",
+   extra:`<p class="help tipL">${esc(t("svs.timesTip"))}</p><div class="tz">🌐 ${esc(t("svs.yourTz"))}: ${esc(tzName())}</div><div class="quick"><button type="button" data-all="times">${esc(t("svs.all"))}</button><button type="button" data-none="times">${esc(t("svs.none"))}</button></div>`});
 function wireQuick(f){
   f.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{f.querySelectorAll(`input[name="${b.dataset.all}"]`).forEach(i=>i.checked=true);});
   f.querySelectorAll("[data-none]").forEach(b=>b.onclick=()=>{f.querySelectorAll(`input[name="${b.dataset.none}"]`).forEach(i=>i.checked=false);});
@@ -10583,4 +10583,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612261610 -->
+<!-- build 202612261740 -->
