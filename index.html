@@ -7925,8 +7925,8 @@ function edRows(d){ return ED.data.days[d].map((r,i)=>ED.pend[d+"|"+i]?Object.as
 /* 이 요일에 신청했는데 지금 표에 없는 사람 (ID 우선, 없으면 연맹+닉네임) */
 function edUnas(d){ const ap=(ED.data.apps&&ED.data.apps[d])||[], tx=v=>String(v||"").trim().toLowerCase(), ids={}, nms={};
   edRows(d).forEach(r=>{ const id=String(r.id||"").replace(/\D/g,""); if(id) ids[id]=1; if(tx(r.name)) nms[tx(r.name)]=1; });
-  const sc=a=>a.sc!=null?Number(a.sc)||0:(a.sp||[]).reduce((n,x)=>n+(Number(x[1])||0),0); /* 자동 스케줄과 같은 점수 (자원 + 가속 분) 큰 순서 */
-  return ap.filter(a=>{ const id=String(a.id||"").replace(/\D/g,""); return id?!ids[id]:!nms[tx(a.name)]; }).sort((a,b)=>sc(b)-sc(a)); }
+  const sc=a=>Array.isArray(a.sc)?a.sc.map(Number):[(a.sp||[]).reduce((n,x)=>n+(Number(x[1])||0),0),0]; /* 최종 스케줄과 같은 순서: 건설·연구 자원 → 가속, 훈련 가속 */
+  return ap.filter(a=>{ const id=String(a.id||"").replace(/\D/g,""); return id?!ids[id]:!nms[tx(a.name)]; }).sort((a,b)=>{ const x=sc(a), y=sc(b); return (y[0]-x[0])||(y[1]-x[1]); }); }
 /* 이 사람 신청서 의견 (요일 상관없이 같은 사람) */
 function edCm(r){ const id=String(r.id||"").replace(/\D/g,""), nm=String(r.name||"").trim().toLowerCase(); if(!id&&!nm) return ""; let out="";
   Object.values((ED.data&&ED.data.apps)||{}).some(L=>(L||[]).some(a=>{ const ai=String(a.id||"").replace(/\D/g,""); if((id&&ai?ai===id:String(a.name||"").trim().toLowerCase()===nm)&&a.cm){ out=a.cm; return true; } return false; })); return out; }
@@ -10582,4 +10582,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612261450 -->
+<!-- build 202612261520 -->
