@@ -8122,7 +8122,7 @@ function edUnMsg(a){ const DN={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"T
   let n=0; const lines=miss.map(d=>{ const g=edRows(d).filter(r=>![r.name,r.alliance,r.id].some(v=>String(v||"").trim())).map(r=>r.time); n+=g.length; const p=PS(d); return (IC[p]||"•")+" "+DN[d]+(p?" ("+p+")":"")+": "+(g.length?g.join(", ")+" UTC":"no open slots left"); });
   const ps=miss.map(PS), rs=[...new Set(ps.filter(p=>p&&p!=="Training"))].map(p=>p.toLowerCase()), tr=ps.includes("Training");
   const why=rs.length&&tr?"Sorry, players with more resources and more speedups had priority for your requested times.":tr?"Sorry, players with more speedups had priority for your requested training times.":"Sorry, players with more resources had priority for your requested "+(rs.length?ls(rs)+" ":"")+"times.";
-  const ask=!n?"Sorry there are no open times left this round 🙏":n===1?"Would this time work for you? 😊":n===2?"Would either of these times work for you? 😊":"Would any of these times work for you? 😊";
+  const ask=!n?"Sorry there are no open times left this round 🙏":n===1?"No pressure, but if this works, I can put you in! 😊":"No pressure, but if any of these work, I can put you in! 😊";
   return "Hi "+a.name+"! 👋 Thanks for signing up!\n\n"+why+"\n\n"+lines.join("\n")+"\n\n"+ask; }
 function edCmBind(root){ const bs=[...root.querySelectorAll(".dtCm")]; bs.forEach(b=>{ b.addEventListener("pointerdown",e=>e.stopPropagation()); b.onclick=e=>{ e.stopPropagation(); cmPop(b.dataset.nm,b.dataset.cm); }; }); if(bs.length) cmTrFetch(bs.map(b=>b.dataset.cm)); }
 function edUnBind(root){ const d=ED.day, L=edUnas(d); edCmBind(root.querySelector("#edUnBox")||root);
@@ -10586,4 +10586,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612270425 -->
+<!-- build 202612270431 -->
