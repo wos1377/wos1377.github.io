@@ -902,7 +902,7 @@ html[data-theme=dark] .apGrace{background:#3a2a12;border-color:#7a5a20;color:#ff
   .dtBoxS{display:block;font-size:12.5px;color:var(--muted);line-height:1.6}.dtBoxS b{color:var(--text)}
   .dtCols{display:grid;gap:10px;align-items:stretch;margin-bottom:12px}.dtCol{border-radius:16px;padding:0;border:2px solid transparent;display:flex;flex-direction:column}.dtCol>.dtLC{flex:1}.dtCol .dtBox{margin-bottom:8px}
   .svHint{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--warnSoft);border:1.5px solid var(--warnLine);border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:14.5px;color:var(--text)}.svHint .btn{margin-inline-start:auto}
-  .svFab{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--accentLine);box-shadow:0 8px 24px rgba(0,0,0,.18);border-radius:999px;padding:7px 7px 7px 18px;font-size:14.5px;font-weight:700;white-space:nowrap;transition:opacity .2s,transform .2s}.svFab .btn.ghost{margin-inline-end:-6px}.svFab.hide{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
+  .svFab{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--accentLine);box-shadow:0 8px 24px rgba(0,0,0,.18);border-radius:999px;padding:7px 7px 7px 18px;font-size:14.5px;font-weight:700;white-space:nowrap;transition:opacity .2s,transform .2s}.svFab .btn.ghost{margin-inline-end:-6px}.svFab.err{border-color:var(--err)}.svFab.err>span{color:var(--err)}.edGrid input.need{outline:1.5px dashed var(--muted);outline-offset:-1.5px}.edGrid tr.bad input.need{outline:1.5px solid var(--err)}.svFab.hide{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
   /* PC: 아래로 내려도 팀 박스(이름·인원·통계)가 위에 붙어 있게 */
   @media (min-width:820px){ .dtCol .dtBox{position:sticky;top:68px;z-index:4;box-shadow:0 -10px 0 var(--bg),0 8px 14px -8px rgba(0,0,0,.22)} }
   .dtCol.drop .dtLC{outline:2px dashed var(--tc,var(--accent));outline-offset:2px}
@@ -8222,8 +8222,8 @@ function edUnHtml(){ const d=ED.day, L=edUnas(d), dn=t("day."+d); const gN=edRow
   if(!L.length) return `<div class="card edUn"><b class="edUnOk">✅ ${esc(t("r5.unAllT").replace("{d}",dn))}</b></div>`;
   return `<div class="card edUn"><div class="edUnH">🙋 ${esc(t("r5.unDayT").replace("{d}",dn).replace("{n}",L.length))}<span class="edUnGap">· ${esc(gN?t("r5.unGapN").replace("{n}",gN):t("r5.unGap0"))}</span></div><div class="edUnL">${L.map((a,i)=>{ const k=String(a.id||a.name), op=ED.open===d+"|"+k, sp=a.sp||[];
     return `<div class="dtP edU${op?" open":""}" data-un="${i}"><div class="apWho"><b><span class="edUnG" aria-hidden="true">⠿</span><span class="edUnN">${esc(a.name||"-")}</span> <span class="dtAl">[${esc(a.alliance||"-")}]</span>${a.cm?`<span class="dtCh edCmW edUnCmW"><span class="dtCm" data-cm="${esc(a.cm)}" data-nm="${esc(a.name||"")}" title="${esc(a.cm)}">💬 ${esc(t("dt.cmT"))}</span></span>`:""}<button type="button" class="cpBtn edUnCp" data-uncp="${i}">${esc(t("dt.cp"))}</button><span class="edUnC">${op?"▴":"▾"}</span></b>${op&&sp.length?`<span class="edTr" style="grid-template-columns:repeat(${sp.length},minmax(0,1fr))">${sp.map(([k2,v])=>`<span><i><img src="${ED_IC[k2]||""}" alt="">${esc(edSpV(k2,v))}</i></span>`).join("")}</span>`:""}</div></div>`; }).join("")}</div></div>`; }
-function edFabHtml(){ const n=Object.keys(ED.pend).length; if(!n||ED.saving) return "";
-  return `<div class="svFab" id="edFab"><span>✏️ ${esc(t("dt.svN").replace("{n}",n))}</span><button type="button" class="btn ghost small" data-svx>${esc(t("r5.cancel"))}</button><button type="button" class="btn primary small" data-svnow>💾 ${esc(t("ck.save"))}</button></div>`; }
+function edFabHtml(){ const n=Object.keys(ED.pend).length; if(!n||ED.saving) return ""; const er=edIssues().show;
+  return `<div class="svFab${er?" err":""}" id="edFab"><span>${er?"⚠️ "+esc(t("r5.edBadT")):"✏️ "+esc(t("dt.svN").replace("{n}",n))}</span><button type="button" class="btn ghost small" data-svx>${esc(t("r5.cancel"))}</button><button type="button" class="btn primary small" data-svnow>💾 ${esc(t("ck.save"))}</button></div>`; }
 function r5EdHtml(){
   if(ED.err) return `<p class="r5msg err" style="margin:0">${esc(ED.err)} <button class="btn ghost small" id="edRetry">${esc(t("r5.retry"))}</button></p>`;
   if(!ED.data) return `<div class="state" style="padding:20px"><div class="spin"></div>${esc(t("res.loading"))}</div>`;
@@ -8261,20 +8261,20 @@ function edLogHtml(){
 }
 // 저장 전 확인: 같은 요일에 같은 연맹·닉네임이 두 칸 이상(고친 칸이 섞였을 때) · 고친 칸에 연맹/닉네임/ID 빠짐 → 저장 못 함
 function edIssues(){
-  const out={dup:[],miss:[],rows:{}}; if(!ED.data) return out;
+  const out={dup:[],miss:[],rows:{},need:{}}; if(!ED.data) return out;
   const cur=(d,i)=>{ const r=ED.data.days[d][i], p=ED.pend[d+"|"+i]; return p?Object.assign({},r,p):r; }, tx=v=>String(v||"").trim();
   edDays().forEach(d=>{ const g={};
-    ED.data.days[d].forEach((r0,i)=>{ const r=cur(d,i), k=d+"|"+i; if(!tx(r.name)) { if(ED.pend[k]&&(tx(r.alliance)||tx(r.id))){ out.miss.push({d,time:r.time,name:"",f:[!tx(r.alliance)&&"res.alliance","res.name",!tx(r.id)&&"res.id"].filter(Boolean)}); out.rows[k]=1; } return; }
-      if(ED.pend[k]){ const f=[!tx(r.alliance)&&"res.alliance",!tx(r.id)&&"res.id"].filter(Boolean); if(f.length){ out.miss.push({d,time:r.time,name:tx(r.name),f}); out.rows[k]=1; } }
-      const key=(tx(r.alliance)+"|"+tx(r.name)).toLowerCase(); (g[key]=g[key]||[]).push({i,k,r}); });
-    Object.values(g).forEach(a=>{ if(a.length>1&&a.some(x=>ED.pend[x.k])){ out.dup.push({d,al:tx(a[0].r.alliance),name:tx(a[0].r.name),times:a.map(x=>x.r.time)}); a.forEach(x=>out.rows[x.k]=1); } }); });
-  out.bad=out.dup.length+out.miss.length>0; return out;
+    ED.data.days[d].forEach((r0,i)=>{ const r=cur(d,i), k=d+"|"+i; if(!tx(r.name)) { if(ED.pend[k]&&(tx(r.alliance)||tx(r.id))){ const f=[!tx(r.alliance)&&"res.alliance","res.name",!tx(r.id)&&"res.id"].filter(Boolean); out.miss.push({d,time:r.time,name:"",f}); out.need[k]=f; if(ED.tried) out.rows[k]=1; } return; }
+      if(ED.pend[k]){ const f=[!tx(r.alliance)&&"res.alliance",!tx(r.id)&&"res.id"].filter(Boolean); if(f.length){ out.miss.push({d,time:r.time,name:tx(r.name),f}); out.need[k]=f; if(ED.tried) out.rows[k]=1; } }
+      const key="n:"+(tx(r.alliance)+"|"+tx(r.name)).toLowerCase(), idk=String(r.id||"").replace(/\D/g,""); (g[key]=g[key]||[]).push({i,k,r}); if(idk) (g["i:"+idk]=g["i:"+idk]||[]).push({i,k,r}); });
+    const seen={}; Object.values(g).forEach(a=>{ if(a.length>1&&a.some(x=>ED.pend[x.k])){ const sig=a.map(x=>x.i).join(","); a.forEach(x=>{ out.rows[x.k]=1; out.drows=out.drows||{}; out.drows[x.k]=1; }); if(seen[sig]) return; seen[sig]=1; out.dup.push({d,al:tx(a[0].r.alliance),name:tx(a[0].r.name),times:a.map(x=>x.r.time)}); } }); }); /* 같은 요일: ID가 같거나 연맹+닉네임이 같으면 중복 */
+  out.bad=out.dup.length+out.miss.length>0; out.show=out.dup.length>0||(!!ED.tried&&out.miss.length>0); return out; /* 빈칸은 저장을 눌러야 빨간색 (채우는 중일 수 있음) */
 }
-function edIssueHtml(I){ if(!I.bad) return ""; const dn=d=>t("day."+d);
-  return `<div class="rkWarn edWarn"><b>⚠️ ${esc(t("r5.edBadT"))}</b>${I.dup.map(x=>`<div>· ${esc(t("r5.edDup"))}: ${esc((x.al?"["+x.al+"] ":"")+x.name)} (${esc(dn(x.d))} ${esc(x.times.join(", "))})</div>`).join("")}${I.miss.map(x=>`<div>· ${esc(t("r5.edMiss"))}: ${esc(dn(x.d))} ${esc(x.time)}${x.name?" "+esc(x.name):""} (${esc(x.f.map(k=>t(k)).join(", "))})</div>`).join("")}</div>`; }
+function edIssueHtml(I){ if(!I.show) return ""; const dn=d=>t("day."+d);
+  return `<div class="rkWarn edWarn"><b>⚠️ ${esc(t("r5.edBadT"))}</b>${I.dup.map(x=>`<div>· ${esc(t("r5.edDup"))}: ${esc((x.al?"["+x.al+"] ":"")+x.name)} (${esc(dn(x.d))} ${esc(x.times.join(", "))})</div>`).join("")}${(ED.tried?I.miss:[]).map(x=>`<div>· ${esc(t("r5.edMiss"))}: ${esc(dn(x.d))} ${esc(x.time)}${x.name?" "+esc(x.name):""} (${esc(x.f.map(k=>t(k)).join(", "))})</div>`).join("")}</div>`; }
 function edBarHtml(){
   const n=Object.keys(ED.pend).length, pub=ED.data&&ED.data.pub, runAt=R5.me&&R5.me.lastRun&&R5.me.lastRun.at, ISS=edIssues();
-  const sb=`<button class="btn primary wide rkMain" id="edSaveAll" ${ED.saving||ISS.bad?"disabled":""}>${ED.saving?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("rk.save"))}`}</button>`, ih=edIssueHtml(ISS), save=(ih?ih.replace(/<\/div>$/,sb+"</div>"):sb)+(ED.saving?"":`<div class="btnRow left" style="margin-top:12px"><button type="button" class="btn ghost small" id="edUndo">${esc(t("inf.discard"))}</button></div>`);   /* 고칠 게 있으면 저장 버튼도 빨간 칸 안 */
+  const sb=`<button class="btn primary wide rkMain" id="edSaveAll" ${ED.saving?"disabled":""}>${ED.saving?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("rk.save"))}`}</button>`, ih=edIssueHtml(ISS), save=(ih?ih.replace(/<\/div>$/,sb+"</div>"):sb)+(ED.saving?"":`<div class="btnRow left" style="margin-top:12px"><button type="button" class="btn ghost small" id="edUndo">${esc(t("inf.discard"))}</button></div>`);   /* 고칠 게 있으면 저장 버튼도 빨간 칸 안 */
   const cur=pub&&(!runAt||!pub.base||pub.base===runAt), dirty=n||ED.saving;
   if(!dirty&&!cur) return `<p class="help" style="margin:0 0 8px">${esc(t(pub?"res.pubRerun":"res.pubTodo"))}</p><button class="btn primary wide" id="edOk">✅ ${esc(t("ck.done"))}</button>`;
   if(dirty) return pubBar(pub, runAt, dirty, save, "edOk", "edOff");
@@ -8283,7 +8283,7 @@ function edBarHtml(){
 function edBarBind(bar){
   const sb=bar.querySelector("#edSaveAll"); if(sb) sb.onclick=edSaveAll;
   const ub=bar.querySelector("#edUndo"); if(ub) ub.onclick=()=>{ const ov=overlay(`<div class="card" role="dialog" aria-modal="true" style="align-self:center;max-width:420px"><h2>${esc(t("r5.edUndoQ"))}</h2><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="uNo">${esc(t("r5.cancel"))}</button><button class="btn primary" id="uYes">${esc(t("inf.discard"))}</button></div></div>`);
-    ov.querySelector("#uNo").onclick=()=>ov.remove(); ov.querySelector("#uYes").onclick=()=>{ ov.remove(); ED.pend={}; edReB(); }; };
+    ov.querySelector("#uNo").onclick=()=>ov.remove(); ov.querySelector("#uYes").onclick=()=>{ ov.remove(); ED.pend={}; ED.tried=false; edReB(); }; };
   const ok=bar.querySelector("#edOk"); if(ok) ok.onclick=async()=>{ btnBusy(ok);
     try{ const j=await r5Call({type:"r5_pub", token:R5.token, what:"sched"}); if(j.ok){ ED.data.pub=j.pub; schedState="idle"; toast(t("ck.done")); } else if(j.error==="r5_auth"){ r5Clear(); renderR5(); return; } else toast(t("rk.saveFail")); }
     catch(e){ toast(t("rk.saveFail")); }
@@ -8293,16 +8293,20 @@ function edBarBind(bar){
     const off=slot.querySelector("#edOff"); if(off) off.onclick=()=>pubOffAsk("sched", null, ()=>{ ED.data.pub=null; schedState="idle"; bar.innerHTML=edBarHtml(); edBarBind(bar); }); }
 }
 // 고친 줄 표시만 (서버에는 저장 버튼을 눌러야 감)
+/* 표시: 빨간 줄(중복 · 저장 누른 뒤 빈칸), 빈 칸 점선, 아래 칸·떠 있는 바 */
+function edRowPaint(I,root){ const F={"res.name":"name","res.alliance":"alliance","res.id":"id"};
+  (root||document.getElementById("edBox")||document).querySelectorAll(".edGrid tbody tr").forEach(r=>{ const kk=ED.day+"|"+r.dataset.i, nd=(I.need[kk]||[]).map(x=>F[x]); r.classList.toggle("bad",!!I.rows[kk]); r.querySelectorAll("input[data-f]").forEach(x=>x.classList.toggle("need",nd.includes(x.dataset.f))); }); }
+function edPaint(){ const I=edIssues(); if(!I.bad) ED.tried=false; edRowPaint(I); edAux(); }
 function edMark(tr){
   const day=ED.day, i=Number(tr.dataset.i), slot=ED.data.days[day][i], v=edVals(tr), k=day+"|"+i;
   const same = v.name===String(slot.name||"").trim() && v.alliance===String(slot.alliance||"").trim() && v.id===String(slot.id||"").replace(/\D/g,"");
   const o=ED.pend[k]; if(same) delete ED.pend[k]; else ED.pend[k]=o&&o.name===v.name&&o.alliance===v.alliance&&o.id===v.id?o:v;
   tr.classList.toggle("chg", !same); { const tc=tr.querySelector("td.time"), pn=tc&&tc.querySelector(".edPen"); if(tc&&!same&&!pn) tc.insertAdjacentHTML("beforeend",'<span class="edPen">✏️</span>'); if(pn&&same) pn.remove(); }
-  const I=edIssues(); document.querySelectorAll(".edGrid tbody tr").forEach(r=>r.classList.toggle("bad",!!I.rows[ED.day+"|"+r.dataset.i]));
+  edPaint();
   edAux();
 }
 async function edSaveAll(){
-  if(ED.saving||edIssues().bad) return; ED.saving=true; const box=document.getElementById("edBox"); if(box){ box.innerHTML=r5EdHtml(); r5EdBind(box); }
+  if(ED.saving) return; if(edIssues().bad){ ED.tried=true; edPaint(); const w=document.querySelector("#edBox .edWarn"); if(w) w.scrollIntoView({behavior:"smooth",block:"center"}); return; } ED.tried=false; ED.saving=true; const box=document.getElementById("edBox"); if(box){ box.innerHTML=r5EdHtml(); r5EdBind(box); }
   let fail=0;
   for(const k of Object.keys(ED.pend)){
     const [day,i]=k.split("|"), slot=ED.data.days[day][Number(i)], v=ED.pend[k];
@@ -8418,7 +8422,7 @@ function edUnBind(root){ const d=ED.day, L=edUnas(d); edCmBind(root.querySelecto
 function r5EdBind(root){
   const rb=root.querySelector("#edRetry"); if(rb) rb.onclick=()=>{ ED.err=""; r5EdLoad(); renderR5(); };
   const eb=root.querySelector(".edSaveBar"); if(eb) edBarBind(eb);
-  edTabBind(root); edUnBind(root); edFabBind(root); edCmBind(root.querySelector(".edGrid")||root);
+  edTabBind(root); edUnBind(root); edFabBind(root); edCmBind(root.querySelector(".edGrid")||root); if(ED.data&&root.querySelector(".edGrid")) edRowPaint(edIssues(),root);
   const q=root.querySelector("#edQ"); if(q){ q.addEventListener("input",()=>{ ED.q=q.value; edSearch(root); }); edSearch(root); }
   root.querySelectorAll(".edGrid tbody tr").forEach(tr=>{
     const ins=[...tr.querySelectorAll("input")];
@@ -10892,4 +10896,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612290005 -->
+<!-- build 202612290030 -->
