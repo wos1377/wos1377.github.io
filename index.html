@@ -4244,7 +4244,7 @@ function posInfoHtml(){ const nm=k=>String(t(k)).replace(/\s*[(（].*?[)）]\s*/
   ${card("pos.res",[[r1,"",M,sm("svs.shards","svs.refined")],[r2," piK2",S,sm("svs.resSpd","svs.genSpd")+"*"]])}
   ${card("pos.con",[[r1,"",M,sm("svs.fc","svs.refined")],[r2," piK2",S,sm("svs.conSpd","svs.genSpd")+"*"]])}
   ${card("pos.tra",[[r1,"",S,sm("svs.traSpd","svs.genSpd")+"*"]])}
-  <p class="piN">${esc(svT("* 공용 가속은 신청서에서 그 관직에 쓴다고 고른 경우만 더해요.","* General speedups count only for the positions you chose to use them on."))}<br>${esc(svT("기준은 R5 회의로 바뀔 수 있어요.","R5s may change these rules."))}</p></div>`; }
+  <p class="piN">${esc(svT("* 공용 가속은 신청서에서 그 관직에 쓴다고 고른 경우만 더해요.","* General speedups count only for the positions you chose to use them on."))}</p></div>`; }
 function posInfoOpen(){ posInfoClose(); const o=document.createElement("div"); o.className="overlay piOv"; o.innerHTML=posInfoHtml(); document.body.appendChild(o);
   o.addEventListener("click",e=>{ if(e.target===o||e.target.closest("[data-pi-x]")) posInfoClose(); }); }
 function posInfoClose(){ document.querySelectorAll(".piOv").forEach(e=>e.remove()); }
@@ -11100,4 +11100,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612291525 -->
+<!-- build 202612291530 -->
