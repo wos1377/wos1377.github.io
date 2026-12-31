@@ -431,7 +431,7 @@
     .exBar{display:block;position:relative;height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden} .exBar i{position:absolute;top:0;bottom:0;left:0;width:75%;border-radius:3px;background:var(--accent)} }
   /* 홈: 이벤트 3칸 · 신청 · 공지 */
   .welcome.hWel{padding:24px 18px}
-  .welcome.hNY{background:radial-gradient(120% 90% at 80% 0%,#3b3f8f 0%,#141a3a 60%,#0b1026 100%)!important;border:0!important;position:relative;overflow:hidden}.hNY>*{position:relative}.hNY .nySt{position:absolute;inset:0;pointer-events:none}.hNY .nySt i{position:absolute;background:#fff;border-radius:50%}.welcome.hNY .hK{color:#fff}.hNY .nyGold{position:absolute;inset:0;pointer-events:none;z-index:0}.hNY>.hK,.hNY>.hNyL,.hNY>.nyAct,.hNY>.cta{z-index:1}.hNY .nyGold b{position:absolute;color:#f5c451;font-weight:400;opacity:.9}.hNY .nyGold b.me{color:#ffe9a8;font-size:18px;text-shadow:0 0 10px #f5c451,0 0 22px #f5c451;animation:nyTw 2.4s ease-in-out infinite}@keyframes nyTw{50%{opacity:.55}}.nyAct{margin:-6px 0 14px}.nyBtn{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(245,196,81,.16);border:1px solid rgba(245,196,81,.6);color:#f5c451;font:800 13px/1.3 inherit;font-family:inherit;cursor:pointer}.nyBtn:disabled{opacity:.6}.nyDone{display:inline-block;font-size:13px;font-weight:800;color:#ffe9a8}.nyCnt{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-top:6px}.hNyL{margin:-8px 0 16px;font-weight:800;font-size:14px;color:#f5c451}.hNY .btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.3)!important;color:#fff!important}.welcome .hK{font-size:30px;font-weight:800;color:var(--text);margin:0 0 16px}
+  .welcome.hNY{background:radial-gradient(120% 90% at 80% 0%,#3b3f8f 0%,#141a3a 60%,#0b1026 100%)!important;border:0!important;position:relative;overflow:hidden}.hNY>*{position:relative}.hNY .nySt{position:absolute;inset:0;pointer-events:none}.hNY .nySt i{position:absolute;background:#fff;border-radius:50%}.welcome.hNY .hK{color:#fff}.hNY .nyGold{position:absolute;inset:0;pointer-events:none;z-index:0}.hNY>.hK,.hNY>.hNyL,.hNY>.nyAct,.hNY>.cta{z-index:1}.hNY .nyGold b{position:absolute;color:#f5c451;font-weight:400}.hNY .nyGold b.me{color:#ffe9a8;font-size:18px;text-shadow:0 0 10px #f5c451,0 0 22px #f5c451;z-index:1;animation:nyTw 2.4s ease-in-out infinite}@keyframes nyTw{50%{text-shadow:0 0 4px #f5c451}}.nyAct{margin:-6px 0 14px}.nyBtn{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(245,196,81,.16);border:1px solid rgba(245,196,81,.6);color:#f5c451;font:800 13px/1.3 inherit;font-family:inherit;cursor:pointer}.nyBtn:disabled{opacity:.6}.nyDone{display:inline-block;font-size:13px;font-weight:800;color:#ffe9a8}.nyCnt{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-top:6px}.hNyL{margin:-8px 0 16px;font-weight:800;font-size:14px;color:#f5c451}.hNY .btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.3)!important;color:#fff!important}.welcome .hK{font-size:30px;font-weight:800;color:var(--text);margin:0 0 16px}
   .hBtn .ddy{flex:none;font-size:13px;font-weight:800;color:#8a5a00;background:#ffd25a;border-radius:8px;padding:4px 9px}
   .fbWrap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.fbWrap .btn{white-space:nowrap}
   #a2Btn[hidden]{display:none!important}
@@ -9840,9 +9840,12 @@ function nyOn(){ try{ if(localStorage.getItem("nyTest")==="1") return true; }cat
 const NY={n:null,busy:false,load:false};
 function nyMyN(){ try{ return parseInt(localStorage.getItem("ny27star"),10)||0; }catch(e){ return 0; } } /* 내가 띄운 별 번호 (그때 서버 개수) */
 function nyMine(){ return nyMyN()>0; }
-function nyPos(i){ let x=(i*7919+13)%1000, y=(i*104729+71)%1000; return [3+x/1000*92, 4+y/1000*86, [9,10,11,13][i%4]]; }
+/* 별 자리: 할턴 수열(2,3)로 고르게 퍼지되 무작위처럼 보이게 + 살짝 흔들기. 크기는 작은 별 많고 큰 별 적게 고루 섞음 */
+function nyHal(i,b){ let f=1,r=0; while(i>0){ f/=b; r+=f*(i%b); i=Math.floor(i/b); } return r; }
+function nyPos(i){ const k=i+1, jx=(nyHal(k,5)-.5)*4, jy=(nyHal(k,7)-.5)*4, x=4+nyHal(k,2)*90+jx, y=6+nyHal(k,3)*84+jy, z=[9,10,9,12,10,9,11,14][i%8]; return [Math.max(2,Math.min(96,x)), Math.max(3,Math.min(94,y)), z]; }
 function nyGoldHtml(){ const n=Math.min(NY.n||0,80), my=nyMyN(); let me=my>0?Math.min(my,n)-1:-1; let h=""; /* 내 별 = 내가 띄운 번호의 별 (80개 넘으면 마지막 자리) */
-  for(let i=0;i<n;i++){ const [x,y,f]=nyPos(i); h+=`<b${i===me?' class="me"':''} style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;font-size:${i===me?18:f}px">✦</b>`; } return h; }
+  for(let i=0;i<n;i++){ const [x,y,f]=nyPos(i); const op=i===me?1:(n<=30?.9:.25+.6*nyHal(i+1,11)); /* 30개 넘으면 별마다 투명도를 달리해 덜 빽빽하게. 내 별은 항상 또렷하게 */
+    h+=`<b${i===me?' class="me"':''} style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;font-size:${i===me?18:f}px;opacity:${op.toFixed(2)}">✦</b>`; } return h; }
 function nyActHtml(){ const cnt=NY.n==null?"":`<span class="nyCnt">${esc(svT("1377의 별 {n}개","{n} stars over 1377").replace("{n}",NY.n))}</span>`;
   return (nyMine()?`<span class="nyDone">✨ ${esc(svT("내 별이 떴어요!","Your star is up!"))}</span>`:`<button type="button" class="nyBtn" data-nystar${NY.busy?" disabled":""}>✦ ${esc(svT("새해 인사 별 띄우기","Send a New Year star"))}</button>`)+cnt; }
 function nyPaint(){ const a=document.getElementById("nyAct"), g=document.getElementById("nyGold"); if(a) a.innerHTML=nyActHtml(); if(g) g.innerHTML=nyGoldHtml(); }
@@ -11119,4 +11122,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701010020 -->
+<!-- build 202701010030 -->
