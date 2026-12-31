@@ -9838,17 +9838,18 @@ const discordBtn=()=>CONFIG.discord?`<a class="btn primary" href="${esc(CONFIG.d
 function nyOn(){ try{ if(localStorage.getItem("nyTest")==="1") return true; }catch(e){} const d=new Date(); return d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=3; }
 /* 새해 별 띄우기: 서버에 개수만 저장 (ny_star). 같은 기기는 한 번만 (localStorage ny27star) */
 const NY={n:null,busy:false,load:false};
-function nyMine(){ try{ return localStorage.getItem("ny27star")==="1"; }catch(e){ return false; } }
+function nyMyN(){ try{ return parseInt(localStorage.getItem("ny27star"),10)||0; }catch(e){ return 0; } } /* 내가 띄운 별 번호 (그때 서버 개수) */
+function nyMine(){ return nyMyN()>0; }
 function nyPos(i){ let x=(i*7919+13)%1000, y=(i*104729+71)%1000; return [3+x/1000*92, 4+y/1000*86, [9,10,11,13][i%4]]; }
-function nyGoldHtml(){ const n=Math.min(NY.n||0,80), mine=nyMine(); let h=""; for(let i=0;i<n;i++){ const [x,y,f]=nyPos(i); h+=`<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;font-size:${f}px">✦</b>`; }
-  if(mine) h+=`<b class="me" style="left:72%;top:14%">✦</b>`; return h; }
+function nyGoldHtml(){ const n=Math.min(NY.n||0,80), my=nyMyN(); let me=my>0?Math.min(my,n)-1:-1; let h=""; /* 내 별 = 내가 띄운 번호의 별 (80개 넘으면 마지막 자리) */
+  for(let i=0;i<n;i++){ const [x,y,f]=nyPos(i); h+=`<b${i===me?' class="me"':''} style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;font-size:${i===me?18:f}px">✦</b>`; } return h; }
 function nyActHtml(){ const cnt=NY.n==null?"":`<span class="nyCnt">${esc(svT("1377의 별 {n}개","{n} stars over 1377").replace("{n}",NY.n))}</span>`;
   return (nyMine()?`<span class="nyDone">✨ ${esc(svT("내 별이 떴어요!","Your star is up!"))}</span>`:`<button type="button" class="nyBtn" data-nystar${NY.busy?" disabled":""}>✦ ${esc(svT("새해 인사 별 띄우기","Send a New Year star"))}</button>`)+cnt; }
 function nyPaint(){ const a=document.getElementById("nyAct"), g=document.getElementById("nyGold"); if(a) a.innerHTML=nyActHtml(); if(g) g.innerHTML=nyGoldHtml(); }
 async function nyCall(add){ const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(add?{type:"ny_star",add:true}:{type:"ny_star"})}); return r.json(); }
 function nyLoad(){ if(NY.load||!nyOn()) return; NY.load=true; nyCall(false).then(j=>{ if(j&&j.ok){ NY.n=j.n; nyPaint(); } }).catch(()=>{ NY.load=false; }); }
 document.addEventListener("click",async e=>{ const b=e.target.closest&&e.target.closest("[data-nystar]"); if(!b||NY.busy||nyMine()) return; NY.busy=true; nyPaint();
-  try{ const j=await nyCall(true); if(j&&j.ok){ NY.n=j.n; try{ localStorage.setItem("ny27star","1"); }catch(x){} } else toast(svT("잠시 후 다시 눌러 주세요","Please try again in a moment")); }
+  try{ const j=await nyCall(true); if(j&&j.ok){ NY.n=j.n; try{ localStorage.setItem("ny27star",String(j.n)); }catch(x){} } else toast(svT("잠시 후 다시 눌러 주세요","Please try again in a moment")); }
   catch(x){ toast(svT("잠시 후 다시 눌러 주세요","Please try again in a moment")); } NY.busy=false; nyPaint(); });
 const ctaBtns=()=>`<div class="cta">
     <a class="btn ghost" href="#state">🏰 ${esc(t("mig.stateT"))}</a>
@@ -11118,4 +11119,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701010015 -->
+<!-- build 202701010020 -->
