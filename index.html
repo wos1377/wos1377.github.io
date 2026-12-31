@@ -15,7 +15,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <title>WOS #1377 · SvS</title>
-<script>/* 새해 별 개수: 페이지 맨 처음에 서버에 물어봄 (큰 페이지를 다 읽기 전에 답이 오게) */window.__ny=(function(){try{var d=new Date();if(!(localStorage.getItem("nyTest")==="1"||(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=3)))return null;return fetch("https://script.google.com/macros/s/AKfycbzRObXEk3V0pUgtL5E3CmR2JWlkJ_0uVXfyypUpoo5sgjgT1pQ3BI6TEwEGuyo4FYrV/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:'{"type":"ny_star"}'}).then(function(r){return r.json();});}catch(e){return null;}})();</script>
+<script>/* 새해 별 개수: 페이지 맨 처음에 서버에 물어봄 (큰 페이지를 다 읽기 전에 답이 오게) */window.__ny=(function(){try{var d=new Date();if(!(localStorage.getItem("nyTest")==="1"||(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=7)))return null;return fetch("https://script.google.com/macros/s/AKfycbzRObXEk3V0pUgtL5E3CmR2JWlkJ_0uVXfyypUpoo5sgjgT1pQ3BI6TEwEGuyo4FYrV/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:'{"type":"ny_star"}'}).then(function(r){return r.json();});}catch(e){return null;}})();</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&text=New!&display=swap">
@@ -9835,8 +9835,8 @@ function fmtDay(ms, opt){ try{ return new Date(ms).toLocaleDateString(LOC(),{tim
 const linkCard=(href,ic,tk,dk,live,nw)=>`<a class="card homeLink" href="${href}"><span class="ic">${ic}</span><div><b>${esc(t(tk))}${live?`<span class="liveDot">${esc(t("pp.open"))}</span>`:""}${nw?`<span class="newTag">New!</span>`:""}</b><span>${esc(t(dk))}</span></div><span class="arr">›</span></a>`;
 const soonCard=(ic,tk,dk)=>`<button type="button" class="card homeLink soon" data-soon>${ic?`<span class="ic">${ic}</span>`:""}<div><b>${esc(t(tk))}<span class="soonTag">${esc(t("soon.badge"))}</span></b><span>${esc(t(dk))}</span></div></button>`;
 const discordBtn=()=>CONFIG.discord?`<a class="btn primary" href="${esc(CONFIG.discord)}" target="_blank" rel="noopener">💬 ${esc(t("mig.discord"))}</a>`:`<button type="button" class="btn primary" data-soon>💬 ${esc(t("mig.discord"))}</button>`;
-/* 새해 홈 카드: 보는 사람 시간대 기준 2027-01-01 ~ 01-03 (테스트: localStorage nyTest=1) */
-function nyOn(){ try{ if(localStorage.getItem("nyTest")==="1") return true; }catch(e){} const d=new Date(); return d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=3; }
+/* 새해 홈 카드: 보는 사람 시간대 기준 2027-01-01 ~ 01-07 (테스트: localStorage nyTest=1) */
+function nyOn(){ try{ if(localStorage.getItem("nyTest")==="1") return true; }catch(e){} const d=new Date(); return d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=7; }
 /* 새해 별 띄우기: 서버에 개수만 저장 (ny_star). 같은 기기는 한 번만 (localStorage ny27star) */
 const NY={n:(()=>{ try{ const v=parseInt(localStorage.getItem("ny27n"),10); return v>0?v:null; }catch(e){ return null; } })(),busy:false,load:false,shown:0}; /* 다시 온 사람은 지난번 개수를 바로, 처음 온 사람은 서버 답이 오면 별이 하나씩 떠오름 */
 function nyMyN(){ try{ return parseInt(localStorage.getItem("ny27star"),10)||0; }catch(e){ return 0; } } /* 내가 띄운 별 번호 (그때 서버 개수) */
@@ -9924,7 +9924,7 @@ function apGate(page,force){ const k=AP_PAGE[page], sec=document.getElementById(
   if(!c){ c=document.createElement("div"); c.className="card apOffCard"; const tr=sec.querySelector(".titleRow"); tr.insertAdjacentElement("afterend",c); }
   const d=new Date(w.s), md=(d.getUTCMonth()+1)+"/"+d.getUTCDate();
   c.innerHTML=`<div class="aoT">🔒 ${esc(t("home.apClosed"))}</div>${w.s?`<div class="aoS">${esc(t("home.starts").replace("{d}",md))}</div>`:""}`;
-  if(page==="deapply"){ let e=sec.querySelector(".celC"); const h=celHtml(); if(!h){ if(e) e.remove(); } else if(!e){ c.insertAdjacentHTML("afterend",h); if(currentPage()==="deapply") setTimeout(celPlay,80); } } }
+  if(page==="deapply"){ let e=sec.querySelector(".celC"); const h=celHtml(); if(!h){ if(e) e.remove(); } else if(!e){ c.insertAdjacentHTML("afterend",h); /* 색종이 폭죽은 1/1에 끔 */ } } }
 // 화면 자동 갱신: 열어 둔 홈·R5 홈의 신청 가능/마감·D-day·단계 상태를 시간에 맞게 다시 계산 (데이터는 새로 받지 않음, 신청서는 건드리지 않음)
 const AUTO_SIG={};
 function autoSig(){ let w=""; try{ w=Object.values(apWins()).map(x=>x.open?1:0).join("")+Object.keys(apWins()).map(k=>{ const g=apGrace(k); return g?g.n:""; }).join(","); }catch(e){} return todayUtcMs()+"|"+w+"|"+Math.floor(Date.now()/3600000); }
@@ -11131,4 +11131,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701010050 -->
+<!-- build 202701010055 -->
