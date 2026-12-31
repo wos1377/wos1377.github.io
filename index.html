@@ -15,6 +15,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <title>WOS #1377 · SvS</title>
+<script>/* 새해 별 개수: 페이지 맨 처음에 서버에 물어봄 (큰 페이지를 다 읽기 전에 답이 오게) */window.__ny=(function(){try{var d=new Date();if(!(localStorage.getItem("nyTest")==="1"||(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=3)))return null;return fetch("https://script.google.com/macros/s/AKfycbzRObXEk3V0pUgtL5E3CmR2JWlkJ_0uVXfyypUpoo5sgjgT1pQ3BI6TEwEGuyo4FYrV/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:'{"type":"ny_star"}'}).then(function(r){return r.json();});}catch(e){return null;}})();</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&text=New!&display=swap">
@@ -431,7 +432,7 @@
     .exBar{display:block;position:relative;height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden} .exBar i{position:absolute;top:0;bottom:0;left:0;width:75%;border-radius:3px;background:var(--accent)} }
   /* 홈: 이벤트 3칸 · 신청 · 공지 */
   .welcome.hWel{padding:24px 18px}
-  .welcome.hNY{background:radial-gradient(120% 90% at 80% 0%,#3b3f8f 0%,#141a3a 60%,#0b1026 100%)!important;border:0!important;position:relative;overflow:hidden}.hNY>*{position:relative}.hNY .nySt{position:absolute;inset:0;pointer-events:none}.hNY .nySt i{position:absolute;background:#fff;border-radius:50%}.welcome.hNY .hK{color:#fff}.hNY .nyGold{position:absolute;inset:0;pointer-events:none;z-index:0}.hNY>.hK,.hNY>.hNyL,.hNY>.nyAct,.hNY>.cta{z-index:1}.hNY .nyGold b{position:absolute;color:#f5c451;font-weight:400}.hNY .nyGold b.me{color:#ffe9a8;font-size:18px;text-shadow:0 0 10px #f5c451,0 0 22px #f5c451;z-index:1;animation:nyTw 2.4s ease-in-out infinite}@keyframes nyTw{50%{text-shadow:0 0 4px #f5c451}}.nyAct{margin:-6px 0 14px}.nyBtn{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(245,196,81,.16);border:1px solid rgba(245,196,81,.6);color:#f5c451;font:800 13px/1.3 inherit;font-family:inherit;cursor:pointer}.nyBtn:disabled{opacity:.6}.nyDone{display:inline-block;font-size:13px;font-weight:800;color:#ffe9a8}.nyCnt{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-top:6px}.hNyL{margin:-8px 0 16px;font-weight:800;font-size:14px;color:#f5c451}.hNY .btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.3)!important;color:#fff!important}.welcome .hK{font-size:30px;font-weight:800;color:var(--text);margin:0 0 16px}
+  .welcome.hNY{background:radial-gradient(120% 90% at 80% 0%,#3b3f8f 0%,#141a3a 60%,#0b1026 100%)!important;border:0!important;position:relative;overflow:hidden}.hNY>*{position:relative}.hNY .nySt{position:absolute;inset:0;pointer-events:none}.hNY .nySt i{position:absolute;background:#fff;border-radius:50%}.welcome.hNY .hK{color:#fff}.hNY .nyGold{position:absolute;inset:0;pointer-events:none;z-index:0}.hNY>.hK,.hNY>.hNyL,.hNY>.nyAct,.hNY>.cta{z-index:1}.hNY .nyGold b{position:absolute;color:#f5c451;font-weight:400}.hNY .nyGold b.me{color:#ffe9a8;font-size:18px;text-shadow:0 0 10px #f5c451,0 0 22px #f5c451;z-index:1;animation:nyTw 2.4s ease-in-out infinite}.hNY .nyGold b.nyIn{animation:nyIn .6s ease-out both}.hNY .nyGold b.me.nyIn{animation:nyIn .6s ease-out both,nyTw 2.4s ease-in-out .6s infinite}@keyframes nyIn{from{opacity:0;transform:scale(.2)}}@keyframes nyTw{50%{text-shadow:0 0 4px #f5c451}}.nyAct{margin:-6px 0 14px}.nyBtn{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(245,196,81,.16);border:1px solid rgba(245,196,81,.6);color:#f5c451;font:800 13px/1.3 inherit;font-family:inherit;cursor:pointer}.nyBtn:disabled{opacity:.6}.nyDone{display:inline-block;font-size:13px;font-weight:800;color:#ffe9a8}.nyCnt{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-top:6px}.hNyL{margin:-8px 0 16px;font-weight:800;font-size:14px;color:#f5c451}.hNY .btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.3)!important;color:#fff!important}.welcome .hK{font-size:30px;font-weight:800;color:var(--text);margin:0 0 16px}
   .hBtn .ddy{flex:none;font-size:13px;font-weight:800;color:#8a5a00;background:#ffd25a;border-radius:8px;padding:4px 9px}
   .fbWrap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.fbWrap .btn{white-space:nowrap}
   #a2Btn[hidden]{display:none!important}
@@ -9837,7 +9838,7 @@ const discordBtn=()=>CONFIG.discord?`<a class="btn primary" href="${esc(CONFIG.d
 /* 새해 홈 카드: 보는 사람 시간대 기준 2027-01-01 ~ 01-03 (테스트: localStorage nyTest=1) */
 function nyOn(){ try{ if(localStorage.getItem("nyTest")==="1") return true; }catch(e){} const d=new Date(); return d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()<=3; }
 /* 새해 별 띄우기: 서버에 개수만 저장 (ny_star). 같은 기기는 한 번만 (localStorage ny27star) */
-const NY={n:(()=>{ try{ const v=parseInt(localStorage.getItem("ny27n"),10); return v>0?v:7; }catch(e){ return 7; } })(),busy:false,load:false}; /* 지난번 개수를 바로 그리고, 서버 값이 오면 바꿈 */
+const NY={n:(()=>{ try{ const v=parseInt(localStorage.getItem("ny27n"),10); return v>0?v:null; }catch(e){ return null; } })(),busy:false,load:false,shown:0}; /* 다시 온 사람은 지난번 개수를 바로, 처음 온 사람은 서버 답이 오면 별이 하나씩 떠오름 */
 function nyMyN(){ try{ return parseInt(localStorage.getItem("ny27star"),10)||0; }catch(e){ return 0; } } /* 내가 띄운 별 번호 (그때 서버 개수) */
 function nyMine(){ return nyMyN()>0; }
 /* 별 자리: 별마다 고정된 무작위 후보 몇 개 중 기존 별과 가장 먼 곳을 고름 (자연스럽게 흩어지되 뭉치지 않게). 크기·밝기도 별마다 고정 무작위 */
@@ -9850,12 +9851,14 @@ function nyPos(i){ while(NYP.length<=i){ const k=NYP.length, R=nyRng(k*7919+1377
   return NYP[i]; }
 function nyGoldHtml(){ const n=Math.min(NY.n||0,80), my=nyMyN(); let me=my>0?Math.min(my,n)-1:-1; let h=""; /* 내 별 = 내가 띄운 번호의 별 (80개 넘으면 마지막 자리) */
   for(let i=0;i<n;i++){ const [x,y,f]=nyPos(i); const op=i===me?1:(n<=30?.9:.25+.6*nyPos(i)[3]); /* 30개 넘으면 별마다 투명도를 달리해 덜 빽빽하게. 내 별은 항상 또렷하게 */
-    h+=`<b${i===me?' class="me"':''} style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;font-size:${i===me?18:f}px;opacity:${op.toFixed(2)}">✦</b>`; } return h; }
+    const nw=i>=NY.shown; /* 새로 나타나는 별만 떠오르는 효과 */
+    h+=`<b class="${i===me?"me":""}${nw?" nyIn":""}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;font-size:${i===me?18:f}px;opacity:${op.toFixed(2)}${nw?`;animation-delay:${Math.min((i-NY.shown)*45,1500)}ms`:""}">✦</b>`; }
+  NY.shown=Math.max(NY.shown,n); return h; }
 function nyActHtml(){ const cnt=NY.n==null?"":`<span class="nyCnt">${esc(svT("1377의 별 {n}개","{n} stars over 1377").replace("{n}",NY.n))}</span>`;
   return (nyMine()?`<span class="nyDone">✨ ${esc(svT("내 별이 떴어요!","Your star is up!"))}</span>`:`<button type="button" class="nyBtn" data-nystar${NY.busy?" disabled":""}>✦ ${esc(svT("새해 인사 별 띄우기","Send a New Year star"))}</button>`)+cnt; }
 function nyPaint(){ const a=document.getElementById("nyAct"), g=document.getElementById("nyGold"); if(a) a.innerHTML=nyActHtml(); if(g) g.innerHTML=nyGoldHtml(); }
 async function nyCall(add){ const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(add?{type:"ny_star",add:true}:{type:"ny_star"})}); return r.json(); }
-function nyLoad(){ if(NY.load||!nyOn()) return; NY.load=true; nyCall(false).then(j=>{ if(j&&j.ok){ NY.n=j.n; try{ localStorage.setItem("ny27n",String(j.n)); }catch(x){} nyPaint(); } }).catch(()=>{ NY.load=false; }); }
+function nyLoad(){ if(NY.load||!nyOn()) return; NY.load=true; const pr=window.__ny||nyCall(false); window.__ny=null; pr.then(j=>{ if(j&&j.ok){ NY.n=j.n; try{ localStorage.setItem("ny27n",String(j.n)); }catch(x){} nyPaint(); } }).catch(()=>{ NY.load=false; }); }
 try{ nyLoad(); }catch(e){} /* 페이지 열자마자 서버에 물어봄 (홈 그리기를 안 기다림) */
 document.addEventListener("click",async e=>{ const b=e.target.closest&&e.target.closest("[data-nystar]"); if(!b||NY.busy||nyMine()) return; NY.busy=true; nyPaint();
   try{ const j=await nyCall(true); if(j&&j.ok){ NY.n=j.n; try{ localStorage.setItem("ny27star",String(j.n)); localStorage.setItem("ny27n",String(j.n)); }catch(x){} } else toast(svT("잠시 후 다시 눌러 주세요","Please try again in a moment")); }
@@ -11128,4 +11131,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701010045 -->
+<!-- build 202701010050 -->
