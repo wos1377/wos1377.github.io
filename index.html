@@ -9031,7 +9031,7 @@ function mpMobProps(o,cols){ if(o.t==="ping") return mpMobPing(o)+cols;
 function mpMobPing(o){ return `<div class="mpSTit">${mpIc("ping",20)} ${esc(t("mp.ping"))}</div><input type="text" id="mpTxt" class="mpSIn" maxlength="24" value="${esc(o.s||"")}" placeholder="${esc(t("mp.pingName"))}" autocomplete="off">
 `; }
 // 모바일: 반 페이지가 올라오면 고른 것이 가려지지 않게 지도·화면을 올려요
-function mpKeepVis(){ if(!MP.mob) return; const o=MP.items&&MP.items[MP.sel], svg=document.getElementById("mpSvg"), sh=document.getElementById("mpSide"), m=document.getElementById("mpMapS"); if(!o||!svg||!sh||!m||!sh.classList.contains("open")) return;
+function mpKeepVis(){ if(!MP.mob||MP.drag) return; const o=MP.items&&MP.items[MP.sel], svg=document.getElementById("mpSvg"), sh=document.getElementById("mpSide"), m=document.getElementById("mpMapS"); if(!o||!svg||!sh||!m||!sh.classList.contains("open")) return;
   let X,Y; if(o.t==="ping"){ [X,Y]=svP(o.u+1,o.v+1); Y-=2*SV.b; } else if(o.t==="zone"&&o.pts) [X,Y]=mpCentroid(o.pts); else if(o.t==="arrow"){ X=(o.x1+o.x2)/2; Y=(o.y1+o.y2)/2; } else { X=o.x; Y=o.y; } if(X==null||Y==null) return;
   const pos=()=>{ const M=svg.getScreenCTM(); return M?[M.a*X+M.c*Y+M.e, M.b*X+M.d*Y+M.f]:null; };
   const lim=()=>{ const vv=window.visualViewport, vh=vv?vv.height+vv.offsetTop:window.innerHeight, r=m.getBoundingClientRect(); return [r.top+8, Math.min(sh.getBoundingClientRect().top,vh,r.bottom)-24]; };
@@ -9040,10 +9040,8 @@ function mpKeepVis(){ if(!MP.mob) return; const o=MP.items&&MP.items[MP.sel], sv
   const tb=document.getElementById("mpMTop"), hd=document.querySelector("header");
   if(tb){ const d=tb.getBoundingClientRect().top-(hd?hd.getBoundingClientRect().bottom:0); if(d>2) window.scrollBy(0,d); }
   p=pos(); [t0,b0]=lim(); if(!p||(p[1]>=t0&&p[1]<=b0)) return;
-  // 2) 그래도 가려지면 지도를 살짝 옮겨요 (옮길 여유가 없으면 조금 확대해서 여유를 만들어요)
-  const tgt=()=>p[1]>b0?b0-50:t0+60, zMax=Math.min(6,(MP.mz||1)*1.6);
-  for(let k=0;k<4;k++){ const need=p[1]-tgt(), room=need>0?m.scrollHeight-m.clientHeight-m.scrollTop:m.scrollTop; if(room>=Math.abs(need)||(MP.mz||1)>=zMax-0.01) break;
-    mpZoomTo(Math.min(zMax,(MP.mz||1)*1.15),p[0],p[1]); p=pos(); if(!p) return; [t0,b0]=lim(); }
+  // 2) 그래도 가려지면 지도를 살짝 옮겨요 (지도가 확대돼 있어서 옮길 여유가 있을 때만)
+  const tgt=()=>p[1]>b0?b0-50:t0+60; // 확대는 하지 않고, 옮길 여유가 있을 때만 옮겨요
   m.scrollTop+=p[1]-tgt(); const r=m.getBoundingClientRect(); if(p[0]<r.left+20||p[0]>r.right-20) m.scrollLeft+=p[0]-(r.left+r.width/2); mpDraw(); }
 function mpSheetWire(p,o){
   if(!p._sw){ p._sw=1; let sy=null, dy=0, hold=false;
@@ -11188,4 +11186,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701021430 -->
+<!-- build 202701021440 -->
