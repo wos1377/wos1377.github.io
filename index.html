@@ -8771,12 +8771,13 @@ function svHexRgb(c){ c=String(c||"#3182f6").replace("#",""); if(c.length===3) c
 function svDark(c,k){ return "rgb("+svHexRgb(c).map(v=>Math.round(v*k)).join(",")+")"; }
 function svLum(c){ const [r,g,b]=svHexRgb(c); return (.2126*r+.7152*g+.0722*b)/255; }
 function svPingColor(items){ const cnt={}; SV_PAL.forEach(c=>cnt[c]=0); (items||[]).forEach(o=>{ if(o&&o.t==="ping"&&cnt[o.c]!=null) cnt[o.c]++; }); let best=SV_PAL[0]; SV_PAL.forEach(c=>{ if(cnt[c]<cnt[best]) best=c; }); return best; }
-function svPingGeo(o){ const [x,y]=svP(o.u+1,o.v+1), sc=1, nm=String(o.s||"").trim(), fs=17*sc, lw=nm?mpTW(nm,fs)+16*sc:0, lh=26*sc, ly=y-2*SV.b*0.9;
-  return {x,y,sc,nm,fs,lw,lh,ly,top:nm?ly-lh/2:y-2*SV.b}; }
+function svPingGeo(o){ const [x,y]=svP(o.u+1,o.v+1), nm=String(o.s||"").trim(), w0=nm?mpTW(nm,22):0, fs=nm?Math.max(11,Math.min(22,22*(SV.a*2.8)/w0)):22;
+  return {x,y,sc:1,nm,fs,top:y-2*SV.b}; }
 function svPingSvg(o,i){ const c=o.c||"#3182f6", q=[[o.u,o.v],[o.u+2,o.v],[o.u+2,o.v+2],[o.u,o.v+2]].map(([u,v])=>svP(u,v).join(",")).join(" ");
   return `<g${i==null?"":` data-i="${i}" style="cursor:move"`}><polygon points="${q}" fill="${c}" fill-opacity=".78" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-linejoin="round"/></g>`; }
-function svPingLab(o,i){ const G=svPingGeo(o); if(!G.nm) return ""; const c=o.c||"#3182f6", lt=svLum(c)>.8, fg=lt?"#191f28":"#fff", st=lt?"":` stroke="${svDark(c,.45)}" stroke-width="${3*G.sc}" paint-order="stroke" stroke-linejoin="round"`;
-  return `<g${i==null?` pointer-events="none"`:` data-i="${i}" style="cursor:move"`}><rect x="${G.x-G.lw/2}" y="${G.ly-G.lh/2}" width="${G.lw}" height="${G.lh}" rx="${6*G.sc}" fill="${c}"${lt?` stroke="rgba(0,0,0,.25)"`:""}/><text x="${G.x}" y="${G.ly+1}" text-anchor="middle" dominant-baseline="central" font-size="${G.fs}" font-weight="800" fill="${fg}"${st}>${mpEsc(G.nm)}</text></g>`; }
+// 이름은 칸 한가운데에 크게 (흰 글씨 + 칸 색을 진하게 한 테두리). 긴 이름은 칸 안에 들어가게 작아져요
+function svPingLab(o,i){ const G=svPingGeo(o); if(!G.nm) return ""; const c=o.c||"#3182f6", lt=svLum(c)>.8, fg=lt?"#191f28":"#fff", st=lt?"":` stroke="${svDark(c,.4)}" stroke-width="${(G.fs*0.19).toFixed(1)}" paint-order="stroke" stroke-linejoin="round"`;
+  return `<g${i==null?` pointer-events="none"`:` data-i="${i}" style="cursor:move"`}><text x="${G.x}" y="${G.y+1}" text-anchor="middle" dominant-baseline="central" font-size="${G.fs.toFixed(1)}" font-weight="900" fill="${fg}"${st}>${mpEsc(G.nm)}</text></g>`; }
 // 예전 핑(팔레트 밖 색, 대부분 파랑)은 순서대로 안 쓴 색을 줘요
 function svPingFix(items){ const ps=(items||[]).filter(o=>o&&o.t==="ping");
   ps.forEach(o=>{ if(o.g===3) return; const G=o.g===2?[29.5,20,648]:[22,14.5,655], x=704+(o.u-o.v)*G[0], y=G[2]+(o.u+o.v+2)*G[1], [U,V]=svUV(x,y), r=svSnap(U,V,items,o,1.3); o.u=r[0]; o.v=r[1]; o.g=3; delete o.h; delete o.ic; delete o.sc; }); if(!ps.some(o=>!SV_PAL.includes(o.c))) return; const done=ps.filter(o=>SV_PAL.includes(o.c)); ps.forEach(o=>{ if(!SV_PAL.includes(o.c)){ o.c=svPingColor(done); done.push(o); } }); }
@@ -11186,4 +11187,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701021440 -->
+<!-- build 202701021815 -->
