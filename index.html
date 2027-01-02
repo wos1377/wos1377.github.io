@@ -747,6 +747,7 @@ html[data-theme=dark] .apGrace{background:#3a2a12;border-color:#7a5a20;color:#ff
   body.mpMobOn:has(#p-r5svsmap.on),body.mpMobOn:has(#p-r5demap.on){padding-bottom:76px}
   .mpSheet{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.2);padding:10px 16px calc(18px + env(safe-area-inset-bottom));max-height:62vh;overflow-y:auto;transform:translateY(105%);transition:transform .22s ease;font-size:14px}
   .mpSheet.open{transform:none}
+  body.mpMobOn.mpShOpen:has(#p-r5svsmap.on),body.mpMobOn.mpShOpen:has(#p-r5demap.on){padding-bottom:62vh}
   .mpSheet.mini{left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));border-radius:16px;padding:6px 12px 8px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.25)}
   .mpSheet.mini .grab{margin:0 auto 4px}
   .mpMini{display:flex;align-items:center;gap:8px}.mpMini .mpDot{width:14px;height:14px;border-radius:50%;flex:none}.mpMini b{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -8902,7 +8903,7 @@ function mpPanel(){
     else if(o) h=mpMobProps(o,cols)+`<div class="mpSRow"><button type="button" class="btn ghost" id="mpSDel" style="color:var(--err)">🗑 ${esc(t("mp.del"))}</button><button type="button" class="btn primary" id="mpSDone">${esc(t("mp.done"))}</button></div>`;
     const mini=!!(MP.mini&&o&&MP.sel>=0&&!MP.sheet);
     if(mini) h=`<div class="mpMini"><i class="mpDot" style="background:${o.c||"#3182f6"}"></i><b>${esc(mpLabel(o))}</b><button type="button" class="btn ghost" id="mpSExp">${esc(t("mp.expand"))}</button><button type="button" class="btn primary" id="mpSDone">${esc(t("mp.done"))}</button></div>`;
-    p.classList.toggle("open",!!h); p.classList.toggle("mini",mini); p.innerHTML=h?`<div class="grab"></div>${h}`:"";
+    p.classList.toggle("open",!!h); p.classList.toggle("mini",mini); document.body.classList.toggle("mpShOpen",!!h&&!mini); if(h&&o&&MP.sel>=0) setTimeout(mpKeepVis,280); p.innerHTML=h?`<div class="grab"></div>${h}`:"";
   } else
   p.innerHTML=`<b class="mpPh">${esc(t("mp.list"))} (${MP.items.length})</b><p class="mpHint" style="margin:2px 0 8px">${esc(t("mp.listD"))}</p><div class="mpList">${rows}</div>${props}`;
   if(MP.mob) mpSheetWire(p,o);
@@ -8962,7 +8963,7 @@ function svBdWire(b){ const bd=MP.bd;
   b.querySelectorAll("[data-bdo]").forEach(x=>x.onclick=()=>{ if(bd.our===x.dataset.bdo) return; bd.our=x.dataset.bdo; delete bd.ox; delete bd.oy; mpChanged(); mpRender(); });
   const op=b.querySelector("#svOpp"); if(op) op.oninput=()=>{ bd.opp=op.value.replace(/[^0-9A-Za-z]/g,"").slice(0,6); mpChanged(); mpDraw(); mpBar(); }; }
 /* ---------- 폰 편집 ---------- */
-function mpMobOff(){ const b=document.getElementById("mpMBot"); if(b) b.remove(); const sh=document.getElementById("mpSide"); if(sh&&sh.classList.contains("mpSheet")) sh.remove(); document.body.classList.remove("mpMobOn"); }
+function mpMobOff(){ document.body.classList.remove("mpShOpen"); const b=document.getElementById("mpMBot"); if(b) b.remove(); const sh=document.getElementById("mpSide"); if(sh&&sh.classList.contains("mpSheet")) sh.remove(); document.body.classList.remove("mpMobOn"); }
 function mpMobRender(box,dt){
   if(!box.querySelector("#mpSvg")||box.dataset.mode!=="m"){
     box.dataset.mode="m"; MP.mz=1;
@@ -9025,6 +9026,22 @@ function mpMobProps(o,cols){ if(o.t==="ping") return mpMobPing(o)+cols;
     ${o.c!==undefined?cols:""}<label class="mpL">${esc(t("mp."+R[0]))}</label><input type="range" class="mpRng" id="mpRng" min="${R[1]}" max="${R[2]}" step="1" value="${R[3]}">`; }
 function mpMobPing(o){ return `<div class="mpSTit">${mpIc("ping",20)} ${esc(t("mp.ping"))}</div><input type="text" id="mpTxt" class="mpSIn" maxlength="24" value="${esc(o.s||"")}" placeholder="${esc(t("mp.pingName"))}" autocomplete="off">
 `; }
+// 모바일: 반 페이지가 올라오면 고른 것이 가려지지 않게 지도·화면을 올려요
+function mpKeepVis(){ if(!MP.mob) return; const o=MP.items&&MP.items[MP.sel], svg=document.getElementById("mpSvg"), sh=document.getElementById("mpSide"), m=document.getElementById("mpMapS"); if(!o||!svg||!sh||!m||!sh.classList.contains("open")) return;
+  let X,Y; if(o.t==="ping"){ [X,Y]=svP(o.u+1,o.v+1); Y-=2*SV.b; } else if(o.t==="zone"&&o.pts) [X,Y]=mpCentroid(o.pts); else if(o.t==="arrow"){ X=(o.x1+o.x2)/2; Y=(o.y1+o.y2)/2; } else { X=o.x; Y=o.y; } if(X==null||Y==null) return;
+  const pos=()=>{ const M=svg.getScreenCTM(); return M?[M.a*X+M.c*Y+M.e, M.b*X+M.d*Y+M.f]:null; };
+  const lim=()=>{ const vv=window.visualViewport, vh=vv?vv.height+vv.offsetTop:window.innerHeight, r=m.getBoundingClientRect(); return [r.top+8, Math.min(sh.getBoundingClientRect().top,vh,r.bottom)-24]; };
+  let p=pos(); if(!p) return; let [t0,b0]=lim(); if(p[1]>=t0&&p[1]<=b0) return;
+  // 1) 화면은 지도 편집기 맨 위(되돌리기 줄)가 머리줄 바로 아래 올 때까지만 올려요
+  const tb=document.getElementById("mpMTop"), hd=document.querySelector("header");
+  if(tb){ const d=tb.getBoundingClientRect().top-(hd?hd.getBoundingClientRect().bottom:0); if(d>2) window.scrollBy(0,d); }
+  p=pos(); [t0,b0]=lim(); if(!p||(p[1]>=t0&&p[1]<=b0)) return;
+  // 2) 그래도 가려지면 지도를 살짝 옮겨요 (옮길 여유가 없으면 조금 확대해서 여유를 만들어요)
+  const tgt=()=>p[1]>b0?b0-50:t0+60, zMax=Math.min(6,(MP.mz||1)*1.6);
+  for(let k=0;k<4;k++){ const need=p[1]-tgt(), room=need>0?m.scrollHeight-m.clientHeight-m.scrollTop:m.scrollTop; if(room>=Math.abs(need)||(MP.mz||1)>=zMax-0.01) break;
+    mpZoomTo(Math.min(zMax,(MP.mz||1)*1.15),p[0],p[1]); p=pos(); if(!p) return; [t0,b0]=lim(); }
+  m.scrollTop+=p[1]-tgt(); const r=m.getBoundingClientRect(); if(p[0]<r.left+20||p[0]>r.right-20) m.scrollLeft+=p[0]-(r.left+r.width/2); mpDraw(); }
+if(window.visualViewport) window.visualViewport.addEventListener("resize",()=>{ try{ if(MP.mob&&document.body.classList.contains("mpShOpen")) setTimeout(mpKeepVis,120); }catch(e){} });
 function mpSheetWire(p,o){
   const ex=p.querySelector("#mpSExp"); if(ex) ex.onclick=()=>{ MP.mini=false; mpRender(); };
   const mb=p.querySelector(".mpMini b"); if(mb) mb.onclick=()=>{ MP.mini=false; mpRender(); };
@@ -9092,7 +9109,7 @@ function mpBind(svg){
     if(MP.tool==="arrow"){ MP.draft={t:"arrow",x1:x,y1:y,x2:x,y2:y}; MP.drag={m:"new"}; svg.setPointerCapture(e.pointerId); return; }
     if(MP.tool==="text"||MP.tool==="pin"){ mpSnap(); MP.items.push(MP.tool==="text"?{t:"text",x:Math.round(x),y:Math.round(y),s:t("mp.newText"),c:MP.color,bg:"s",fs:20,r:0}:{t:"pin",x:Math.round(x),y:Math.round(y),s:"",c:MP.color,bg:"s",fs:18});
       MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); mpRender(); const ti=document.getElementById("mpTxt"); if(ti){ ti.focus(); ti.select(); } return; }
-    if(MP.tool==="ping"){ mpSnap(); const [U0,V0]=svUV(x,y), [u,v]=svSnap(U0,V0,MP.items,null); MP.items.push({t:"ping",u,v,g:2,c:svPingColor(MP.items),s:""}); MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); mpRender(); const ti=document.getElementById("mpTxt"); if(ti) ti.focus(); return; }
+    if(MP.tool==="ping"&&!(g&&MP.items[+g.dataset.i]&&MP.items[+g.dataset.i].t==="ping")){ if(MP.mob&&MP.sel>=0){ MP.sel=-1; mpRender(); return; } mpSnap(); const [U0,V0]=svUV(x,y), [u,v]=svSnap(U0,V0,MP.items,null); MP.items.push({t:"ping",u,v,g:2,c:svPingColor(MP.items),s:""}); MP.sel=MP.items.length-1; MP.mini=false; mpChanged(); mpRender(); const ti=document.getElementById("mpTxt"); if(ti) ti.focus(); return; }
     if(MP.tool==="dir"){ mpSnap(); const d=mpDefDir(); d.x=Math.round(x); d.y=Math.round(y); MP.items.push(d); MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); mpRender(); return; }
     // 선택
     if(h&&/^opp/.test(h.dataset.h)){ MP.sel=-2; MP.drag={m:h.dataset.h,x,y,b0:mpClone(MP.bd),p0:svOppPos(MP.bd),moved:false}; svg.setPointerCapture(e.pointerId); mpRender(); return; }
@@ -11164,4 +11181,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701021240 -->
+<!-- build 202701021310 -->
