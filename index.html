@@ -8726,8 +8726,7 @@ function svSnap(U,V,items,self,rad){ const cu=svOdd(U), cv=svOdd(V);
 function svSlotsSvg(items,self,k){ const occ=new Set((items||[]).filter(o=>o&&o!==self&&o.t==="ping").map(o=>o.u+","+o.v)); let r="";
   for(let cu=-11;cu<=11;cu+=2) for(let cv=-11;cv<=11;cv+=2){ if(!svSlotOk(cu,cv)||occ.has((cu-1)+","+(cv-1))) continue; const on=self&&self.u===cu-1&&self.v===cv-1;
     r+=`<polygon points="${[[cu-1,cv-1],[cu+1,cv-1],[cu+1,cv+1],[cu-1,cv+1]].map(([u,v])=>svP(u,v).join(",")).join(" ")}" fill="${on?"rgba(255,255,255,.35)":"none"}" stroke="#fff" stroke-opacity="${on?1:.55}" stroke-width="${(on?3:1.5)*k}"/>`; }
-  const nz=[[-SV_NZ,-SV_NZ],[SV_NZ,-SV_NZ],[SV_NZ,SV_NZ],[-SV_NZ,SV_NZ]].map(([u,v])=>svP(u,v).join(",")).join(" ");
-  return `<g pointer-events="none"><polygon points="${nz}" fill="#f04452" fill-opacity=".22" stroke="#f04452" stroke-opacity=".8" stroke-width="${2*k}"/>${r}</g>`; }
+  return `<g pointer-events="none">${r}</g>`; }
 const svBdDef=()=>({k:"none",our:"n",opp:"",fs:46});
 const svBdOf=d=>Object.assign(svBdDef(),d&&d.bd&&typeof d.bd==="object"?d.bd:{});
 // 보이는 범위: 경계선이 있으면 상대 쪽을 60%만 보여 줌
@@ -11184,4 +11183,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701021415 -->
+<!-- build 202701021420 -->
