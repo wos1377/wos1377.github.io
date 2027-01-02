@@ -8675,6 +8675,7 @@ const MP_W=1000, MP_H=818, MP_IMG="fdt-map.jpg";
 const MP_CX=504, MP_CY=373, MP_RX=347, MP_RY=277; let MP_DIRSRC=null, MP_DIRSTYLE="A", MP_DIRSV=null;
 const MP_COL=["#3182f6","#12a594","#8e4ec6","#f76b15","#f04452","#ffc000","#ffffff","#191f28"];
 const MP_DARK="#0b1a33";
+const mpColsFor=o=>((o&&o.t==="ping")||(!o&&MP.tool==="ping"))?SV_PAL:MP_COL;
 const MP_ICON={sel:'<path d="M5 3l14 8-6 1.5L10 19z"/>',zone:'<path d="M4 9l5-5h8l3 6-5 9H7z"/>',text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',arrow:'<path d="M5 19L19 5M10 5h9v9"/>',pin:'<path d="M12 21s-6-6-6-11a6 6 0 0112 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',ping:'<ellipse cx="12" cy="18" rx="7" ry="3.5"/><path d="M12 17V6"/><path d="M12 2l3 4-3 4-3-4z"/>',dir:'<circle cx="12" cy="12" r="9"/><path d="M15 9l-2 4-4 2 2-4z"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',open:'<path d="M3 7h6l2 2h10v10H3z"/>',img:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/>',save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',minus:'<path d="M6 12h12"/>',plus:'<path d="M6 12h12M12 6v12"/>',ccw:'<path d="M4 4v6h6"/><path d="M5 10a8 8 0 1 1 2 6"/>',cw:'<path d="M20 4v6h-6"/><path d="M19 10a8 8 0 1 0-2 6"/>',grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>'};
 const mpIc=(k,s)=>`<svg class="mpI" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:""}>${MP_ICON[k]}</svg>`;
 const mpWide=()=>window.innerWidth>=820;
@@ -8744,18 +8745,21 @@ const SV_IC={
   target:c=>`<circle r="18" fill="${c}" stroke="#fff" stroke-width="2"/><circle r="11" fill="#fff"/><circle r="5" fill="${c}"/>`,
   hex:c=>`<path d="M0,-20 L17,-10 L17,10 L0,20 L-17,10 L-17,-10Z" fill="${c}" stroke="#fff" stroke-width="2"/>` };
 const SV_ICK=Object.keys(SV_IC);
-// 핑: 2×2 칸 바닥 원 + 빛기둥 + 모양 + 이름 말풍선. h=빛기둥 높이, sc=아이콘·말풍선 크기
-function svPingGeo(o){ const [x,y]=svP(o.u+1,o.v+1), sc=o.sc||1, h=o.h||115, nm=String(o.s||"").trim(), fs=19*sc, lw=nm?Math.max(60*sc,mpTW(nm,fs)+26*sc):0;
-  return {x,y,sc,h,nm,fs,lw,ly:y-h-52*sc,top:y-h-(nm?69:30)*sc}; }
-function svPingSvg(o,i){ const G=svPingGeo(o), {x,y,sc,h}=G, c=o.c||"#3182f6", rx=2*SV.a*0.78, ry=2*SV.b*0.78, gid="pg"+(o.k||("i"+i)).replace(/\W/g,"");
-  const lab=G.nm?`<g transform="translate(${x},${G.ly}) scale(${sc})"><rect x="${-G.lw/2/sc}" y="-17" width="${G.lw/sc}" height="34" rx="9" fill="#f1f3f5" stroke="rgba(0,0,0,.25)"/><path d="M-7,17 L0,26 L7,17Z" fill="#f1f3f5"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="#343a40">${mpEsc(G.nm)}</text></g>`:"";
-  return `<g${i==null?"":` data-i="${i}" style="cursor:move"`}><defs><linearGradient id="${gid}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".7" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
-    <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${i==null?"none":"transparent"}" stroke="${c}" stroke-width="9" opacity=".35"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="3.5"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>
-    <path d="M${x-9},${y} L${x-4},${y-h} L${x+4},${y-h} L${x+9},${y}Z" fill="url(#${gid})"/><path d="M${x-2},${y} L${x-1},${y-h+20} L${x+1},${y-h+20} L${x+2},${y}Z" fill="#fff" opacity=".85"/>
-    <g transform="translate(${x},${y-h-8*sc}) scale(${sc})">${(SV_IC[o.ic]||SV_IC.diamond)(c)}</g>${lab}</g>`; }
-function svPingSel(o,i,k){ const G=svPingGeo(o), q=[[o.u,o.v],[o.u+2,o.v],[o.u+2,o.v+2],[o.u,o.v+2]].map(([u,v])=>svP(u,v).join(",")).join(" "), hy=G.top-16*k;
-  return `<polygon points="${q}" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="${2*k}" stroke-dasharray="${5*k} ${4*k}" pointer-events="none"/>
-    <g data-h="ph" data-i="${i}" style="cursor:ns-resize"><rect x="${G.x-22*k}" y="${hy-12*k}" width="${44*k}" height="${24*k}" rx="${12*k}" fill="#fff" stroke="#1c7ed6" stroke-width="${2.5*k}"/><path d="M${G.x-9*k},${hy-4*k} H${G.x+9*k} M${G.x-9*k},${hy} H${G.x+9*k} M${G.x-9*k},${hy+4*k} H${G.x+9*k}" stroke="#1c7ed6" stroke-width="${2*k}" stroke-linecap="round"/></g>`; }
+// 핑: 2×2 칸 색칠 + 같은 색 이름표(흰 글씨·진한 테두리). sc=이름표 크기
+const SV_PAL=["#ef4444","#f59e0b","#eab308","#22c55e","#10b981","#06b6d4","#3b82f6","#6366f1","#a855f7","#ec4899","#f472b6","#fb923c"];
+function svHexRgb(c){ c=String(c||"#3182f6").replace("#",""); if(c.length===3) c=c.split("").map(x=>x+x).join(""); const n=parseInt(c,16)||0; return [n>>16&255,n>>8&255,n&255]; }
+function svDark(c,k){ return "rgb("+svHexRgb(c).map(v=>Math.round(v*k)).join(",")+")"; }
+function svLum(c){ const [r,g,b]=svHexRgb(c); return (.2126*r+.7152*g+.0722*b)/255; }
+function svPingColor(items){ const cnt={}; SV_PAL.forEach(c=>cnt[c]=0); (items||[]).forEach(o=>{ if(o&&o.t==="ping"&&cnt[o.c]!=null) cnt[o.c]++; }); let best=SV_PAL[0]; SV_PAL.forEach(c=>{ if(cnt[c]<cnt[best]) best=c; }); return best; }
+function svPingGeo(o){ const [x,y]=svP(o.u+1,o.v+1), sc=o.sc||1, nm=String(o.s||"").trim(), fs=17*sc, lw=nm?mpTW(nm,fs)+16*sc:0, lh=26*sc, ly=y-2*SV.b*0.9;
+  return {x,y,sc,nm,fs,lw,lh,ly,top:nm?ly-lh/2:y-2*SV.b}; }
+function svPingSvg(o,i){ const c=o.c||"#3182f6", q=[[o.u,o.v],[o.u+2,o.v],[o.u+2,o.v+2],[o.u,o.v+2]].map(([u,v])=>svP(u,v).join(",")).join(" ");
+  return `<g${i==null?"":` data-i="${i}" style="cursor:move"`}><polygon points="${q}" fill="${c}" fill-opacity=".78" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-linejoin="round"/></g>`; }
+function svPingLab(o,i){ const G=svPingGeo(o); if(!G.nm) return ""; const c=o.c||"#3182f6", lt=svLum(c)>.8, fg=lt?"#191f28":"#fff", st=lt?"":` stroke="${svDark(c,.45)}" stroke-width="${3*G.sc}" paint-order="stroke" stroke-linejoin="round"`;
+  return `<g${i==null?` pointer-events="none"`:` data-i="${i}" style="cursor:move"`}><rect x="${G.x-G.lw/2}" y="${G.ly-G.lh/2}" width="${G.lw}" height="${G.lh}" rx="${6*G.sc}" fill="${c}"${lt?` stroke="rgba(0,0,0,.25)"`:""}/><text x="${G.x}" y="${G.ly+1}" text-anchor="middle" dominant-baseline="central" font-size="${G.fs}" font-weight="800" fill="${fg}"${st}>${mpEsc(G.nm)}</text></g>`; }
+function svPingLabs(items,idx){ return (items||[]).map((o,i)=>[o,i]).filter(([o])=>o&&o.t==="ping").sort((a,b)=>(a[0].u+a[0].v)-(b[0].u+b[0].v)).map(([o,i])=>svPingLab(o,idx?i:null)).join(""); }
+function svPingSel(o,i,k){ const q=[[o.u,o.v],[o.u+2,o.v],[o.u+2,o.v+2],[o.u,o.v+2]].map(([u,v])=>svP(u,v).join(",")).join(" ");
+  return `<polygon points="${q}" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="${2*k}" stroke-dasharray="${5*k} ${4*k}" pointer-events="none"/>`; }
 function svOppSel(bd,k){ const t=String(bd.opp||"").trim(); if(!t) return ""; const [x,y]=svOppPos(bd), fs=bd.fs||46, w=mpTW("#"+t,fs)*0.62+24*k, h=fs*1.3;
   return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="none" stroke="#4dabf7" stroke-width="${2*k}" stroke-dasharray="${6*k} ${4*k}" pointer-events="none"/>`+[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>`<rect x="${x+a*w/2-6*k}" y="${y+b*h/2-6*k}" width="${12*k}" height="${12*k}" fill="#fff" stroke="#1c7ed6" stroke-width="${2*k}" data-h="oppsz" data-i="-2" style="cursor:nwse-resize"/>`).join(""); }
 // 한 장면 (보기 · 수정 · 공유 · PNG 모두 같은 순서): 사진 → [SvS 경계선] → [격자] → 그린 것
@@ -8763,7 +8767,7 @@ function mpScene(items,o){ o=o||{}; const svs=o.kind?o.kind==="svs":mpSvs();
   if(!svs){ MP_DIRSRC=items||[]; MP_DIRSV=null; } else { MP_DIRSRC=null; MP_DIRSV={items:items||[],bd:o.bd||svBdDef()}; }
   if(!svs) return {vb:[0,0,MP_W,MP_H], body:`<image href="${o.img||MP_IMG}" x="0" y="0" width="${MP_W}" height="${MP_H}" preserveAspectRatio="none"/>`+(items||[]).map((x,i)=>mpItemSvg(x,o.idx?i:null)).join("")};
   const bd=o.bd||svBdDef();
-  return {vb:svVB(bd), body:`<image href="${o.img||SV.IMG}" x="0" y="0" width="${SV.W}" height="${SV.H}" preserveAspectRatio="none"/>`+svBorderSvg(bd,o.edit)+(o.grid?svGridSvg():"")+(items||[]).map((x,i)=>mpItemSvg(x,o.idx?i:null)).join("")}; }
+  return {vb:svVB(bd), body:`<image href="${o.img||SV.IMG}" x="0" y="0" width="${SV.W}" height="${SV.H}" preserveAspectRatio="none"/>`+svBorderSvg(bd,o.edit)+(o.grid?svGridSvg():"")+(items||[]).map((x,i)=>mpItemSvg(x,o.idx?i:null)).join("")+svPingLabs(items,o.idx)}; }
 const mpVBs=v=>v.map(n=>Math.round(n*10)/10).join(" ");
 
 /* 그리기: 한 개 → SVG 조각 */
@@ -8854,9 +8858,8 @@ function mpPanel(){
   if(MP.sel===-2) props=`<div class="mpProps"><b class="mpPh">🏷️ ${esc(t("mp.bdOppT"))} · #${esc(MP.bd&&MP.bd.opp||"")}</b><p class="mpHint">${esc(t("mp.bdOppD"))}</p></div>`;
   else if(o&&o.t==="ping"){ props=`<div class="mpProps"><b class="mpPh">📍 ${esc(t("mp.ping"))} · ${esc(mpLabel(o))}</b>
       <label class="mpL">${esc(t("mp.pingName"))}</label><input type="text" id="mpTxt" maxlength="24" value="${esc(o.s||"")}" autocomplete="off">
-      <label class="mpL">${esc(t("mp.pingIc"))}</label><div class="pkIs">${SV_ICK.map(k=>`<button type="button" class="pkI${(o.ic||"diamond")===k?" on":""}" data-ic="${k}" aria-label="${k}"><svg viewBox="-26 -26 52 52" width="24" height="24">${SV_IC[k](o.c||"#3182f6")}</svg></button>`).join("")}</div>
-      <label class="mpL">${esc(t("mp.size"))}</label><div class="mpStep"><button type="button" class="mpSb" data-act="ps-">${mpIc("minus",18)}</button><b>${Math.round((o.sc||1)*100)}%</b><button type="button" class="mpSb" data-act="ps+">${mpIc("plus",18)}</button></div>
-      <p class="mpHint">${esc(t("mp.pingSzD"))}</p><p class="mpHint">${esc(t("mp.pingHD"))}</p></div>`; }
+            <label class="mpL">${esc(t("mp.size"))}</label><div class="mpStep"><button type="button" class="mpSb" data-act="ps-">${mpIc("minus",18)}</button><b>${Math.round((o.sc||1)*100)}%</b><button type="button" class="mpSb" data-act="ps+">${mpIc("plus",18)}</button></div>
+      </div>`; }
   else if(o){ const hasTxt=o.t==="text"||o.t==="pin"||o.t==="zone", hasAng=o.t==="text", hasBg=o.t!=="arrow"&&o.t!=="dir", hasLw=o.t==="zone"||o.t==="arrow";
     const stp=(a,v,b,ka,kb)=>`<div class="mpStep"><button type="button" class="mpSb" data-act="${ka}">${mpIc(a,18)}</button><b>${esc(v)}</b><button type="button" class="mpSb" data-act="${kb}">${mpIc(b,18)}</button></div>`;
     const seg=(key,opts,cur)=>`<div class="mpBg">${opts.map(([v,lk])=>`<button type="button" data-${key}="${v}" class="${cur===v?"on":""}">${esc(t(lk))}</button>`).join("")}</div>`;
@@ -8872,7 +8875,7 @@ function mpPanel(){
       ${hasBg?`<label class="mpL">${esc(t(o.t==="zone"?"mp.fill":"mp.bg"))}</label>${seg("bg",[["s","mp.bgS"],["l","mp.bgL"],["n","mp.bgN"]],bgv)}`:""}
       ${o.t==="text"?`<label class="mpL">${esc(t("mp.ol"))}</label>${seg("ol",[["y","mp.olY"],["n","mp.olN"]],o.ol===false?"n":"y")}<p class="mpHint">${esc(t("mp.hint"))}</p>`:""}</div>`; }
   else props=MP.mob?"":`<p class="mpHint mpToolH">${esc(t("mp."+MP.tool+"H"))}</p>`;
-  if(MP.mob){ if(MP._ls!==MP.sel){ if(MP.sel!==-1&&MP.sheet!=="col") MP.sheet=null; MP._ls=MP.sel; } const cols=`<label class="mpL">${esc(t("mp.color"))}</label><div class="mpCols">${MP_COL.map(c=>{ const on=o&&o.c?o.c===c:MP.color===c; return `<button type="button" class="mpSw${on?" on":""}" data-scol="${c}" style="background:${c}" aria-label="${c}"></button>`; }).join("")}</div>`;
+  if(MP.mob){ if(MP._ls!==MP.sel){ if(MP.sel!==-1&&MP.sheet!=="col") MP.sheet=null; MP._ls=MP.sel; } const cols=`<label class="mpL">${esc(t("mp.color"))}</label><div class="mpCols">${mpColsFor(o).map(c=>{ const on=o&&o.c?o.c===c:MP.color===c; return `<button type="button" class="mpSw${on?" on":""}" data-scol="${c}" style="background:${c}" aria-label="${c}"></button>`; }).join("")}</div>`;
     let h="";
     if(MP.sheet==="list") h=`<b class="mpPh">📋 ${esc(t("mp.list"))} (${MP.items.length})</b><p class="mpHint" style="margin:2px 0 8px">${esc(t("mp.listD"))}</p><div class="mpList">${rows}</div><div class="mpSRow"><button type="button" class="btn ghost${MP.clrAsk?" warn":""}" id="mpSClr" style="color:var(--err)" ${MP.items.some(x=>x.t!=="dir")?"":"disabled"}>${esc(t(MP.clrAsk?"mp.clrQ":"mp.clr"))}</button><button type="button" class="btn ghost" id="mpSClose">${esc(t("mp.close"))}</button></div>`;
     else if(MP.sheet==="bd"&&mpSvs()) h=svBdRow(true)+`<div class="mpSRow"><button type="button" class="btn primary" id="mpSClose">${esc(t("mp.done"))}</button></div>`;
@@ -8915,7 +8918,7 @@ function mpBar(){ const b=document.getElementById("mpBar"); if(!b) return;
 }
 function mpTools(){ const b=document.getElementById("mpTools"); if(!b) return;
   b.innerHTML=`<div class="mpSeg">${(mpSvs()?["sel","zone","text","arrow","ping","dir"]:["sel","zone","text","arrow","pin","dir"]).map(k=>`<button type="button" data-tool="${k}" class="${MP.tool===k?"on":""}">${mpIc(k)}<span>${esc(t("mp."+k))}</span></button>`).join("")}</div>
-    <div class="mpCols">${MP_COL.map(c=>{ const o=MP.items[MP.sel], on=o&&o.c?o.c===c:MP.color===c; return `<button type="button" class="mpSw${on?" on":""}" data-col="${c}" style="background:${c}" aria-label="${c}"></button>`; }).join("")}</div>
+    <div class="mpCols">${mpColsFor(MP.items[MP.sel]).map(c=>{ const o=MP.items[MP.sel], on=o&&o.c?o.c===c:MP.color===c; return `<button type="button" class="mpSw${on?" on":""}" data-col="${c}" style="background:${c}" aria-label="${c}"></button>`; }).join("")}</div>
     <div class="mpAct"><button type="button" class="mpTb" id="mpUndo" ${MP.hist.length?"":"disabled"} title="Ctrl+Z">${mpIc("undo")}<span>${esc(t("mp.undo"))}</span></button><button type="button" class="mpTb" id="mpRedo" ${MP.fut.length?"":"disabled"} title="Ctrl+Y">${mpIc("redo")}</button><button type="button" class="mpTb" id="mpDel" ${MP.sel>=0?"":"disabled"} title="Delete">${mpIc("del")}<span>${esc(t("mp.del"))}</span></button><button type="button" class="mpTb${MP.clrAsk?" warn":""}" id="mpClr" ${MP.items.some(o=>o.t!=="dir")?"":"disabled"}>${esc(t(MP.clrAsk?"mp.clrQ":"mp.clr"))}</button></div>${mpSvs()?svBdRow():""}`;
   b.querySelectorAll("[data-tool]").forEach(x=>x.onclick=()=>{ const k=x.dataset.tool; MP.draft=null;
     if(k==="dir"){ const i=MP.items.findIndex(o=>o.t==="dir"); if(i>=0){ MP.tool="sel"; MP.sel=i; mpRender(); return; } }
@@ -9001,7 +9004,6 @@ function mpMobProps(o,cols){ if(o.t==="ping") return mpMobPing(o)+cols;
   return `<div class="mpSTit">${mpIc(o.t,20)} ${esc(t("mp."+o.t))}</div>${hasTxt?`<input type="text" id="mpTxt" class="mpSIn" maxlength="40" value="${esc(o.s||"")}" placeholder="${esc(t("mp.txt"))}" autocomplete="off">`:""}
     ${o.c!==undefined?cols:""}<label class="mpL">${esc(t("mp."+R[0]))}</label><input type="range" class="mpRng" id="mpRng" min="${R[1]}" max="${R[2]}" step="1" value="${R[3]}">`; }
 function mpMobPing(o){ return `<div class="mpSTit">${mpIc("ping",20)} ${esc(t("mp.ping"))}</div><input type="text" id="mpTxt" class="mpSIn" maxlength="24" value="${esc(o.s||"")}" placeholder="${esc(t("mp.pingName"))}" autocomplete="off">
-    <label class="mpL">${esc(t("mp.pingIc"))}</label><div class="pkIs">${SV_ICK.map(k=>`<button type="button" class="pkI${(o.ic||"diamond")===k?" on":""}" data-ic="${k}" aria-label="${k}"><svg viewBox="-26 -26 52 52" width="24" height="24">${SV_IC[k](o.c||"#3182f6")}</svg></button>`).join("")}</div>
     <label class="mpL">${esc(t("mp.size"))}</label><input type="range" class="mpRng" id="mpRng" min="50" max="200" step="10" value="${Math.round((o.sc||1)*100)}">`; }
 function mpSheetWire(p,o){
   const rg=p.querySelector("#mpRng"); if(rg&&o){ let snapped=false; rg.oninput=()=>{ if(!snapped){ mpSnap(); snapped=true; } const v=+rg.value;
@@ -9062,7 +9064,7 @@ function mpBind(svg){
     if(MP.tool==="arrow"){ MP.draft={t:"arrow",x1:x,y1:y,x2:x,y2:y}; MP.drag={m:"new"}; svg.setPointerCapture(e.pointerId); return; }
     if(MP.tool==="text"||MP.tool==="pin"){ mpSnap(); MP.items.push(MP.tool==="text"?{t:"text",x:Math.round(x),y:Math.round(y),s:t("mp.newText"),c:MP.color,bg:"s",fs:20,r:0}:{t:"pin",x:Math.round(x),y:Math.round(y),s:"",c:MP.color,bg:"s",fs:18});
       MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); mpRender(); const ti=document.getElementById("mpTxt"); if(ti){ ti.focus(); ti.select(); } return; }
-    if(MP.tool==="ping"){ mpSnap(); const [u,v]=svCell(x,y); MP.items.push({t:"ping",u,v,c:MP.color,ic:"diamond",s:"",h:115,sc:1}); MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); mpRender(); const ti=document.getElementById("mpTxt"); if(ti) ti.focus(); return; }
+    if(MP.tool==="ping"){ mpSnap(); const [u,v]=svCell(x,y); MP.items.push({t:"ping",u,v,c:svPingColor(MP.items),s:"",sc:1}); MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); mpRender(); const ti=document.getElementById("mpTxt"); if(ti) ti.focus(); return; }
     if(MP.tool==="dir"){ mpSnap(); const d=mpDefDir(); d.x=Math.round(x); d.y=Math.round(y); MP.items.push(d); MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); mpRender(); return; }
     // 선택
     if(h&&/^opp/.test(h.dataset.h)){ MP.sel=-2; MP.drag={m:h.dataset.h,x,y,b0:mpClone(MP.bd),p0:svOppPos(MP.bd),moved:false}; svg.setPointerCapture(e.pointerId); mpRender(); return; }
@@ -9082,7 +9084,7 @@ function mpBind(svg){
     const R=v=>Math.round(v*10)/10;
     if(D.m==="move"&&o.t==="ping"){ const [cx0,cy0]=svP(o0.u+1,o0.v+1), [u,v]=svCell(cx0+dx,cy0+dy); o.u=u; o.v=v; }
     else if(D.m==="move"&&o.t==="zone"&&mpSvs()){ const p0=o0.pts[0], q=svVert(p0[0]+dx,p0[1]+dy), ox=q[0]-p0[0], oy=q[1]-p0[1]; o.pts=o0.pts.map(p=>[R(p[0]+ox),R(p[1]+oy)]); }
-    else if(D.m==="ph"){ o.h=Math.max(30,Math.min(700,Math.round((o0.h||115)-dy))); }
+    else if(D.m==="ph__"){ o.h=Math.max(30,Math.min(700,Math.round((o0.h||115)-dy))); }
     else if(D.m==="move"){ if(o.t==="zone") o.pts=o0.pts.map(p=>[R(p[0]+dx),R(p[1]+dy)]); else if(o.t==="arrow"){ o.x1=R(o0.x1+dx); o.y1=R(o0.y1+dy); o.x2=R(o0.x2+dx); o.y2=R(o0.y2+dy); } else { o.x=R(o0.x+dx); o.y=R(o0.y+dy); } }
     else if(D.m==="rot"){ let a=Math.atan2(x-o.x,-(y-o.y))*180/Math.PI; if(e.shiftKey) a=Math.round(a/15)*15; else a=Math.round(a); o.r=a>180?a-360:a; }
     else if(D.m==="size"){ const d0=Math.hypot(D.x-o0.x,D.y-o0.y)||1, d1=Math.hypot(x-o.x,y-o.y); o.fs=Math.max(8,Math.min(120,Math.round(o0.fs*d1/d0))); }
@@ -11134,4 +11136,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701010105 -->
+<!-- build 202701021210 -->
