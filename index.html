@@ -747,6 +747,7 @@ html[data-theme=dark] .apGrace{background:#3a2a12;border-color:#7a5a20;color:#ff
   body.mpMobOn:has(#p-r5svsmap.on),body.mpMobOn:has(#p-r5demap.on){padding-bottom:76px}
   .mpSheet{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.2);padding:10px 16px calc(18px + env(safe-area-inset-bottom));max-height:62vh;overflow-y:auto;transform:translateY(105%);transition:transform .22s ease;font-size:14px}
   .mpSheet.open{transform:none}
+  .mpSheet{overscroll-behavior:contain}.mpSheet .grab{touch-action:none;position:relative}.mpSheet .grab::before{content:"";position:absolute;left:-60px;right:-60px;top:-12px;bottom:-12px}.mpSheet.mini{touch-action:none}
   body.mpMobOn.mpShOpen:has(#p-r5svsmap.on),body.mpMobOn.mpShOpen:has(#p-r5demap.on){padding-bottom:62vh}
   .mpSheet.mini{left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));border-radius:16px;padding:6px 12px 8px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.25)}
   .mpSheet.mini .grab{margin:0 auto 4px}
@@ -8905,7 +8906,7 @@ function mpPanel(){
     else if(MP.sel===-2) h=props+`<div class="mpSRow"><button type="button" class="btn primary" id="mpSDone">${esc(t("mp.done"))}</button></div>`;
     else if(o) h=mpMobProps(o,cols)+`<div class="mpSRow"><button type="button" class="btn ghost" id="mpSDel" style="color:var(--err)">🗑 ${esc(t("mp.del"))}</button><button type="button" class="btn primary" id="mpSDone">${esc(t("mp.done"))}</button></div>`;
     const mini=!!(MP.mini&&o&&MP.sel>=0&&!MP.sheet);
-    if(mini) h=`<div class="mpMini"><i class="mpDot" style="background:${o.c||"#3182f6"}"></i><b>${esc(mpLabel(o))}</b><button type="button" class="btn ghost" id="mpSExp">${esc(t("mp.expand"))}</button><button type="button" class="btn primary" id="mpSDone">${esc(t("mp.done"))}</button></div>`;
+    if(mini) h=`<div class="mpMini"><i class="mpDot" style="background:${o.c||"#3182f6"}"></i><b>${esc(mpLabel(o))}</b><button type="button" class="btn primary" id="mpSDone">${esc(t("mp.done"))}</button></div>`;
     p.classList.toggle("open",!!h); p.classList.toggle("mini",mini); document.body.classList.toggle("mpShOpen",!!h&&!mini); if(h&&o&&MP.sel>=0&&!mini&&MP._kvSel!==o){ MP._kvSel=o; setTimeout(mpKeepVis,280); } if(MP.sel<0) MP._kvSel=null; p.innerHTML=h?`<div class="grab"></div>${h}`:"";
   } else
   p.innerHTML=`<b class="mpPh">${esc(t("mp.list"))} (${MP.items.length})</b><p class="mpHint" style="margin:2px 0 8px">${esc(t("mp.listD"))}</p><div class="mpList">${rows}</div>${props}`;
@@ -9045,14 +9046,18 @@ function mpKeepVis(){ if(!MP.mob) return; const o=MP.items&&MP.items[MP.sel], sv
     mpZoomTo(Math.min(zMax,(MP.mz||1)*1.15),p[0],p[1]); p=pos(); if(!p) return; [t0,b0]=lim(); }
   m.scrollTop+=p[1]-tgt(); const r=m.getBoundingClientRect(); if(p[0]<r.left+20||p[0]>r.right-20) m.scrollLeft+=p[0]-(r.left+r.width/2); mpDraw(); }
 function mpSheetWire(p,o){
-  const ex=p.querySelector("#mpSExp"); if(ex) ex.onclick=()=>{ MP.mini=false; mpRender(); };
-  const mb=p.querySelector(".mpMini b"); if(mb) mb.onclick=()=>{ MP.mini=false; mpRender(); };
-  if(!p._sw){ p._sw=1; let sy=null, st=0, dy=0;
-    p.addEventListener("touchstart",e=>{ const tg=e.target; if(tg.closest("input,textarea,.mpList,.mpRng")) { sy=null; return; } if(p.scrollTop>0&&!tg.closest(".grab")){ sy=null; return; } sy=e.touches[0].clientY; st=Date.now(); dy=0; },{passive:true});
-    p.addEventListener("touchmove",e=>{ if(sy==null) return; dy=e.touches[0].clientY-sy; if(dy>0&&!p.classList.contains("mini")){ p.style.transition="none"; p.style.transform=`translateY(${dy}px)`; } },{passive:true});
-    p.addEventListener("touchend",()=>{ if(sy==null) return; sy=null; p.style.transition=""; p.style.transform="";
-      if(dy>60){ if(p.classList.contains("mini")||MP.sheet||MP.sel<0){ MP.mini=false; MP.sheet=null; MP.sel=-1; } else MP.mini=true; mpRender(); }
-      else if(dy<-40&&p.classList.contains("mini")){ MP.mini=false; mpRender(); } }); }
+  if(!p._sw){ p._sw=1; let sy=null, dy=0, hold=false;
+    // 손잡이(위쪽 띠)나 접힌 바를 잡고 쓸면 반 페이지만 움직여요. 뒤 화면은 안 움직여요
+    p.addEventListener("touchstart",e=>{ const tg=e.target; sy=null; if(tg.closest("button,input,textarea,.mpRng,.mpList")) return;
+      const top=e.touches[0].clientY-p.getBoundingClientRect().top; hold=!!tg.closest(".grab,.mpMini")||top<34||(p.scrollTop<=0&&!p.classList.contains("mini"));
+      if(!hold) return; sy=e.touches[0].clientY; dy=0; },{passive:true});
+    p.addEventListener("touchmove",e=>{ if(sy==null) return; dy=e.touches[0].clientY-sy; const mini=p.classList.contains("mini");
+      if(!mini&&dy<0&&p.scrollTop>0){ sy=null; return; } if(!mini&&dy<0&&!e.target.closest(".grab")&&e.touches[0].clientY-p.getBoundingClientRect().top>34){ sy=null; return; }
+      if(e.cancelable) e.preventDefault(); p.style.transition="none"; p.style.transform=`translateY(${mini?Math.max(-40,Math.min(60,dy)):Math.max(0,dy)}px)`; },{passive:false});
+    const end=()=>{ if(sy==null) return; sy=null; p.style.transition=""; p.style.transform=""; const mini=p.classList.contains("mini");
+      if(dy>50){ if(mini||MP.sheet||MP.sel<0){ MP.mini=false; MP.sheet=null; MP.sel=-1; } else MP.mini=true; mpRender(); }
+      else if(dy<-30&&mini){ MP.mini=false; mpRender(); } };
+    p.addEventListener("touchend",end); p.addEventListener("touchcancel",end); }
   const rg=p.querySelector("#mpRng"); if(rg&&o){ let snapped=false; rg.oninput=()=>{ if(!snapped){ mpSnap(); snapped=true; } const v=+rg.value;
       if(o.t==="ping") o.sc=v/100; else if(o.t==="arrow") o.w=v; else if(o.t==="zone") o.lw=v; else if(o.t==="dir") o.w=v; else o.fs=v; mpChanged(); mpDraw(); };
     rg.onchange=()=>{ mpBar(); }; }
@@ -11183,4 +11188,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701021420 -->
+<!-- build 202701021430 -->
