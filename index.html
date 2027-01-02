@@ -8757,6 +8757,8 @@ function svPingSvg(o,i){ const c=o.c||"#3182f6", q=[[o.u,o.v],[o.u+2,o.v],[o.u+2
   return `<g${i==null?"":` data-i="${i}" style="cursor:move"`}><polygon points="${q}" fill="${c}" fill-opacity=".78" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-linejoin="round"/></g>`; }
 function svPingLab(o,i){ const G=svPingGeo(o); if(!G.nm) return ""; const c=o.c||"#3182f6", lt=svLum(c)>.8, fg=lt?"#191f28":"#fff", st=lt?"":` stroke="${svDark(c,.45)}" stroke-width="${3*G.sc}" paint-order="stroke" stroke-linejoin="round"`;
   return `<g${i==null?` pointer-events="none"`:` data-i="${i}" style="cursor:move"`}><rect x="${G.x-G.lw/2}" y="${G.ly-G.lh/2}" width="${G.lw}" height="${G.lh}" rx="${6*G.sc}" fill="${c}"${lt?` stroke="rgba(0,0,0,.25)"`:""}/><text x="${G.x}" y="${G.ly+1}" text-anchor="middle" dominant-baseline="central" font-size="${G.fs}" font-weight="800" fill="${fg}"${st}>${mpEsc(G.nm)}</text></g>`; }
+// 예전 핑(팔레트 밖 색, 대부분 파랑)은 순서대로 안 쓴 색을 줘요
+function svPingFix(items){ const ps=(items||[]).filter(o=>o&&o.t==="ping"); if(!ps.some(o=>!SV_PAL.includes(o.c))) return; const done=ps.filter(o=>SV_PAL.includes(o.c)); ps.forEach(o=>{ if(!SV_PAL.includes(o.c)){ o.c=svPingColor(done); done.push(o); } }); }
 function svPingLabs(items,idx){ return (items||[]).map((o,i)=>[o,i]).filter(([o])=>o&&o.t==="ping").sort((a,b)=>(a[0].u+a[0].v)-(b[0].u+b[0].v)).map(([o,i])=>svPingLab(o,idx?i:null)).join(""); }
 function svPingSel(o,i,k){ const q=[[o.u,o.v],[o.u+2,o.v],[o.u+2,o.v+2],[o.u,o.v+2]].map(([u,v])=>svP(u,v).join(",")).join(" ");
   return `<polygon points="${q}" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="${2*k}" stroke-dasharray="${5*k} ${4*k}" pointer-events="none"/>`; }
@@ -8766,7 +8768,7 @@ function svOppSel(bd,k){ const t=String(bd.opp||"").trim(); if(!t) return ""; co
 function mpScene(items,o){ o=o||{}; const svs=o.kind?o.kind==="svs":mpSvs();
   if(!svs){ MP_DIRSRC=items||[]; MP_DIRSV=null; } else { MP_DIRSRC=null; MP_DIRSV={items:items||[],bd:o.bd||svBdDef()}; }
   if(!svs) return {vb:[0,0,MP_W,MP_H], body:`<image href="${o.img||MP_IMG}" x="0" y="0" width="${MP_W}" height="${MP_H}" preserveAspectRatio="none"/>`+(items||[]).map((x,i)=>mpItemSvg(x,o.idx?i:null)).join("")};
-  const bd=o.bd||svBdDef();
+  const bd=o.bd||svBdDef(); svPingFix(items);
   return {vb:svVB(bd), body:`<image href="${o.img||SV.IMG}" x="0" y="0" width="${SV.W}" height="${SV.H}" preserveAspectRatio="none"/>`+svBorderSvg(bd,o.edit)+(o.grid?svGridSvg():"")+(items||[]).map((x,i)=>mpItemSvg(x,o.idx?i:null)).join("")+svPingLabs(items,o.idx)}; }
 const mpVBs=v=>v.map(n=>Math.round(n*10)/10).join(" ");
 
@@ -11136,4 +11138,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202701021210 -->
+<!-- build 202701021215 -->
